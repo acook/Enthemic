@@ -61,7 +61,7 @@ body {
 		h
 	);
 
-	--enthemic-background-faded: oklch(
+	--enthemic-background-dim: oklch(
 		from var(--background-primary)
 		0.23
 		c
@@ -112,6 +112,13 @@ body {
 
 	/* OVERRIDES */
 
+	--background-primary: oklch(
+		from #000
+		0.2
+		c
+		h
+	);
+	
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
@@ -198,23 +205,6 @@ body.theme-light {
 
 /*
 
-	PROPERTIES
-
-*/
-
-.metadata-properties-title, .metadata-input.mod-datetime {
-	font-variant-caps: small-caps;
-	color: var(--enthemic-text-secondary);
-}
-
-.metadata-input-longtext:focus,
-.multi-select-container:focus,
-.metadata-input.mod-datetime:focus {
-	color: var(--enthemic-text-primary);
-}
-
-/*
-
 	SIDEDOCK
 	
 */
@@ -255,6 +245,25 @@ body.theme-light {
 }
 */
 
+
+/*
+
+	PROPERTIES
+
+*/
+
+.metadata-properties-title, .metadata-input.mod-datetime {
+	font-variant-caps: small-caps;
+	color: var(--enthemic-text-secondary);
+}
+
+.metadata-input-longtext:focus,
+.multi-select-container:focus,
+.metadata-input.mod-datetime:focus {
+	color: var(--enthemic-text-primary);
+}
+
+
 /*
 
 	EDITOR PANE
@@ -292,6 +301,12 @@ body.theme-light {
 		--text-muted: var(--enthemic-text-secondary);
 		padding-top: 0.3em; /* vertically center the text */
 	}
+}
+
+/* FILE TREE ALTERNATIVE */
+
+body.theme-dark {
+	--oz-fta-header-background-color: transparent;
 }
 
 /* DATAVIEW */
