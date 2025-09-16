@@ -210,8 +210,9 @@ body.theme-light {
 	
 */
 
-.mod-right-split {
-	--background-secondary: var(--background-primary);
+.mod-right-split, .mod-right-split .workspace-tabs:not(.mod-top) {
+	--background-secondary: transparent;
+	--tab-container-background: transparent;
 }
 
 /* SIDE DOCK TABS */
