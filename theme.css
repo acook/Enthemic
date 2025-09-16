@@ -296,6 +296,11 @@ body.theme-light {
 	padding: 0.25em 1em;
 }
 
+.metadata-container[data-property-count="0"] + .cm-contentContainer {
+	border-radius: var(--enthemic-content-radius);
+}
+
+
 /*
 
 	SEARCH
