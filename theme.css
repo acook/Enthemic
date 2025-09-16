@@ -104,6 +104,7 @@ body {
 
 	--enthemic-tab-radius: var(--enthemic-radius-default);
 	--enthemic-tab-indicator-thickness: 0px;
+	--enthemic-content-radius: calc(var(--enthemic-radius-default)*2);
 
 	/*
 	i want to try out a darker tone than I use with Minimal, and also a lighter one
@@ -265,9 +266,10 @@ body.theme-light {
 
 .metadata-container {
 	border: solid var(--enthemic-background-dim) 5px;
-	border-radius: calc(var(--enthemic-radius-default)*2);
+	border-radius: var(--enthemic-content-radius) var(--enthemic-content-radius) 0 0;
 	background-color: var(--enthemic-background-faded);
 	padding: 1em;
+	margin-bottom: 0;
 }
 
 .markdown-source-view .metadata-container, .markdown-preview-view .metadata-container {
@@ -288,7 +290,7 @@ body.theme-light {
 
 .cm-contentContainer {
 	border: solid var(--enthemic-background-dim) 5px;
-	border-radius: calc(var(--enthemic-radius-default)*2);
+	border-radius: 0 0 var(--enthemic-content-radius) var(--enthemic-content-radius);
 	background-color: var(--enthemic-background-dim);
 	padding: 0.25em 1em;
 }
