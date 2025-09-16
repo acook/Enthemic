@@ -93,6 +93,13 @@ body {
 	);
 	--enthemic-text-faint: var(--text-faint);
 
+	--enthemic-red: oklch(
+		from red
+		0.5
+		c
+		calc(h - 20)
+	);
+
 	/* SPECIFICS */
 
 	--enthemic-tab-radius: var(--enthemic-radius-default);
@@ -108,6 +115,7 @@ body {
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
+	--background-modifier-error: var(--enthemic-red);
 
 	/* DEFAULTS */
 
@@ -145,6 +153,21 @@ body.theme-light {
 
 /*
 
+	WINDOW CONTROLS
+
+*/
+
+@media (hover: hover) {
+	.mod-linux .titlebar-button:hover, .mod-windows .titlebar-button:hover {
+		color: var(--enthemic-text-primary);
+    }
+    .mod-linux .titlebar-button.mod-close:hover, .mod-windows .titlebar-button.mod-close:hover {
+        background-color: var(--background-modifier-error);
+    }
+}
+
+/*
+
 	TABS
 
 */
@@ -167,8 +190,7 @@ body.theme-light {
 	--icon-color-hover: var(--enthemic-text-primary);
 }
 
-.workspace-tab-header-new-tab, .workspace-tab-header-tab-list,
-.workspace-tab-header-new-tab:hover, .workspace-tab-header-tab-list:hover {
+.mod-top .workspace-tab-header-new-tab, .mod-top .workspace-tab-header-tab-list {
 	--icon-color: var(--enthemic-accent-muted);
 	--icon-color-focused: var(--enthemic-text-primary);
 	--icon-color-hover: var(--enthemic-text-primary);
@@ -206,6 +228,7 @@ body.theme-light {
 .mod-sidedock .mod-top .workspace-tab-header, .sidebar-toggle-button {
 	--icon-color: var(--enthemic-accent-muted);
 	/* --icon-color-focused: var(--enthemic-accent-muted); */
+	--icon-color-hover: var(--enthemic-text-primary);
 }
 
 .mod-sidedock .workspace-tab-header.is-active {
