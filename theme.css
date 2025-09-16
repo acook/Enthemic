@@ -1,34 +1,275 @@
 body {
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--checkbox-radius: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
+	--enthemic-radius-default: 10px;
+
+	--radius-s: var(--enthemic-radius-default);
+	--radius-m: var(--enthemic-radius-default);
+	--radius-l: var(--enthemic-radius-default);
+	--input-radius: var(--enthemic-radius-default);
+	--tab-radius-active: var(--enthemic-radius-default);
+	--checkbox-radius: var(--enthemic-radius-default);
+	--toggle-radius: var(--enthemic-radius-default);
+	--toggle-thumb-radius: var(--enthemic-radius-default);
+	--slider-thumb-radius: var(--enthemic-radius-default);
+
+	/* Calculations from the Minimal theme */
+
+	/*
+	--tab-container-background: var(--titlebar-background-focused);
+	--titlebar-background-focused: var(--frame-background);
+	*/
+
+	--frame-background-h: var(--accent-h);
+    --frame-background-s: var(--accent-s);
+    --frame-background-l: calc(var(--accent-l) - 25%);
+
+	--frame-background: hsl(var(--frame-background-h), var(--frame-background-s), var(--frame-background-l));
+	--frame-muted-color: hsl(var(--frame-background-h), calc(var(--frame-background-s) - 10%), calc(var(--frame-background-l) + 25%));
+	--frame-outline-color: hsla(var(--frame-background-h), calc(var(--frame-background-s) - 2%), calc(var(--frame-background-l) + 6.5%), 1);
+	
+    --frame-icon-color: var(--frame-muted-color);
+
+	/* GENERAL BG */
+
+	--enthemic-accent: oklch(
+		from hsl(var(--accent-h), var(--accent-s), var(--accent-l))
+		l c h
+	);
+
+	--enthemic-accent-trans: oklch(
+		from var(--enthemic-accent)
+		l c h / 0.25
+	);
+
+	--enthemic-accent-dim: oklch(
+		from var(--enthemic-accent)
+		calc(l - (l * 0.45))
+		calc(c - (c * 0.5))
+		h
+	);
+
+	--enthemic-accent-muted: oklch(
+		from var(--enthemic-accent)
+		calc(l - (l * 0.1))
+		calc(c - (c * 0.25))
+		h
+	);
+
+	--enthemic-accent-dark: oklch(
+		from var(--enthemic-accent)
+		0.35
+		c
+		h
+	);
+
+	--enthemic-background-faded: oklch(
+		from var(--background-primary)
+		0.23
+		c
+		h
+	);
+
+	--enthemic-background-faded: oklch(
+		from var(--background-primary)
+		0.2
+		c
+		h
+		/
+		0.5
+	);
+
+	/* GENERAL TEXT */
+
+	--enthemic-text-primary: oklch(
+		from #fbfbfe
+		l
+		c
+		h
+	);
+	--enthemic-text-secondary: oklch(
+		from #fbfbfe
+		0.7
+		c
+		h
+	);
+	--enthemic-text-faint: var(--text-faint);
+
+	/* SPECIFICS */
+
+	--enthemic-tab-radius: var(--enthemic-radius-default);
+	--enthemic-tab-indicator-thickness: 0px;
+
+	/*
+	i want to try out a darker tone than I use with Minimal, and also a lighter one
+	*/
+	--enthemic-titlebar: var(--enthemic-accent-dark);
+
+	/* OVERRIDES */
+
+	--metadata-input-text-color: var(--enthemic-text-secondary);
+	--text-muted: var(--enthemic-text-faint);
+	--nav-item-color: var(--enthemic-text-secondary);
+
+	/* DEFAULTS */
+
+	--divider-width: 0px;
+	--tab-outline-width: 0px;
+
 }
 
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
+body.theme-dark {
+	--tab-divider-color: var(--enthemic-accent-trans);
+
+	--titlebar-background: var(--frame-background);
+	--titlebar-background-focused: var(--enthemic-titlebar);
+
+	--tab-text-color: var(--enthemic-accent-muted);
+	--tab-text-color-focused: var(--enthemic-accent-muted);
+
+	--titlebar-text-color: var(--enthemic-accent-muted);
+	--titlebar-text-color-focused: var(--enthemic-accent-muted);
+}
+
+body.theme-light {
+	/* TODO everything */
+	--tab-divider-color: var(--enthemic-accent-trans);
+
+	--titlebar-background: var(--enthemic-accent-dim);
+	--titlebar-background-focused: var(--enthemic-accent-dim);
+
+	--tab-text-color: var(--enthemic-accent-muted);
+	--tab-text-color-focused: var(--enthemic-accent-muted);
+
+	--titlebar-text-color: var(--enthemic-accent-muted);
+	--titlebar-text-color-focused: var(--enthemic-accent-muted);
+}
+
+/*
+
+	TABS
+
+*/
+
+.workspace-tab-header.is-active {
+	border-top: solid var(--enthemic-tab-indicator-thickness) var(--enthemic-accent);
+	border-radius: var(--enthemic-tab-radius) var(--enthemic-tab-radius) 0px 0px;
+}
+
+.workspace-tab-header:has(+ .is-active) .workspace-tab-header-inner::after {
+	/* hide the tab divider when it would look awkward next to the active tab */
 	display: none;
 }
 
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
+.mod-top .workspace-tab-header-inner-icon {
+	/* icons added to indicate canvases, bases, also used by some plugins */
+
+	--icon-color: var(--enthemic-accent-muted);
+	/* --icon-color-focused: var(--enthemic-accent-muted); */
+	--icon-color-hover: var(--enthemic-text-primary);
 }
 
-.menu {
-	padding: var(--size-2-1);
+.workspace-tab-header-new-tab, .workspace-tab-header-tab-list,
+.workspace-tab-header-new-tab:hover, .workspace-tab-header-tab-list:hover {
+	--icon-color: var(--enthemic-accent-muted);
+	--icon-color-focused: var(--enthemic-text-primary);
+	--icon-color-hover: var(--enthemic-text-primary);
 }
 
-.menu-item {
-	padding: var(--size-4-1) var(--size-4-2);
+/*
+
+	PROPERTIES
+
+*/
+
+.metadata-properties-title, .metadata-input.mod-datetime {
+	font-variant-caps: small-caps;
+	color: var(--enthemic-text-secondary);
 }
 
-.menu-separator {
-	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+.metadata-input-longtext:focus,
+.multi-select-container:focus,
+.metadata-input.mod-datetime:focus {
+	color: var(--enthemic-text-primary);
 }
+
+/*
+
+	SIDEDOCK
+	
+*/
+
+.mod-right-split {
+	--background-secondary: var(--background-primary);
+}
+
+/* SIDE DOCK TABS */
+
+.mod-sidedock .mod-top .workspace-tab-header, .sidebar-toggle-button {
+	--icon-color: var(--enthemic-accent-muted);
+	/* --icon-color-focused: var(--enthemic-accent-muted); */
+}
+
+.mod-sidedock .workspace-tab-header.is-active {
+/* round all the corners since these tabs aren't connected to the containers */
+	border-radius: var(--enthemic-tab-radius);
+}
+
+/*
+	make sidebar tabs match main tab style but using the sidebar color
+	the problem with this is that the icons are large and get pushed down
+	in order to have nice enough headroom
+
+	also i never figured out how to make the swoop-into the active tab work
+	like the main tabs do, so they don't really match
+*/
+
+/*
+.mod-sidedock .workspace-tab-header.is-active {
+	background-color: var(--background-secondary);
+}
+
+.mod-left-split .workspace-tab-header-container-inner, .mod-right-split .workspace-tab-header-container-inner {
+  padding: 1px 0 0;
+}
+*/
+
+/*
+
+	EDITOR PANE
+	
+*/
+
+.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+	/* subtle divider between panes */
+	border-right: solid var(--enthemic-background-faded) 1px;
+}
+
+/*
+
+	SEARCH
+
+*/
+
+.prompt-results {
+	border: none;
+}
+
+/*
+
+	PLUGINS
+
+*/
+
+/* CALENDAR */
+
+.workspace-leaf-content[data-type="calendar"] .view-content {
+	/* reduces the massive chin on it so the pane can be smaller */
+	padding-bottom: var(--size-4-3);
+
+	.reset-button {
+		--text-muted: var(--enthemic-text-secondary);
+		padding-top: 0.3em; /* vertically center the text */
+	}
+}
+
+/* DATAVIEW */
+
