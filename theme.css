@@ -263,6 +263,17 @@ body.theme-light {
 	color: var(--enthemic-text-primary);
 }
 
+.metadata-container {
+	border: solid var(--enthemic-background-dim) 5px;
+	border-radius: calc(var(--enthemic-radius-default)*2);
+	background-color: var(--enthemic-background-faded);
+	padding: 1em;
+}
+
+.markdown-source-view .metadata-container, .markdown-preview-view .metadata-container {
+    transform: none;
+}
+
 
 /*
 
@@ -272,7 +283,14 @@ body.theme-light {
 
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between panes */
-	border-right: solid var(--enthemic-background-faded) 1px;
+	border-right: solid var(--enthemic-background-dim) 1px;
+}
+
+.cm-contentContainer {
+	border: solid var(--enthemic-background-dim) 5px;
+	border-radius: calc(var(--enthemic-radius-default)*2);
+	background-color: var(--enthemic-background-dim);
+	padding: 0.25em 1em;
 }
 
 /*
