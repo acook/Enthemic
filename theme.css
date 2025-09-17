@@ -313,6 +313,9 @@ body.theme-light {
 	border-radius: var(--enthemic-content-radius);
 }
 
+body {
+	--scrollbar-width: 15px;
+}
 
 /*
 
