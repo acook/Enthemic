@@ -360,7 +360,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .mod-right-split .workspace-tabs:nth-child(even) {
-	background-color: var(--background-secondary);
+	/*
+	changes every other sidebar module so there is a little contrast
+	we can't use --background-secondary because it is overridden in the sidebar
+	*/
+	background-color: var(--enthemic-background-secondary);
 	border-radius: var(--enthemic-tab-radius);
 }
 
@@ -373,7 +377,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .mod-sidedock .workspace-tab-header.is-active {
-/* round all the corners since these tabs aren't connected to the containers */
+	/* round all the corners since these tabs aren't connected to the containers */
 	border-radius: var(--enthemic-tab-radius);
 }
 
