@@ -347,8 +347,23 @@ body {
 
 /* FILE TREE ALTERNATIVE */
 
-body.theme-dark {
-	--oz-fta-header-background-color: transparent;
+body.theme-dark .file-tree-plugin-view {
+	--oz-fta-header-background-color: var(--background-secondary);
+
+	.oz-folders-action-items, .oz-flex-container {
+		backdrop-filter: none;
+		border-radius: 0;
+	}
+
+	.oz-file-tree-header,  .oz-flex-container {
+		margin: 0;
+	}
+
+	#file-tree-divider {
+		height: 5px;
+		margin-bottom: 2px;
+		border-bottom: none;
+	}
 }
 
 /* DATAVIEW */
