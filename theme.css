@@ -8,20 +8,103 @@ body {
 	--frame-background: hsl(var(--frame-background-h), var(--frame-background-s), var(--frame-background-l));
 	--frame-muted-color: hsl(var(--frame-background-h), calc(var(--frame-background-s) - 10%), calc(var(--frame-background-l) + 25%));
 	--frame-outline-color: hsla(var(--frame-background-h), calc(var(--frame-background-s) - 2%), calc(var(--frame-background-l) + 6.5%), 1);
-	
-    --frame-icon-color: var(--frame-muted-color);
 
-	/* GENERAL BG */
 
-	--enthemic-accent: oklch(
-		from hsl(var(--accent-h), var(--accent-s), var(--accent-l))
-		l c h
-	);
+	/* PALETTE */
 
-	--enthemic-accent-trans: oklch(
-		from var(--enthemic-accent)
-		l c h / 0.25
-	);
+	/*
+
+	#1B1D1E oklch(0.229 0.0036 228.96) murk : BG
+	#232526 oklch(0.2628 0.0035 228.93) basalt : BG
+	#293739 oklch(0.3251 0.0188 207.05) dishwater : BG
+	#465457 oklch(0.4349 0.0183 212.09) gunmetal : FG looks less green in VS Code than in browser
+	#F8F8F2 oklch(0.9775 0.0079 106.55) pearl : FG
+
+	#dadada rgb(218, 218, 218) oklch(0.8884 0 0) semigray : FG
+	#9e9ea1 rgb(158, 158, 161) oklch(0.7 0.00396425 287.032) tarnishedsilver : FG
+	#666666 rgb(102, 102, 102) oklch(0.5103 0 0) hemigrey : FG
+
+	#F20DC8 oklch(0.6536 0.2819 338.66) boldfuchsia/hotmagenta
+	#7F0068 oklch(0.4044 0.176852 338.5474) darkfuchsia/richpurple
+	#F20DC842 oklch(0.6536 0.2819 338.66 / 25.88%) transboldfuchsia
+	#FFA2EF oklch(0.8291 0.1453 333.24) cherryblossom
+	#D1C8E1 oklch(0.8478 0.0356 301.99) thistle
+	#be0048 oklch(0.5 0.257704 9.23462) ruby : requires rec2020
+	#960050 oklch(0.4369 0.1776 358.68) mulberry
+	#F92672 oklch(0.6416 0.24 7.47) cerise
+	#FE5F55 oklch(0.6918 0.1956 27) bittersweet
+	#F46036 oklch(0.6739 0.1906 36.33) giantsorange
+	#EF5939 oklch(0.6579 0.191 33.71) freshsalmon
+	#FF4700 oklch(0.662 0.2279 35.78) angryorange : less red in VS Code
+	#FF801F oklch(0.7341 0.1827 50.66) pumpkin : requires P3
+	#FD971F oklch(0.7668 0.1683 62.37) treepoppy : less red in VS Code
+	#F49F0A oklch(0.7692 0.164 71.02) gamboge : nearly identical in browser
+	#FFAD69 oklch(0.784 0.1269 59.71) sandybrown
+	#E6DB74 oklch(0.8792 0.1255 103.18) wheaties
+	#C4BE89 oklch(0.7935 0.0707 102.41) dirtybeige
+	#F5E663 oklch(0.9126 0.1508 102.8) maize
+	#C5D86D oklch(0.8455 0.1344 117.69) mindaro
+	#a6e22e oklch(0.8414 0.2044 127.29) pear
+	#2CF6B3 oklch(0.865 0.1768 163.99) aquamarine
+	#C7EFCF oklch(0.9151 0.0599 150.98) teagreen
+	#70F0F0 oklch(0.8833 0.1134 195.3) lightcyan : looks less saturated in VS Code than in browser
+	#66D9EF oklch(0.8269 0.108 211.96) robinsegg : looks less saturated in VS Code than in browser
+	#00BAE9 oklch(0.7333 0.138179 224.3786) cyberteal/ : significantly darker and slightly more green in browser
+	#008DFF oklch(0.6428 0.19628 252.6814) neonberry
+	#2E294E oklch(0.3056 0.0654 288.09) spacecadet
+	#AE81FF oklch(0.7012 0.1812 298.06) heliotrope
+
+	*/
+
+	/* shades */
+
+	--color-umbra: oklch(0.15 0 0);
+	--color-nearblack: oklch(0.20 0 0);
+	--color-greyblack: oklch(0.23 0 0);
+	--color-murk: oklch(0.229 0.0036 228.96);
+	--color-basalt: oklch(0.2628 0.0035 228.93);
+	--color-dishwater: oklch(0.3251 0.0188 207.05);
+	--color-gunmetal: oklch(0.4349 0.0183 212.09);
+	--color-hemigrey: oklch(0.5103 0 0);
+	--color-tarnishedsilver: oklch(0.7 0.00396425 287.032);
+	--color-thistle: oklch(0.8478 0.0356 301.99);
+	--color-semigray: oklch(0.8884 0 0);
+	--color-pearl: oklch(0.9775 0.0079 106.55);
+
+	/* hues */
+
+	--color-boldfuchsia: #F20dC8;
+	--color-darkfuschsia: #7F0068;
+    --color-transshadowfuchsia: #F20dC842;
+	--color-ruby: oklch(0.5 0.257704 9.23462);
+	--color-mulberry: oklch(0.4369 0.1776 358.68);
+    --color-cerise: oklch(0.6416 0.24 7.47);
+    --color-cherryblossom: #FFA2EF;
+    --color-bittersweet: #FE5F55;
+    --color-giantsorange: #F46036;
+	--color-angryorange: #FF4700;
+    --color-treepoppy: #FD971F;
+    --color-gamboge: #F49F0A;
+    --color-sandybrown: #FFAD69;
+    --color-maize: #F5E663;
+    --color-mindaro: #C5D86D;
+    --color-pear: #A6E22E;
+    --color-aquamarine: #2CF6B3;
+    --color-teagreen: #C7EFCF;
+    --color-cyberteal: #00BAE9;
+    --color-neonberry: #008DFF;
+    --color-spacecadet: #2E294E;
+    --color-marineblue: #1E3888; 
+    --color-heliotrope: #AE81FF;
+
+	/* BACKGROUNDS */
+
+	/*
+	#ff00d0 rgb(255 0 208) oklch(0.6764 0.2947 339.34)
+	*/
+
+	--accent-hsl: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+	--enthemic-accent: oklch(from var(--accent-hsl) l c h);
 
 	--enthemic-accent-dim: oklch(
 		from var(--enthemic-accent)
@@ -37,58 +120,20 @@ body {
 		h
 	);
 
-	--enthemic-accent-dark: oklch(
-		from var(--enthemic-accent)
-		0.35
-		c
-		h
-	);
+	--enthemic-accent-dark: oklch(from var(--enthemic-accent) 0.35 c h);
+	--enthemic-accent-trans: oklch(from var(--enthemic-accent) l c h / 0.25);
 
-	--enthemic-background-dim: oklch(
-		from var(--background-primary)
-		0.23
-		c
-		h
-	);
+	--enthemic-background-primary: var(--color-murk);
+	--enthemic-background-secondary: var(--color-basalt);
+	--enthemic-background-dim: oklch(from var(--enthemic-background-secondary) calc(l - (l * 0.25)) c h);
+	--enthemic-background-shadow: oklch(from var(--enthemic-background-primary) 0.15 c h);
+	--enthemic-background-faded: oklch(from var(--enthemic-background-primary) l c h / 0.5);
 
-	--enthemic-background-shadow: oklch(
-		from var(--background-primary)
-		0.15
-		c
-		h
-	);
+	/* TEXT */
 
-	--enthemic-background-faded: oklch(
-		from var(--background-primary)
-		0.2
-		c
-		h
-		/
-		0.5
-	);
-
-	/* GENERAL TEXT */
-
-	--enthemic-text-primary: oklch(
-		from #fbfbfe
-		l
-		c
-		h
-	);
-	--enthemic-text-secondary: oklch(
-		from #fbfbfe
-		0.7
-		c
-		h
-	);
-	--enthemic-text-faint: var(--text-faint);
-
-	--enthemic-red: oklch(
-		from red
-		0.5
-		c
-		calc(h - 20)
-	);
+	--enthemic-text-primary: var(--color-pearl);
+	--enthemic-text-secondary: var(--color-tarnishedsilver);
+	--enthemic-text-faint: oklch(0.5103 0 0);
 
 	/* SPECIFICS */
 
@@ -105,14 +150,7 @@ body {
 
 	/* OVERRIDES */
 
-	--background-primary: oklch(
-		from #000
-		0.2
-		c
-		h
-	);
-	
-	--background-secondary: var(--enthemic-background-dim);
+	--radius-s: var(--enthemic-radius-default);
 	--radius-m: var(--enthemic-radius-default);
 	--radius-l: var(--enthemic-radius-default);
 	--input-radius: var(--enthemic-radius-default);
@@ -122,22 +160,35 @@ body {
 	--toggle-thumb-radius: var(--enthemic-radius-default);
 	--slider-thumb-radius: var(--enthemic-radius-default);
 
+	--background-primary: var(--enthemic-background-primary);
+	--background-primary-alt: var(--enthemic-background-dim);
+	--background-secondary: var(--enthemic-background-secondary);
+
+	--text-primary-color: var(--enthemic-text-primary);
+	--text-secondary-color: var(--enthemic-text-secondary);
+
+	--text-normal: var(--enthemic-text-primary);
+	--text-muted: var(--enthemic-text-secondary);
+	--text-faint: var(--color-gunmetal);
+
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
-	--background-modifier-error: var(--enthemic-red);
-
-	/* DEFAULTS */
+	--background-modifier-success: var(--color-pear);
+	--background-modifier-error: var(--color-ruby);
+	--text-error: var(--color-cerise);
 
 	--divider-width: 0px;
 	--tab-outline-width: 0px;
+	--list-indent: 2em;
+	--inline-title-variant: small-caps;
 
 }
 
 body.theme-dark {
 	--tab-divider-color: var(--enthemic-accent-trans);
 
-	--titlebar-background: var(--frame-background);
+	--titlebar-background: var(--enthemic-titlebar);
 	--titlebar-background-focused: var(--enthemic-titlebar);
 
 	--tab-text-color: var(--enthemic-accent-muted);
@@ -172,7 +223,7 @@ body.theme-light {
 		color: var(--enthemic-text-primary);
     }
     .mod-linux .titlebar-button.mod-close:hover, .mod-windows .titlebar-button.mod-close:hover {
-        background-color: var(--background-modifier-error);
+        background-color: var(--color-ruby);
     }
 }
 
@@ -218,7 +269,7 @@ body.theme-light {
 }
 
 .mod-right-split .workspace-tabs:nth-child(even) {
-	background-color: var(--enthemic-background-dim);
+	background-color: var(--background-secondary);
 	border-radius: var(--enthemic-tab-radius);
 }
 
@@ -254,9 +305,9 @@ body.theme-light {
 }
 
 .metadata-container {
-	border: solid var(--enthemic-background-dim) 5px;
+	border: solid var(--background-secondary) 5px;
 	border-radius: var(--enthemic-content-radius) var(--enthemic-content-radius) 0 0;
-	background-color: var(--enthemic-background-faded);
+	background-color: var(--background-primary);
 	padding: 1em;
 	margin-bottom: 0;
 }
@@ -285,6 +336,10 @@ body.theme-light {
 	
 */
 
+.inline-title {
+	color: var(--text-normal);
+}
+
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between vertical splits */
 	border-right: solid var(--enthemic-background-dim) 1px;
@@ -296,9 +351,9 @@ body.theme-light {
 }
 
 .cm-contentContainer {
-	border: solid var(--enthemic-background-dim) 5px;
+	border: solid var(--background-secondary) 5px;
 	border-radius: 0 0 var(--enthemic-content-radius) var(--enthemic-content-radius);
-	background-color: var(--enthemic-background-dim);
+	background-color: var(--background-secondary);
 	padding: 0.25em 1em;
 }
 
