@@ -1,22 +1,5 @@
 body {
-	--enthemic-radius-default: 10px;
-
-	--radius-s: var(--enthemic-radius-default);
-	--radius-m: var(--enthemic-radius-default);
-	--radius-l: var(--enthemic-radius-default);
-	--input-radius: var(--enthemic-radius-default);
-	--tab-radius-active: var(--enthemic-radius-default);
-	--checkbox-radius: var(--enthemic-radius-default);
-	--toggle-radius: var(--enthemic-radius-default);
-	--toggle-thumb-radius: var(--enthemic-radius-default);
-	--slider-thumb-radius: var(--enthemic-radius-default);
-
-	/* Calculations from the Minimal theme */
-
-	/*
-	--tab-container-background: var(--titlebar-background-focused);
-	--titlebar-background-focused: var(--frame-background);
-	*/
+	/* Calculations from the Minimal theme for reference */
 
 	--frame-background-h: var(--accent-h);
     --frame-background-s: var(--accent-s);
@@ -118,6 +101,8 @@ body {
 	*/
 	--enthemic-titlebar: var(--enthemic-accent-dark);
 
+	--enthemic-radius-default: 10px;
+
 	/* OVERRIDES */
 
 	--background-primary: oklch(
@@ -128,6 +113,14 @@ body {
 	);
 	
 	--background-secondary: var(--enthemic-background-dim);
+	--radius-m: var(--enthemic-radius-default);
+	--radius-l: var(--enthemic-radius-default);
+	--input-radius: var(--enthemic-radius-default);
+	--tab-radius-active: var(--enthemic-radius-default);
+	--checkbox-radius: var(--enthemic-radius-default);
+	--toggle-radius: var(--enthemic-radius-default);
+	--toggle-thumb-radius: var(--enthemic-radius-default);
+	--slider-thumb-radius: var(--enthemic-radius-default);
 
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
