@@ -500,7 +500,10 @@ body {
 
 body.theme-dark .file-tree-plugin-view {
 	--oz-fta-header-background-color: var(--background-secondary);
+	--oz-fta-file-pane-file-name-color: var(--nav-item-color);
+}
 
+.file-tree-plugin-view {
 	.oz-folders-action-items, .oz-flex-container {
 		backdrop-filter: none;
 		border-radius: 0;
