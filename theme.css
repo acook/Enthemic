@@ -68,6 +68,13 @@ body {
 		h
 	);
 
+	--enthemic-background-shadow: oklch(
+		from var(--background-primary)
+		0.15
+		c
+		h
+	);
+
 	--enthemic-background-faded: oklch(
 		from var(--background-primary)
 		0.2
@@ -120,6 +127,8 @@ body {
 		h
 	);
 	
+	--background-secondary: var(--enthemic-background-dim);
+
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
@@ -228,25 +237,6 @@ body.theme-light {
 	border-radius: var(--enthemic-tab-radius);
 }
 
-/*
-	make sidebar tabs match main tab style but using the sidebar color
-	the problem with this is that the icons are large and get pushed down
-	in order to have nice enough headroom
-
-	also i never figured out how to make the swoop-into the active tab work
-	like the main tabs do, so they don't really match
-*/
-
-/*
-.mod-sidedock .workspace-tab-header.is-active {
-	background-color: var(--background-secondary);
-}
-
-.mod-left-split .workspace-tab-header-container-inner, .mod-right-split .workspace-tab-header-container-inner {
-  padding: 1px 0 0;
-}
-*/
-
 
 /*
 
@@ -274,6 +264,11 @@ body.theme-light {
 }
 
 .markdown-source-view .metadata-container, .markdown-preview-view .metadata-container {
+	/*
+		by default Obsidian offsets the properties box slightly
+		no idea why
+		but that prevents the proprties and note body from lining up
+	*/
     transform: none;
 }
 
