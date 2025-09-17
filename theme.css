@@ -460,6 +460,14 @@ body {
 	--scrollbar-width: 15px;
 }
 
+.cm-scroller, * {
+	scrollbar-color: transparent transparent;
+}
+
+*:active, *:hover, *:focus-within {
+	scrollbar-color: var(--scrollbar-thumb-bg) transparent;
+}
+
 /*
 
 	SEARCH
