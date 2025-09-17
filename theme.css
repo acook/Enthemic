@@ -486,6 +486,21 @@ body {
 
 /* CALENDAR */
 
+.workspace-tabs.mod-top.mod-top-right-space:has(.workspace-leaf-content[data-type="calendar"]) {
+	/*
+	if the calendar is the top element in the sidebar, make it a fixed size
+	so it doesn't become uselessly large or covered up
+	*/
+	max-height: 330px;
+	min-height: 330px;
+
+	.workspace-leaf-resize-handle {
+		/* disable resize handle since it only causes weird effects on other modules */
+		cursor: inherit;
+		pointer-events: none;
+	}
+} 
+
 .workspace-leaf-content[data-type="calendar"] .view-content {
 	/* reduces the massive chin on it so the pane can be smaller */
 	padding-bottom: var(--size-4-3);
