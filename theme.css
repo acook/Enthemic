@@ -211,6 +211,20 @@ body {
 	--h6-color: var(--color-aquamarine);
 
 	--h1l: var(--text-faint);
+
+	/* code */
+	--code-normal: var(--color-tarnishedsilver);
+	--code-comment: var(--text-faint);
+	--code-function: var(--color-cyberteal);
+	--code-important: var(--color-boldfuchsia); /* doesn't seem to be used? would also affect some regexes? */
+	--code-keyword: var(--color-cerise);
+	--code-operator: var(--pear);
+	--code-property: var(--text-normal);
+	--code-punctuation: var(--text-muted);
+	--code-string: var(--color-maize);
+	--code-tag: var(--color-treepoppy);
+	--code-value: var(--color-heliotrope);
+
 	/* misc */
 
 	--metadata-input-text-color: var(--enthemic-text-secondary);
