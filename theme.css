@@ -280,8 +280,13 @@ body.theme-light {
 */
 
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
-	/* subtle divider between panes */
+	/* subtle divider between vertical splits */
 	border-right: solid var(--enthemic-background-dim) 1px;
+}
+
+.mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
+	/* divider between horizontal splits, same color as background */
+	border-bottom: solid var(--background-primary) 1px;
 }
 
 .cm-contentContainer {
