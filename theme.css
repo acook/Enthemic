@@ -224,6 +224,11 @@ body.theme-light {
 	--tab-container-background: transparent;
 }
 
+.mod-right-split .workspace-tabs:nth-child(even) {
+	background-color: var(--enthemic-background-dim);
+	border-radius: var(--enthemic-tab-radius);
+}
+
 /* SIDE DOCK TABS */
 
 .mod-sidedock .mod-top .workspace-tab-header, .sidebar-toggle-button {
