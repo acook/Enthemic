@@ -277,6 +277,14 @@ body.theme-light {
     transform: none;
 }
 
+.metadata-add-button {
+	/*
+		hide the add property button
+		consider also just hiding .text-button-label and reducing the lower padding
+	*/
+	display: none;
+}
+
 
 /*
 
