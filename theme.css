@@ -171,6 +171,48 @@ body {
 	--text-muted: var(--enthemic-text-secondary);
 	--text-faint: var(--color-gunmetal);
 
+	--alt-font: Jost, var(--font-text);
+    --read-font: "Droid Serif", var(--font-text);
+
+    --h1-size: 2em;
+    --h2-size: 1.75em;
+    --h3-size: 1.5em;
+    --h4-size: 1.25em;
+    --h5-size: 1.25em;
+    --h6-size: 1em;
+
+	--h1-variant: small-caps;
+    --h2-variant: small-caps;
+    --h3-variant: normal;
+    --h4-variant: small-caps;
+    --h5-variant: small-caps;
+    --h6-variant: normal;
+
+	--h1-weight: 500;
+	--h2-weight: 500;
+	--h3-weight: 400;
+	--h4-weight: 500;
+	--h5-weight: 400;
+	--h6-weight: 400;
+
+	--h1-font: var(--alt-font);
+	--h2-font: var(--alt-font);
+	--h3-font: var(--alt-font);
+	--h4-font: var(--alt-font);
+	--h5-font: var(--alt-font);
+	--h6-font: var(--alt-font);
+
+	/* TODO modify the colors so they are all the same brightness */
+	--h1-color: var(--color-cyberteal);
+	--h2-color: var(--color-heliotrope);
+	--h3-color: var(--color-cherryblossom);
+	--h4-color: var(--color-cerise);
+	--h5-color: var(--color-treepoppy);
+	--h6-color: var(--color-aquamarine);
+
+	--h1l: var(--text-faint);
+	/* misc */
+
 	--metadata-input-text-color: var(--enthemic-text-secondary);
 	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
@@ -210,6 +252,41 @@ body.theme-light {
 
 	--titlebar-text-color: var(--enthemic-accent-muted);
 	--titlebar-text-color-focused: var(--enthemic-accent-muted);
+}
+
+/*
+
+	TYPOGRAPHY
+
+*/
+
+.markdown-rendered {
+    /*
+	change the reading font, so that it is easier for me to spot errors
+	this will also affect some things in preview mode like callouts
+	*/
+    font-family: var(--read-font);
+}
+
+.metadata-container .metadata-property-value {
+    font-family: var(--font-monospace);
+}
+
+.inline-title,
+h1, h2, h3, h4, h5, h6,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.publish-renderer :is(h1, h2, h3, h4, h5, h6),
+.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6 {
+    font-feature-settings: "kern" on,"tnum" on,"ss01" on;
+}
+
+.cm-content :not(.cm-line)+.cm-line::first-letter,
+.markdown-rendered :not(.el-p)+.el-p::first-letter {
+	/* make the first letter of the note stand out */
+    font-family: var(--alt-font);
+    font-feature-settings: "kern" on,"tnum" on,"ss01" on;
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
 /*
