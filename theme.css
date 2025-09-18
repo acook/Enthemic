@@ -233,6 +233,9 @@ body {
 	--code-tag: var(--color-treepoppy);
 	--code-value: var(--color-heliotrope);
 
+	--table-row-background-hover: var(--enthemic-accent-dim);
+	--table-row-alt-background-hover: var(--enthemic-accent-trans);
+
 	/* misc */
 
 	--metadata-input-text-color: var(--enthemic-text-secondary);
@@ -579,6 +582,81 @@ body {
 
 */
 
+/*
+
+Restyle the headers of tables in the main rendered view.
+
+By default the headers are the same color as the background so they get completely lost.
+
+Dataview tables and Markdown tables are formatted differently and use different selectors.
+
+- Dataview: .markdown-rendered > div.block-language-dataview > table > thead > tr > th
+- Markdown: .markdown-rendered.el-table > table > thead > tr > th
+
+Dataview wraps the different components of its titles in spans while Obsidian's Markdown tables do not:  span.el-p
+
+    --table-header-background-color: ;
+    var(--frame-icon-color)
+    var(--pill-color)
+
+Color selector for Markdown table headers:
+
+    .markdown-rendered th
+
+*/
+
+.markdown-rendered table>thead>tr>th {
+    --table-header-color: var(--text-normal);
+    --table-header-background-color: var(--enthemic-accent-dark);
+    --table-column-alt-background: var(--enthemic-accent-dark);
+    background-color: var(--table-header-background-color);
+}
+
+
+/* specifically for Dataview tables */
+
+table.dataview>thead>tr>th span.el-p {
+    color: var(--table-header-color);
+    font-weight: bold;
+}
+
+table.dataview>thead>tr>th span.small-text {
+    color: var(--text-normal);
+}
+
+/* NULL */
+table.dataview span em {
+    padding: 0.25em;
+    color: var(--text-faint);
+    font-family: var(--font-monospace);
+}
+
+/* other table stuff */
+
+.markdown-rendered td, .markdown-rendered th {
+    border: none;
+}
+
+tr {
+    --table-background: var(--background-primary);
+    --table-row-alt-background: transparent;
+}
+
+/* nights of the round tables */
+
+th:first-of-type {
+    border-top-left-radius: var(--enthemic-radius-default);
+}
+th:last-of-type {
+    border-top-right-radius: var(--enthemic-radius-default);
+}
+tr:last-of-type td:first-of-type {
+    border-bottom-left-radius: var(--enthemic-radius-default);
+}
+tr:last-of-type td:last-of-type {
+    border-bottom-right-radius: var(--enthemic-radius-default);
+}
+
 .cm-table-widget {
 	--table-text-size: 0.9em;
 	
@@ -676,6 +754,7 @@ body.theme-dark .file-tree-plugin-view {
 		font-size: 1.25em;
 		font-weight: normal;
 		font-family: var(--alt-font);
+		border: none;
 	}
 
 	table.dataview {
