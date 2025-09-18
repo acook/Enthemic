@@ -1020,6 +1020,24 @@ body.theme-dark .file-tree-plugin-view {
 	font-family: var(--font-text);
 }
 
+/* DATAVIEW TABLES */
+
+table.dataview>thead>tr>th span.el-p {
+    color: var(--table-header-color);
+    font-weight: bold;
+}
+
+table.dataview>thead>tr>th span.small-text {
+    color: var(--text-normal);
+}
+
+/* NULL */
+table.dataview span em {
+    color: var(--text-faint);
+    font-family: var(--font-monospace);
+}
+
+
 /* HOME TAB */
 
 .home-tab {
