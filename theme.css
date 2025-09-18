@@ -174,7 +174,7 @@ body {
 	--text-success: var(--color-pear);
 
 	--text-accent: var(--color-accent);
-	--text-accent-hover: var(--color-accent-2);
+	--text-accent-hover: var(--text-normal);
 	--interactive-normal: var(--color-base-00);
 	--interactive-accent-hsl: var(--color-accent-hsl);
 	--interactive-accent: var(--color-accent-1);
@@ -735,8 +735,8 @@ Color selector for Markdown table headers:
 .markdown-source-view.mod-cm6 .cm-table-widget th,
 .markdown-rendered td,
 .markdown-source-view.mod-cm6 .cm-table-widget td {
-	padding: 0.5em 0;
-	/* no cell borders */
+	padding: 10px 10px;
+	/* no individual cell borders */
     border: none;
 
 	&:first-of-type {
@@ -748,11 +748,30 @@ Color selector for Markdown table headers:
 	}
 }
 
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+	/* i've put the padding on the td and th themselves; does that affect anything? */
+	padding: 0;
+}
+
+.markdown-source-view.mod-cm6
+.cm-embed-block:not(.cm-table-widget, .cm-lang-base):hover
+.edit-block-button {
+	color: var(--text-accent);
+	&:hover {
+		color: var(--text-accent-hover);
+	}
+}
+
 /*
 TABLE COLUMN HILITE
 thanks to @alexerlandsson for the inspiration
 - https://codepen.io/alexerlandsson/pen/mPWgpO
 */
+
+.workspace-split.mod-root .view-content:has(.markdown-reading-view) {
+	/* not sure why this was set, but when it is it blocks the column in reading mode; defensively coded to only affect reading mode (or at least roots that *have* a reading mode element) in case it is needed for something else */
+    background-color: transparent;
+}
 
 .cm-html-embed thead > tr > th, .markdown-rendered thead > tr > th, .cm-html-embed tbody > tr > td, .markdown-rendered tbody > tr > td {
 	/* allow the column hilite to escape containment */
@@ -796,7 +815,7 @@ thanks to @alexerlandsson for the inspiration
 	margin: -1px;
 }
 
-/* typography */
+/* table typography */
 
 .cm-table-widget {
 	--table-text-size: 0.9em;
@@ -820,6 +839,8 @@ thanks to @alexerlandsson for the inspiration
     border-radius: var(--enthemic-radius-default);
     --btn-border: solid 5px var(--background-modifier-border);
 }
+
+/* table add row/col buttons */
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
 .markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
