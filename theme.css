@@ -503,14 +503,17 @@ h1::after,
 	border-radius: var(--enthemic-content-radius);
 }
 
+/* CURRENT ACTIVE LINE */
+
 .workspace-leaf-content[data-type="markdown"]
-	:not(.table-cell-wrapper) > * > * > * > * >
+	.cm-editor.cm-focused:not(.table-cell-wrapper) > * > * > * > * >
 	.cm-line.cm-active,
 .workspace-leaf-content[data-type="markdown"]
 	.markdown-source-view.mod-cm6.is-live-preview
 	.HyperMD-quote.cm-active {
 	/*
 	mark the currently active line with a different color
+	only appears when that particular editor pane is focused
 
 	the > * stuff is up there to ensure it doesn't break table formatting. i haven't found a better solution so far
 	*/
@@ -519,7 +522,7 @@ h1::after,
 	/* some element has an odd width, so we have to offset the range by 1 to compensate */
 	--enthemic-active-range-lr-neg:
 		calc((-1 * var(--enthemic-active-range-lr-size)) + 1px);
-
+	
 	background-color: var(--enthemic-active-line-bg);
 	/*
 	hacky way to extend an element's background beyond itself
@@ -541,9 +544,16 @@ h1::after,
 	;
 
 	.cm-inline-code {
-    	background-color: var(--enthemic-active-line-bg);
+    	background-color: var(--enthemic-background-faded);
+	}
+
+	&.HyperMD-codeblock {
+		/* code blocks don't need additional v padding */
+		--enthemic-active-range-tb-size: 0px;
 	}
 }
+
+/* CURRENTLY ACTIVE TABLE CELL */
 
 .table-cell-wrapper:has(.cm-active) {
 	/* add dotted outline to active cell */
