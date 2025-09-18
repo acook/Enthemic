@@ -873,6 +873,11 @@ thanks to @alexerlandsson for the inspiration
 	padding-inline-end: 0.62em;
 }
 
+.markdown-source-view.mod-cm6 .code-block-flair:hover {
+	/* make the copy/language button text hilite when hovered */
+	color: var(--text-accent-hover);
+}
+
 /*
 
 	BLOCKQUOTES
