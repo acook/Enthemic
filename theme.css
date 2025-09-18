@@ -940,3 +940,26 @@ body.theme-dark .file-tree-plugin-view {
 	}
 }
 
+/* KANBAN */
+
+.kanban-plugin{
+	.markdown-rendered {
+		font-family: var(--font-text);
+	}
+
+	.kanban-plugin__lane-title-text p {
+		font-family: var(--alt-font);
+		font-size: large;
+	}
+
+	.kanban-plugin__item {
+		--background-primary: var(--enthemic-background-secondary);
+		--background-modifier-border: var(--background-primary-alt);
+		border: none;
+		border-bottom: solid var(--background-primary-alt) 1px;
+	}
+	.kanban-plugin__item:hover,
+	.kanban-plugin__item-title-wrapper:hover {
+		background-color: var(--interactive-hover);
+	}
+}
