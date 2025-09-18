@@ -732,6 +732,29 @@ tr:last-of-type td:last-of-type {
 	font-family: var(--font-text);
 }
 
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
+	/* make table buttons visible */
+    opacity: 25%;
+    border-radius: var(--enthemic-radius-default);
+    --btn-border: solid 5px var(--background-modifier-border);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
+	/* hide button borders until hover */
+    border: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn:hover {
+    border-bottom: var(--btn-border);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn:hover {
+    border-right: var(--btn-border);
+}
+
+
 /*
 
 	CODE
