@@ -803,7 +803,36 @@ body.theme-dark .file-tree-plugin-view {
 		margin-bottom: 2px;
 		border-bottom: none;
 	}
+
+	.oz-nav-file {
+		border: none;
+		background-color: transparent;
+	}
+
+	.oz-nav-file.is-active {
+		background-color: transparent;
+	}
+
+	.oz-nav-file.is-active .oz-nav-file-title {
+		background-color: var(--enthemic-accent-trans);
+		border-radius: 20px;
+	}
+
+	.oz-nav-file.is-active .oz-nav-file-title-content {
+		background-color: transparent;
+	}
+
+	.oz-nav-file-title {
+		border-radius: 0;
+		padding: 1px 2px 1px 2px;
+	}
+
+	.oz-nav-file .oz-nav-file-title {
+		margin: 5px;
+		display: block;
+	}
 }
+
 
 /* DATAVIEW */
 
