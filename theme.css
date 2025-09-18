@@ -821,6 +821,8 @@ tr:last-of-type td:last-of-type {
 body.theme-dark .file-tree-plugin-view {
 	--oz-fta-header-background-color: var(--background-secondary);
 	--oz-fta-file-pane-file-name-color: var(--nav-item-color);
+	--oz-fta-folder-pane-file-name-color: var(--nav-item-color);
+	--oz-fta-folder-icon-color: var(--enthemic-text-primary);
 }
 
 .file-tree-plugin-view {
@@ -839,8 +841,11 @@ body.theme-dark .file-tree-plugin-view {
 		border-bottom: none;
 	}
 
+	.LazyLoad.is-visible:has(>.oz-nav-file) {
+		margin: 1px 0;
+	}
+
 	.oz-nav-file {
-		border: none;
 		background-color: transparent;
 	}
 
@@ -849,22 +854,44 @@ body.theme-dark .file-tree-plugin-view {
 	}
 
 	.oz-nav-file.is-active .oz-nav-file-title {
-		background-color: var(--enthemic-accent-trans);
-		border-radius: 20px;
+		background-color: var(--nav-item-background-active);
 	}
 
 	.oz-nav-file.is-active .oz-nav-file-title-content {
 		background-color: transparent;
 	}
 
-	.oz-nav-file-title {
-		border-radius: 0;
-		padding: 1px 2px 1px 2px;
+	.oz-nav-file .oz-nav-file-title {
+		display: block;
+		border-radius: 20px;
+		padding: 1px 2px;
 	}
 
-	.oz-nav-file .oz-nav-file-title {
-		margin: 5px;
-		display: block;
+	.oz-nav-file .oz-nav-file-title:hover {
+		background: var(--interactive-hover);
+	}
+
+	.treeview {
+		/* hiding overflow means i can't do evil negative margin tricks */
+		overflow: visible;
+	}
+
+	.oz-folder-element {
+		border-radius: 20px;
+		padding: 1px 8px;
+		margin-left: -8px;
+	}
+
+	.oz-folder-element:has(> * > * > .is-folder-active) {
+		background-color: var(--nav-item-background-active);
+	}
+
+	.oz-folder-element:hover {
+		background-color: var(--interactive-hover);
+	}
+
+	.oz-nav-file-tag {
+		background-color: var(--background-primary-alt);
 	}
 }
 
