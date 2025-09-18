@@ -132,7 +132,7 @@ body {
 	--enthemic-radius-default: 10px;
 
 	--enthemic-active-cell-outline: var(--enthemic-accent);
-	--enthemic-active-line-bg: var(--background-primary-alt);
+	--enthemic-active-line-bg: var(--color-dishwater);
 	--enthemic-active-range-tb-size: 1px;
 	--enthemic-active-range-lr-size: 22px;
 
@@ -152,12 +152,33 @@ body {
 	--background-primary-alt: var(--enthemic-background-dim);
 	--background-secondary: var(--enthemic-background-secondary);
 
+	--background-modifier-border: var(--enthemic-background-secondary);
+	--input-border-width: 0;
+	--background-modifier-form-field: var(--background-primary-alt);
+
 	--text-primary-color: var(--enthemic-text-primary);
 	--text-secondary-color: var(--enthemic-text-secondary);
 
 	--text-normal: var(--enthemic-text-primary);
 	--text-muted: var(--enthemic-text-secondary);
 	--text-faint: var(--color-gunmetal);
+	--text-on-accent: var(--color-pearl);
+	--text-on-accent-inverted: var(--color-basalt);
+
+	--background-modifier-success: var(--color-pear);
+	--background-modifier-error: var(--color-ruby);
+	--text-error: var(--color-cerise);
+	--text-warning: var(--color-giantsorange);
+	--text-success: var(--color-pear);
+
+	--text-accent: var(--color-accent);
+	--text-accent-hover: var(--color-accent-2);
+	--interactive-normal: var(--color-base-00);
+	--interactive-accent-hsl: var(--color-accent-hsl);
+	--interactive-accent: var(--color-accent-1);
+	--interactive-accent-hover: var(--color-accent-2);
+
+	/* --nav-item-background-active: var(--color-dishwater); */
 
 	--alt-font: Jost, var(--font-text);
     --read-font: "Droid Serif", var(--font-text);
@@ -222,11 +243,7 @@ body {
 	/* misc */
 
 	--metadata-input-text-color: var(--enthemic-text-secondary);
-	--text-muted: var(--enthemic-text-faint);
 	--nav-item-color: var(--enthemic-text-secondary);
-	--background-modifier-success: var(--color-pear);
-	--background-modifier-error: var(--color-ruby);
-	--text-error: var(--color-cerise);
 
 	--divider-width: 0px;
 	--tab-outline-width: 0px;
@@ -513,7 +530,7 @@ h1::after,
 	;
 
 	.cm-inline-code {
-    	background-color: var(--background-secondary);
+    	background-color: var(--enthemic-active-line-bg);
 	}
 }
 
@@ -603,8 +620,21 @@ body {
 
 */
 
-.prompt-results {
+.prompt {
 	border: none;
+	background-color: var(--background-secondary);
+}
+
+.prompt-input:focus-within {
+	background-color: var(--interactive-hover);
+}
+
+.suggestion-item.is-selected {
+	background-color: var(--enthemic-accent-dark);
+
+	.suggestion-flair {
+		color: var(--text-primary-color);
+	}
 }
 
 /*
