@@ -516,7 +516,7 @@ h1::after,
 
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between vertical splits */
-	border-right: solid var(--enthemic-background-dim) 1px;
+	border-right: solid var(--background-secondary) 1px;
 }
 
 .mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
