@@ -487,6 +487,11 @@ h1::after,
 	color: var(--text-normal);
 }
 
+.workspace-split {
+	/* this color will show through other transparent elements creating pesky hard-to-trace "borders" between splits */
+    background-color: transparent;
+}
+
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between vertical splits */
 	border-right: solid var(--enthemic-background-dim) 1px;
