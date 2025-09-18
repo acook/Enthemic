@@ -239,7 +239,12 @@ body {
 	--code-tag: var(--color-treepoppy);
 	--code-value: var(--color-heliotrope);
 
-	--table-row-background-hover: var(--enthemic-accent-dim);
+	--table-header-color: var(--text-normal);
+    --table-header-background-color: var(--enthemic-accent-dark);
+	--table-background: var(--nav-item-background-active);
+    --table-row-alt-background: var(--nav-item-background-active);
+	--table-column-alt-background: var(--enthemic-background-faded);
+	--table-row-background-hover: var(--enthemic-accent-trans);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
 	--blockquote-background-color: var(--background-primary-alt);
@@ -553,14 +558,6 @@ h1::after,
 	}
 }
 
-/* CURRENTLY ACTIVE TABLE CELL */
-
-.table-cell-wrapper:has(.cm-active) {
-	/* add dotted outline to active cell */
-	border: dotted var(--active-cell-outline) 1px;
-	margin: -1px;
-}
-
 /* indented paragraphs */
 
 /*
@@ -720,56 +717,86 @@ Color selector for Markdown table headers:
 */
 
 .markdown-rendered table>thead>tr>th {
-    --table-header-color: var(--text-normal);
-    --table-header-background-color: var(--enthemic-accent-dark);
     --table-column-alt-background: var(--enthemic-accent-dark);
     background-color: var(--table-header-background-color);
 }
 
+:not(thead) > tr {
+	/* all non-header rows */
+	transition: background-color 0.25s;
 
-/* specifically for Dataview tables */
-
-table.dataview>thead>tr>th span.el-p {
-    color: var(--table-header-color);
-    font-weight: bold;
+	&:not(:last-of-type) {
+		/* negative space gap between rows */
+		border-bottom: solid 1px transparent;
+	}
 }
 
-table.dataview>thead>tr>th span.small-text {
-    color: var(--text-normal);
-}
-
-/* NULL */
-table.dataview span em {
-    padding: 0.25em;
-    color: var(--text-faint);
-    font-family: var(--font-monospace);
-}
-
-/* other table stuff */
-
-.markdown-rendered td, .markdown-rendered th {
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+	padding: 0.5em 0;
+	/* no cell borders */
     border: none;
+
+	&:first-of-type {
+		padding-left: 20px;
+	}
+
+	&:last-of-type {
+		padding-right: 20px;
+	}
 }
 
-tr {
-    --table-background: var(--background-primary);
-    --table-row-alt-background: transparent;
+/*
+TABLE COLUMN HILITE
+thanks to @alexerlandsson for the inspiration
+- https://codepen.io/alexerlandsson/pen/mPWgpO
+*/
+
+.cm-html-embed thead > tr > th, .markdown-rendered thead > tr > th, .cm-html-embed tbody > tr > td, .markdown-rendered tbody > tr > td {
+	/* allow the column hilite to escape containment */
+    overflow: visible;
 }
 
-/* nights of the round tables */
+.markdown-rendered tbody, .markdown-rendered table {
+	/* the prison was built inside a bigger prison */
+	overflow: hidden;
+	/* nights of the rounded table */
+	border-radius: var(--enthemic-radius-default);
+}
 
-th:first-of-type {
-    border-top-left-radius: var(--enthemic-radius-default);
+.markdown-rendered th, .markdown-rendered td {
+	position: relative;
+		&:before {
+			/* set up the column hilite but make it invisible so we can fade it in */
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: -9999px;
+			bottom: -9999px;
+			background-color: transparent;
+			z-index: -1;
+			pointer-events: none;
+			transition: background 0.5s;
+		}
+	&:hover {
+		&:before {
+			background-color: var(--interactive-hover);
+		}
+	}
 }
-th:last-of-type {
-    border-top-right-radius: var(--enthemic-radius-default);
+
+/* CURRENTLY ACTIVE TABLE CELL */
+
+.table-cell-wrapper:has(.cm-active) {
+	/* add dotted outline to active cell */
+	border: dotted var(--active-cell-outline) 1px;
+	margin: -1px;
 }
-tr:last-of-type td:first-of-type {
-    border-bottom-left-radius: var(--enthemic-radius-default);
-}
-tr:last-of-type td:last-of-type {
-    border-bottom-right-radius: var(--enthemic-radius-default);
-}
+
+/* typography */
 
 .cm-table-widget {
 	--table-text-size: 0.9em;
