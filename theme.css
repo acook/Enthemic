@@ -646,22 +646,50 @@ body {
 
 */
 
+.search-row {
+	input[type=search] {
+		background-color: var(--background-primary-alt);
+		border: none;
+	}
+
+	input[type=search]:focus, input[type=search]:focus-within, input[type=search]:active {
+		box-shadow: none;
+		background-color: var(--interactive-hover);
+	}
+}
+
+.suggestion-container {
+	/* NOTE: this won't look right if the background color isn't predictable! */
+
+	border: none;
+	background-color: var(--background-primary);
+
+	.suggestion-item.is-selected {
+		background-color: var(--enthemic-accent-dark);
+
+		.suggestion-flair {
+			color: var(--text-primary-color);
+		}
+	}
+}
+
 .prompt {
 	border: none;
 	background-color: var(--background-secondary);
-}
 
-.prompt-input:focus-within {
-	background-color: var(--interactive-hover);
-}
+	.prompt-input:focus-within {
+		background-color: var(--interactive-hover);
+	}
 
-.suggestion-item.is-selected {
-	background-color: var(--enthemic-accent-dark);
+	.suggestion-item.is-selected {
+		background-color: var(--enthemic-accent-dark);
 
-	.suggestion-flair {
-		color: var(--text-primary-color);
+		.suggestion-flair {
+			color: var(--text-primary-color);
+		}
 	}
 }
+
 
 /*
 
