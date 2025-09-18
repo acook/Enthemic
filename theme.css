@@ -922,3 +922,21 @@ body.theme-dark .file-tree-plugin-view {
 	/* don't use the read view font in live preview mode */
 	font-family: var(--font-text);
 }
+
+/* HOME TAB */
+
+.home-tab {
+	/* Home Tab uses annoying as hell super specific classes which ruins everything */
+	--background-modifier-form-field: var(--background-secondary) !important;
+
+	.home-tab-searchbar:focus-within, .home-tab-suggestion-container:focus-within {
+		--background-modifier-form-field: var(--interactive-hover) !important;
+	}
+
+	.home-tab-suggestion-container {
+		.suggestion:hover, .suggestion.is-selected {
+			--background-modifier-form-field: var(--nav-item-background-active) !important;
+		}
+	}
+}
+
