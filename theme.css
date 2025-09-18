@@ -594,9 +594,8 @@ and these indicate things like callouts and link previews, and they shouldn't be
 */
 
 .markdown-rendered 
-:not(
-    blockquote, ol li
-) > p:not(:has(div)) {
+:not(blockquote, ol li)
+> p:not(:has(div)) {
     text-indent: 2em;
 }
 
