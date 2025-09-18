@@ -148,7 +148,10 @@ body {
 
 	--enthemic-radius-default: 10px;
 
-	--active-cell-outline: var(--enthemic-accent);
+	--enthemic-active-cell-outline: var(--enthemic-accent);
+	--enthemic-active-line-bg: var(--background-primary-alt);
+	--enthemic-active-range-tb-size: 1px;
+	--enthemic-active-range-lr-size: 22px;
 
 	/* OVERRIDES */
 
@@ -498,16 +501,52 @@ h1::after,
 	border-radius: var(--enthemic-content-radius);
 }
 
+.workspace-leaf-content[data-type="markdown"]
+	:not(.table-cell-wrapper) > * > * > * > * >
+	.cm-line.cm-active,
+.workspace-leaf-content[data-type="markdown"]
+	.markdown-source-view.mod-cm6.is-live-preview
+	.HyperMD-quote.cm-active {
+	/*
+	mark the current line with a different color
+
+	the > * stuff is up there to ensure it doesn't break table formatting. i haven't found a better solution so far
+	*/
+	--enthemic-active-range-tb-neg:
+		calc(-1 * var(--enthemic-active-range-tb-size));
+	/* some element has an odd width, so we have to offset the range by 1 to compensate */
+	--enthemic-active-range-lr-neg:
+		calc((-1 * var(--enthemic-active-range-lr-size)) + 1px);
+
+	background-color: var(--enthemic-active-line-bg);
+	/*
+	hacky way to extend an element's background beyond itself
+	without breaking the layout. order: TL TR BL BR
+	*/
+  	box-shadow:
+		var(--enthemic-active-range-lr-neg)
+		var(--enthemic-active-range-tb-neg)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-size)
+		var(--enthemic-active-range-tb-neg)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-neg)
+		var(--enthemic-active-range-tb-size)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-size)
+		var(--enthemic-active-range-tb-size)
+		var(--enthemic-active-line-bg)
+	;
+
+	.cm-inline-code {
+    	background-color: var(--background-secondary);
+	}
+}
+
 .table-cell-wrapper:has(.cm-active) {
 	/* add dotted outline to active cell */
 	border: dotted var(--active-cell-outline) 1px;
 	margin: -1px;
-	
-	/*--active-line-bg: var(--enthemic-accent-muted);*
-	/* change background color of cell to mark it as active */
-  	/*background-color: var(--active-line-bg);*/
-	/* line at the beginning of the cell to mark it as active */
-	/* box-shadow: inset 0.25em 0 var(--active-line-bg); */
 }
 
 /* scrollbars */
