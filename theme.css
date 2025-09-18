@@ -738,14 +738,6 @@ Color selector for Markdown table headers:
 	padding: 10px 10px;
 	/* no individual cell borders */
     border: none;
-
-	&:first-of-type {
-		padding-left: 20px;
-	}
-
-	&:last-of-type {
-		padding-right: 20px;
-	}
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
