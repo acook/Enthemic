@@ -1017,7 +1017,8 @@ body.theme-dark .file-tree-plugin-view {
 	}
 
 	.oz-nav-file-tag {
-		background-color: var(--background-primary-alt);
+		background-color: oklch(from var(--nav-item-color) l c h / 0.5);
+		color: var(--oz-fta-header-background-color);
 	}
 }
 
