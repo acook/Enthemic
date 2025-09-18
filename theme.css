@@ -202,6 +202,9 @@ body {
 	--h5-font: var(--alt-font);
 	--h6-font: var(--alt-font);
 
+	--hr-color: var(--text-faint);
+	--hr-thickness: 2px;
+
 	/* TODO modify the colors so they are all the same brightness */
 	--h1-color: var(--color-cyberteal);
 	--h2-color: var(--color-heliotrope);
@@ -210,7 +213,7 @@ body {
 	--h5-color: var(--color-treepoppy);
 	--h6-color: var(--color-aquamarine);
 
-	--h1l: var(--text-faint);
+	--h1l: var(--hr-color);
 
 	/* code */
 	--code-normal: var(--color-tarnishedsilver);
@@ -292,6 +295,43 @@ h1, h2, h3, h4, h5, h6,
 .publish-renderer :is(h1, h2, h3, h4, h5, h6),
 .HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6 {
     font-feature-settings: "kern" on,"tnum" on,"ss01" on;
+}
+
+/*
+let's rebalance the padding around headings
+the goal is to ensure that there is more space between the top of a heading and the preceding section than there is between the content of the next, regardless if there are empty lines above and below or no empty lines around at all
+*/
+
+.is-live-preview div.HyperMD-header.cm-line {
+	/*
+	formatting for the header itself
+	this also makes active line highlighting look nicer
+	*/
+    padding-bottom: 5px;
+	padding-top: 5px;
+	margin-top: 5px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:empty,
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:has(br) {
+	/* decrease the effective height of an empty line directly below a heading */
+    font-size: 0.75em;
+    margin-top: -0.25em !important;
+}
+
+h1::after,
+.is-live-preview .HyperMD-header-1 :not(.cm-formatting).cm-header:last-of-type::after {
+    border-bottom: solid var(--hr-thickness) var(--h1l);
+	content: '\00a0';
+    display: block;
+	height: 1px;
+    margin-top: 5px;
+    margin-bottom: -5px;
+}
+
+.hr.cm-line {
+	/* fix HRs not having the proper cursor */
+	cursor: text;
 }
 
 .cm-content :not(.cm-line)+.cm-line::first-letter,
