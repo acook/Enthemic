@@ -390,6 +390,13 @@ h1::after,
 	
 */
 
+.mod-sidedock .view-content {
+	/*
+	get rid of the massive chin
+	*/
+	padding-bottom: 0;
+}
+
 .mod-right-split, .mod-right-split .workspace-tabs:not(.mod-top) {
 	--background-secondary: transparent;
 	--tab-container-background: transparent;
