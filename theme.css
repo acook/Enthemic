@@ -607,7 +607,13 @@ body {
 }
 
 .cm-scroller, * {
+	/* the above * catchall is pretty wild */
 	scrollbar-color: transparent transparent;
+}
+
+.workspace-tab-header-container-inner {
+	/* the above catchall causes weird issues with vsplit right-hand tabs without this */
+	scrollbar-width: none;
 }
 
 *:active, *:hover, *:focus-within {
