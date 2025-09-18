@@ -492,6 +492,28 @@ h1::after,
     background-color: transparent;
 }
 
+/* HACK: super hacky way to hide the divider for the header, but it seems to work ... mostly! */
+
+.mod-top:has(.workspace-leaf-resize-handle) {
+	overflow: visible;
+}
+
+.workspace-tabs.mod-top:not(:first-of-type),
+.workspace-split .mod-top,
+.mod-top-right-space {
+	.workspace-tab-header-container:before {
+		content: "";
+		display: block;
+		position: absolute;
+		translate: calc(-1 * var(--size-4-2) - 1px) 0;
+		height: 100%;
+		width: 1px;
+		background-color: var(--titlebar-background-focused);
+		z-index: 20;
+		pointer-events: none;
+	}
+}
+
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between vertical splits */
 	border-right: solid var(--enthemic-background-dim) 1px;
