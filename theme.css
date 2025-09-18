@@ -115,6 +115,8 @@ body {
 	--enthemic-background-shadow: oklch(from var(--enthemic-background-primary) 0.15 c h);
 	--enthemic-background-faded: oklch(from var(--enthemic-background-primary) l c h / 0.5);
 
+	--enthemic-hover: var(--color-dishwater);
+
 	/* TEXT */
 
 	--enthemic-text-primary: var(--color-pearl);
