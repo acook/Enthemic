@@ -480,6 +480,28 @@ body {
 
 /*
 
+	TABLES
+
+*/
+
+.cm-table-widget {
+	--table-text-size: 0.9em;
+	
+	.table-wrapper thead > tr > th {
+		font-size: 1.25em;
+		font-weight: normal;
+		font-family: var(--alt-font);
+	}
+}
+
+.markdown-source-view .cm-table-widget {
+	/* don't use the read view font in live preview mode */
+	font-family: var(--font-text);
+}
+
+
+/*
+
 	PLUGINS
 
 */
@@ -537,3 +559,21 @@ body.theme-dark .file-tree-plugin-view {
 
 /* DATAVIEW */
 
+.block-language-dataview {
+	--table-text-size: 0.9em;
+	
+	.table-view-table > thead > tr > th {
+		font-size: 1.25em;
+		font-weight: normal;
+		font-family: var(--alt-font);
+	}
+
+	table.dataview {
+    	margin-block-start: 0px;
+	}
+}
+
+.markdown-source-view .block-language-dataview {
+	/* don't use the read view font in live preview mode */
+	font-family: var(--font-text);
+}
