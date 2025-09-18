@@ -552,6 +552,66 @@ h1::after,
 	margin: -1px;
 }
 
+/* indented paragraphs */
+
+/*
+
+    EDIT MODE
+
+.cm-line: (editor/live preview)
+
+- > *
+the .cm-line we want to avoid styling is 5 nested elements deep
+currently the only way i know to for-sure excluse table elements is to specify the exact depth
+but it works
+
+- :has
+there is no way to select elements that have no child tags but may have text content
+but what we can do is enumerate the known child tags
+and select parent tags which don't have them
+
+- .cm-active
+it's weird typing indented and then having it suddenly de-indent,
+but not so weird the other way around,
+so we default to not indented on the active line if it is empty
+
+- br
+Obsidian often sticks a <br> tag into empty sections as a placeholder,
+might have edge cases?
+
+- interferes with list callout plugin, so we exclude it specifically (.lc-list-callout)
+*/
+
+:not(.table-cell-wrapper) > * > * > * > * >
+.cm-line:not(
+    .templater-inline, .templater-command-bg,
+    .HyperMD-codeblock, .HyperMD-quote,
+    .cm-active:empty, .cm-active:not(.lc-list-callout):has(br)
+):not(:has(
+    .cm-header, .cm-hr, .cm-hmd-frontmatter, hr
+)) {
+    text-indent: 2em;
+}
+
+/*
+
+    READING MODE
+
+p: (reader mode)
+usually we're all good, but sometimes divs are weirdly nested inside paragraph tags
+and these indicate things like callouts and link previews, and they shouldn't be indented
+
+- might interfere with plugins (like quiet outline), so we restrict this to rendered markdown sections only
+
+*/
+
+.markdown-rendered 
+:not(
+    blockquote, ol li
+) > p:not(:has(div)) {
+    text-indent: 2em;
+}
+
 /* scrollbars */
 
 body {
