@@ -148,6 +148,8 @@ body {
 
 	--enthemic-radius-default: 10px;
 
+	--active-cell-outline: var(--enthemic-accent);
+
 	/* OVERRIDES */
 
 	--radius-s: var(--enthemic-radius-default);
@@ -495,6 +497,20 @@ h1::after,
 .metadata-container[data-property-count="0"] + .cm-contentContainer {
 	border-radius: var(--enthemic-content-radius);
 }
+
+.table-cell-wrapper:has(.cm-active) {
+	/* add dotted outline to active cell */
+	border: dotted var(--active-cell-outline) 1px;
+	margin: -1px;
+	
+	/*--active-line-bg: var(--enthemic-accent-muted);*
+	/* change background color of cell to mark it as active */
+  	/*background-color: var(--active-line-bg);*/
+	/* line at the beginning of the cell to mark it as active */
+	/* box-shadow: inset 0.25em 0 var(--active-line-bg); */
+}
+
+/* scrollbars */
 
 body {
 	--scrollbar-width: 15px;
