@@ -1,15 +1,4 @@
 body {
-	/* Calculations from the Minimal theme for reference */
-
-	--frame-background-h: var(--accent-h);
-    --frame-background-s: var(--accent-s);
-    --frame-background-l: calc(var(--accent-l) - 25%);
-
-	--frame-background: hsl(var(--frame-background-h), var(--frame-background-s), var(--frame-background-l));
-	--frame-muted-color: hsl(var(--frame-background-h), calc(var(--frame-background-s) - 10%), calc(var(--frame-background-l) + 25%));
-	--frame-outline-color: hsla(var(--frame-background-h), calc(var(--frame-background-s) - 2%), calc(var(--frame-background-l) + 6.5%), 1);
-
-
 	/* PALETTE */
 
 	/*
@@ -24,6 +13,7 @@ body {
 	#9e9ea1 rgb(158, 158, 161) oklch(0.7 0.00396425 287.032) tarnishedsilver : FG
 	#666666 rgb(102, 102, 102) oklch(0.5103 0 0) hemigrey : FG
 
+	#FF00F0 rgb(255 0 208) oklch(0.6764 0.2947 339.34)
 	#F20DC8 oklch(0.6536 0.2819 338.66) boldfuchsia/hotmagenta
 	#7F0068 oklch(0.4044 0.176852 338.5474) darkfuchsia/richpurple
 	#F20DC842 oklch(0.6536 0.2819 338.66 / 25.88%) transboldfuchsia
@@ -99,10 +89,6 @@ body {
 
 	/* BACKGROUNDS */
 
-	/*
-	#ff00d0 rgb(255 0 208) oklch(0.6764 0.2947 339.34)
-	*/
-
 	--accent-hsl: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
 	--enthemic-accent: oklch(from var(--accent-hsl) l c h);
 
@@ -141,9 +127,6 @@ body {
 	--enthemic-tab-indicator-thickness: 0px;
 	--enthemic-content-radius: calc(var(--enthemic-radius-default)*2);
 
-	/*
-	i want to try out a darker tone than I use with Minimal, and also a lighter one
-	*/
 	--enthemic-titlebar: var(--enthemic-accent-dark);
 
 	--enthemic-radius-default: 10px;
@@ -263,20 +246,8 @@ body.theme-dark {
 
 	--titlebar-text-color: var(--enthemic-accent-muted);
 	--titlebar-text-color-focused: var(--enthemic-accent-muted);
-}
 
-body.theme-light {
-	/* TODO everything */
-	--tab-divider-color: var(--enthemic-accent-trans);
-
-	--titlebar-background: var(--enthemic-accent-dim);
-	--titlebar-background-focused: var(--enthemic-accent-dim);
-
-	--tab-text-color: var(--enthemic-accent-muted);
-	--tab-text-color-focused: var(--enthemic-accent-muted);
-
-	--titlebar-text-color: var(--enthemic-accent-muted);
-	--titlebar-text-color-focused: var(--enthemic-accent-muted);
+	--interactive-hover: var(--enthemic-hover);
 }
 
 /*
@@ -398,7 +369,7 @@ h1::after,
 
 /*
 
-	SIDEDOCK
+	SIDEDOCK / SIDEBAR
 	
 */
 
@@ -511,7 +482,7 @@ h1::after,
 	.markdown-source-view.mod-cm6.is-live-preview
 	.HyperMD-quote.cm-active {
 	/*
-	mark the current line with a different color
+	mark the currently active line with a different color
 
 	the > * stuff is up there to ensure it doesn't break table formatting. i haven't found a better solution so far
 	*/
@@ -656,7 +627,6 @@ Dataview tables and Markdown tables are formatted differently and use different 
 Dataview wraps the different components of its titles in spans while Obsidian's Markdown tables do not:  span.el-p
 
     --table-header-background-color: ;
-    var(--frame-icon-color)
     var(--pill-color)
 
 Color selector for Markdown table headers:
@@ -770,6 +740,18 @@ tr:last-of-type td:last-of-type {
 	padding-inline-start: 0.62em;
 	padding-inline-end: 0.62em;
 }
+
+/*
+
+	BLOCKQUOTES
+
+*/
+
+/*
+	wow blockquotes are a pain in the ass in the live editor
+	continue using the snippet for now until i find a better solution
+*/
+
 
 /*
 
