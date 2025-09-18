@@ -216,7 +216,7 @@ body {
 	--code-normal: var(--color-tarnishedsilver);
 	--code-comment: var(--text-faint);
 	--code-function: var(--color-cyberteal);
-	--code-important: var(--color-boldfuchsia); /* doesn't seem to be used? would also affect some regexes? */
+	--code-important: var(--color-boldfuchsia); /* doesn't seem to be used? would also affect some regexes if it were? */
 	--code-keyword: var(--color-cerise);
 	--code-operator: var(--pear);
 	--code-property: var(--text-normal);
@@ -499,6 +499,21 @@ body {
 	font-family: var(--font-text);
 }
 
+/*
+
+	CODE
+
+*/
+
+.markdown-rendered code:not(:has(*)),
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+	/* for inline code only */
+	/* change the default color */
+	color: var(--text-primary-color);
+	/* add a litle bit of space to the beginning and end */
+	padding-inline-start: 0.62em;
+	padding-inline-end: 0.62em;
+}
 
 /*
 
