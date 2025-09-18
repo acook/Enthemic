@@ -242,6 +242,8 @@ body {
 	--table-row-background-hover: var(--enthemic-accent-dim);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
+	--blockquote-background-color: var(--background-primary-alt);
+
 	/* misc */
 
 	--metadata-input-text-color: var(--enthemic-text-secondary);
