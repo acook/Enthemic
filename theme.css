@@ -131,6 +131,14 @@ body {
 
 	--enthemic-titlebar: var(--enthemic-accent-dark);
 
+	--enthemic-workspace-bg: var(--background-primary);
+	--enthemic-content-bg: transparent;
+	--enthemic-sidedock-bg: var(--enthemic-background-secondary);
+	--enthemic-properties-bg: var(--enthemic-background-secondary);
+	--enthemic-properties-border: transparent;
+	--enthemic-properties-radius-top: var(--enthemic-radius-default);
+	--enthemic-properties-radius-bot: var(--enthemic-radius-default);
+
 	--enthemic-radius-default: 10px;
 
 	--enthemic-active-cell-outline: var(--enthemic-accent);
@@ -153,6 +161,8 @@ body {
 	--background-primary: var(--enthemic-background-primary);
 	--background-primary-alt: var(--enthemic-background-dim);
 	--background-secondary: var(--enthemic-background-secondary);
+
+	--ribbon-background: var(--enthemic-sidedock-bg);
 
 	--background-modifier-border: var(--enthemic-background-secondary);
 	--input-border-width: 0;
@@ -401,12 +411,21 @@ h1::after,
 
 .mod-sidedock .view-content {
 	/*
-	get rid of the massive chin
+	get rid of the massive chin on sidedock modules
 	*/
 	padding-bottom: 0;
 }
 
-.mod-right-split, .mod-right-split .workspace-tabs:not(.mod-top) {
+.mod-left-split .workspace-tabs .workspace-leaf {
+    background-color: var(--enthemic-sidedock-bg);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    background-color: var(--enthemic-sidedock-bg);
+}
+
+.mod-right-split,
+.mod-right-split .workspace-tabs:not(.mod-top) {
 	--background-secondary: transparent;
 	--tab-container-background: transparent;
 }
@@ -416,7 +435,7 @@ h1::after,
 	changes every other sidebar module so there is a little contrast
 	we can't use --background-secondary because it is overridden in the sidebar
 	*/
-	background-color: var(--enthemic-background-secondary);
+	background-color: var(--enthemic-sidedock-bg);
 	border-radius: var(--enthemic-tab-radius);
 }
 
@@ -452,10 +471,11 @@ h1::after,
 }
 
 .metadata-container {
-	border: solid var(--background-secondary) 5px;
-	border-radius: var(--enthemic-content-radius) var(--enthemic-content-radius) 0 0;
-	background-color: var(--background-primary);
+	border: solid var(--enthemic-properties-border) 5px;
+	border-radius: var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-bot) var(--enthemic-properties-radius-bot);
+	background-color: var(--enthemic-properties-bg);
 	padding: 1em;
+	padding-bottom: 0;
 	margin-bottom: 0;
 }
 
@@ -516,18 +536,18 @@ h1::after,
 
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
 	/* subtle divider between vertical splits */
-	border-right: solid var(--background-secondary) 1px;
+	border-right: solid var(--enthemic-sidedock-bg) 1px;
 }
 
 .mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
 	/* divider between horizontal splits, same color as background */
-	border-bottom: solid var(--background-primary) 1px;
+	border-bottom: solid var(--enthemic-workspace-bg) 1px;
 }
 
 .cm-contentContainer {
-	border: solid var(--background-secondary) 5px;
+	border: solid var(--enthemic-content-bg) 5px;
 	border-radius: 0 0 var(--enthemic-content-radius) var(--enthemic-content-radius);
-	background-color: var(--background-secondary);
+	background-color: var(--enthemic-content-bg);
 	padding: 0.25em 1em;
 }
 
@@ -945,10 +965,11 @@ thanks to @alexerlandsson for the inspiration
 /* FILE TREE ALTERNATIVE */
 
 body.theme-dark .file-tree-plugin-view {
-	--oz-fta-header-background-color: var(--background-secondary);
+	--oz-fta-header-background-color: transparent;
 	--oz-fta-file-pane-file-name-color: var(--nav-item-color);
 	--oz-fta-folder-pane-file-name-color: var(--nav-item-color);
 	--oz-fta-folder-icon-color: var(--enthemic-text-primary);
+	--oz-fta-folder-indendation-guide-color: var(--enthemic-text-faint);
 }
 
 .file-tree-plugin-view {
@@ -957,8 +978,17 @@ body.theme-dark .file-tree-plugin-view {
 		border-radius: 0;
 	}
 
+	.oz-folders-action-items {
+		background-color: var(--enthemic-sidedock-bg);
+	}
+
 	.oz-file-tree-header,  .oz-flex-container {
 		margin: 0;
+		border-radius: 0;
+	}
+
+	.oz-file-tree-header-wrapper {
+		background-color: var(--enthemic-sidedock-bg);
 	}
 
 	#file-tree-divider {
@@ -1017,8 +1047,8 @@ body.theme-dark .file-tree-plugin-view {
 	}
 
 	.oz-nav-file-tag {
-		background-color: oklch(from var(--nav-item-color) l c h / 0.5);
-		color: var(--oz-fta-header-background-color);
+		background-color: var(--enthemic-text-faint);
+		color: var(--enthemic-background-primary);
 	}
 }
 
