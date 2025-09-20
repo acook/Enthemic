@@ -792,14 +792,6 @@ Color selector for Markdown table headers:
 	padding: 0;
 }
 
-.markdown-source-view.mod-cm6
-.cm-embed-block:not(.cm-table-widget, .cm-lang-base):hover
-.edit-block-button {
-	color: var(--text-accent);
-	&:hover {
-		color: var(--text-accent-hover);
-	}
-}
 
 /*
 TABLE COLUMN HILITE
@@ -928,6 +920,26 @@ thanks to @alexerlandsson for the inspiration
 	continue using the snippet for now until i find a better solution
 */
 
+/*
+
+	CALLOUTS
+
+*/
+
+.markdown-source-view.mod-cm6
+.cm-embed-block:not(.cm-table-widget) {
+	/* give each callout their own perfect color button! mix-blend-mode is very finicky and requires a background on the immediate parent even if its not used; the radius is needed to top is from poking out of the corners */
+	background-color: var(--background-secondary);
+	border-radius: var(--enthemic-radius-default);
+
+	&:hover .edit-block-button {
+		mix-blend-mode: color-dodge;
+
+		&:hover {
+			color: var(--text-accent-hover);
+		}
+	}
+}
 
 /*
 
