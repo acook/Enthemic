@@ -138,6 +138,10 @@ body {
 	--enthemic-properties-border: transparent;
 	--enthemic-properties-radius-top: var(--enthemic-radius-default);
 	--enthemic-properties-radius-bot: var(--enthemic-radius-default);
+	--enthemic-input-bg: var(--background-primary-alt);
+	--enthemic-input-bg-focus: var(--enthemic-active-line-bg);
+	--enthemic-input-fg-focus: var(--enthemic-text-primary);
+	--enthemic-input-fg-extra: var(--enthemic-text-secondary);
 
 	--enthemic-radius-default: 10px;
 
@@ -151,7 +155,6 @@ body {
 	--radius-s: var(--enthemic-radius-default);
 	--radius-m: var(--enthemic-radius-default);
 	--radius-l: var(--enthemic-radius-default);
-	--input-radius: var(--enthemic-radius-default);
 	--tab-radius-active: var(--enthemic-radius-default);
 	--checkbox-radius: var(--enthemic-radius-default);
 	--toggle-radius: var(--enthemic-radius-default);
@@ -164,9 +167,10 @@ body {
 
 	--ribbon-background: var(--enthemic-sidedock-bg);
 
-	--background-modifier-border: var(--enthemic-background-secondary);
+	--input-radius: var(--enthemic-radius-default);
 	--input-border-width: 0;
-	--background-modifier-form-field: var(--background-primary-alt);
+	--input-border-width-focus: 0;
+	--prompt-border-color: transparent;
 
 	--text-primary-color: var(--enthemic-text-primary);
 	--text-secondary-color: var(--enthemic-text-secondary);
@@ -284,6 +288,13 @@ body.theme-dark {
 	--titlebar-text-color-focused: var(--enthemic-accent-muted);
 
 	--interactive-hover: var(--enthemic-hover);
+
+	--input-text-bg-color: var(--enthemic-input-bg);
+	/* modifier hover is used by tabs and all kinds of stuff! */
+	/* --background-modifier-hover: var(--enthemic-hover); */
+	--background-modifier-form-field: var(--enthemic-input-bg);
+	--background-modifier-form-field-hover: var(--enthemic-hover);
+	--background-modifier-border: transparent;
 }
 
 /*
@@ -686,52 +697,57 @@ body {
 
 /*
 
-	SEARCH
+	SEARCH and INPUT
 
 */
 
-.search-row {
-	input[type=search] {
-		background-color: var(--background-primary-alt);
-		border: none;
-	}
-
-	input[type=search]:focus, input[type=search]:focus-within, input[type=search]:active {
-		box-shadow: none;
-		background-color: var(--interactive-hover);
-	}
+textarea:active, .multi-select-container:active, input.metadata-input-text:active, input[type='date']:active, input[type='datetime-local']:active, input[type='text']:active, input[type='search']:active, input[type='email']:active, input[type='password']:active, input[type='number']:active, textarea:focus, .multi-select-container:focus, input.metadata-input-text:focus, input[type='date']:focus, input[type='datetime-local']:focus, input[type='text']:focus, input[type='search']:focus, input[type='email']:focus, input[type='password']:focus, input[type='number']:focus {
+	background-color: var(--enthemic-input-bg-focus);
 }
 
-.suggestion-container {
+/* sidedock search */
+
+.suggestion-container.mod-search-suggestion {
+	background-color: transparent;
+	border-color: var(--enthemic-input-bg);
+	box-shadow: none;
+ }
+
+.suggestion-container.mod-search-suggestion .suggestion {
 	/* NOTE: this won't look right if the background color isn't predictable! */
 
-	border: none;
-	background-color: var(--background-primary);
+	background-color: var(--enthemic-input-bg);
 
 	.suggestion-item.is-selected {
-		background-color: var(--enthemic-accent-dark);
-
 		.suggestion-flair {
-			color: var(--text-primary-color);
+			color: var(--enthemic-input-fg-focus);
 		}
+	}
+
+	.search-suggest-info-text {
+		color: var(--enthemic-input-fg-extra);
 	}
 }
 
-.prompt {
-	border: none;
-	background-color: var(--background-secondary);
+/* pop-up open dialog */
 
-	.prompt-input:focus-within {
-		background-color: var(--interactive-hover);
+.prompt {
+	background-color: var(--enthemic-input-bg);
+
+	border-width: 0;
+
+	.prompt-input {
+		&, &:hover, &:focus, &:focus-visible {
+			border-width: 0;
+		}
 	}
 
 	.suggestion-item.is-selected {
-		background-color: var(--enthemic-accent-dark);
-
 		.suggestion-flair {
-			color: var(--text-primary-color);
+			color: var(--enthemic-input-fg-focus);
 		}
 	}
+
 }
 
 
@@ -1115,17 +1131,14 @@ table.dataview span em {
 /* HOME TAB */
 
 .home-tab {
-	/* Home Tab uses annoying as hell super specific classes which ruins everything */
-	--background-modifier-form-field: var(--background-secondary) !important;
+	/* Home Tab uses annoying as hell super specific classes which makes it annoying to style, so i just use !important like an animal */
 
 	.home-tab-searchbar:focus-within, .home-tab-suggestion-container:focus-within {
-		--background-modifier-form-field: var(--interactive-hover) !important;
+		--background-modifier-form-field: var(--enthemic-input-bg-focus) !important;
 	}
 
-	.home-tab-suggestion-container {
-		.suggestion:hover, .suggestion.is-selected {
-			--background-modifier-form-field: var(--nav-item-background-active) !important;
-		}
+	.home-tab-suggestion-filepath {
+		/* color: var(--enthemic-input-fg-extra); */
 	}
 }
 
