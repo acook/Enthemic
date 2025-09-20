@@ -900,7 +900,7 @@ thanks to @alexerlandsson for the inspiration
 	/* make table buttons visible */
     opacity: 25%;
     border-radius: var(--enthemic-radius-default);
-    --btn-border: solid 5px var(--background-modifier-border);
+    --btn-border: solid 5px var(--enthemic-hover);
 }
 
 /* table add row/col buttons */
