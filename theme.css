@@ -904,9 +904,15 @@ thanks to @alexerlandsson for the inspiration
 	padding-inline-end: 0.62em;
 }
 
-.markdown-source-view.mod-cm6 .code-block-flair:hover {
-	/* make the copy/language button text hilite when hovered */
-	color: var(--text-accent-hover);
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .code-block-flair {
+	/* make a sutbtle color to display the language of the block */
+	mix-blend-mode: color-dodge;
+	color: var(--text-secondary-color);
+
+	&:hover {
+		/* make the copy/language button text hilite when hovered */
+		color: var(--text-accent-hover);
+	}
 }
 
 /*
@@ -936,6 +942,7 @@ thanks to @alexerlandsson for the inspiration
 		mix-blend-mode: color-dodge;
 
 		&:hover {
+			mix-blend-mode: normal;
 			color: var(--text-accent-hover);
 		}
 	}
