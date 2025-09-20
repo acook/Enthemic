@@ -616,6 +616,18 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	}
 }
 
+/* FOOTNOTES and POPUPS */
+
+.popover, .hover-popover {
+	border: none;
+	background-color: var(--enthemic-input-bg-focus);
+}
+
+.popover.hover-popover.is-editing {
+	outline: none;
+	border: solid 1px var(--input-text-bg-color);
+}
+
 /* indented paragraphs */
 
 /*
