@@ -942,8 +942,8 @@ thanks to @alexerlandsson for the inspiration
 	if the calendar is the top element in the sidebar, make it a fixed size
 	so it doesn't become uselessly large or covered up
 	*/
-	max-height: 330px;
-	min-height: 330px;
+	max-height: 23em;
+	min-height: 23em;
 
 	.workspace-leaf-resize-handle {
 		/* disable resize handle since it only causes weird effects on other modules */
