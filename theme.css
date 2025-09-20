@@ -360,8 +360,12 @@ h1::after,
 	cursor: text;
 }
 
-.cm-content :not(.cm-line)+.cm-line::first-letter,
-.markdown-rendered :not(.el-p)+.el-p::first-letter {
+.cm-content :not(.cm-line)+.cm-line:not(:has(
+	.cm-footref, .cm-quote
+))::first-letter,
+.markdown-rendered :not(.el-p)+.el-p:not(:has(
+	.footnote-ref
+))::first-letter {
 	/* make the first letter of the note stand out */
     font-family: var(--alt-font);
     font-feature-settings: "kern" on,"tnum" on,"ss01" on;
