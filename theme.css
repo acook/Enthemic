@@ -172,6 +172,9 @@ body {
 	--input-border-width-focus: 0;
 	--prompt-border-color: transparent;
 
+	--modal-radius: var(--enthemic-radius-default);
+	--modal-border-width: 0;
+
 	--text-primary-color: var(--enthemic-text-primary);
 	--text-secondary-color: var(--enthemic-text-secondary);
 
@@ -986,7 +989,7 @@ thanks to @alexerlandsson for the inspiration
 
 */
 
-/* CALENDAR */
+/* CALENDAR PLUGIN */
 
 .workspace-tabs.mod-top.mod-top-right-space:has(.workspace-leaf-content[data-type="calendar"]) {
 	/*
@@ -1013,7 +1016,7 @@ thanks to @alexerlandsson for the inspiration
 	}
 }
 
-/* FILE TREE ALTERNATIVE */
+/* FILE TREE ALTERNATIVE PLUGIN */
 
 body.theme-dark .file-tree-plugin-view {
 	--oz-fta-header-background-color: transparent;
@@ -1104,7 +1107,7 @@ body.theme-dark .file-tree-plugin-view {
 }
 
 
-/* DATAVIEW */
+/* DATAVIEW PLUGIN */
 
 .block-language-dataview {
 	--table-text-size: 0.9em;
@@ -1126,7 +1129,7 @@ body.theme-dark .file-tree-plugin-view {
 	font-family: var(--font-text);
 }
 
-/* DATAVIEW TABLES */
+/* DATAVIEW PLUGIN TABLES */
 
 table.dataview>thead>tr>th span.el-p {
     color: var(--table-header-color);
@@ -1144,7 +1147,7 @@ table.dataview span em {
 }
 
 
-/* HOME TAB */
+/* HOME TAB PLUGIN */
 
 .home-tab {
 	/* Home Tab uses annoying as hell super specific classes which makes it annoying to style, so i just use !important like an animal */
@@ -1158,7 +1161,7 @@ table.dataview span em {
 	}
 }
 
-/* KANBAN */
+/* KANBAN PLUGIN */
 
 .kanban-plugin{
 	.markdown-rendered {
@@ -1171,13 +1174,27 @@ table.dataview span em {
 	}
 
 	.kanban-plugin__item {
-		--background-primary: var(--enthemic-background-secondary);
-		--background-modifier-border: var(--background-primary-alt);
+		--background-primary: transparent;
+		--background-modifier-border: transparent;
 		border: none;
-		border-bottom: solid var(--background-primary-alt) 1px;
+		border-bottom: solid var(--background-modifier-border) 1px;
 	}
 	.kanban-plugin__item:hover,
 	.kanban-plugin__item-title-wrapper:hover {
 		background-color: var(--interactive-hover);
 	}
+}
+
+/* SETTINGS MANAGEMENT PLUGIN */
+
+/* make the plugins in the grid layout have contrasting backgrounds */
+.pm-grid .plugin-list-plugins, .pm-grid .installed-plugins-container {
+	.setting-item.mod-toggle {
+		background-color: var(--enthemic-sidedock-bg);
+	}
+}
+
+	/* snippets aren't in a convinient container, so we have to do some trickery to select only the items at the end of the list after the last heading */
+.pm-grid .setting-item.setting-item-heading ~ .setting-item:not(.setting-item-heading, :has(~ .setting-item-heading)) {
+	background-color: var(--enthemic-sidedock-bg);
 }
