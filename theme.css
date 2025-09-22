@@ -969,9 +969,25 @@ thanks to @alexerlandsson for the inspiration
 
 .markdown-source-view.mod-cm6
 .cm-embed-block:not(.cm-table-widget) {
-	/* give each callout their own perfect color button! mix-blend-mode is very finicky and requires a background on the immediate parent even if its not used; the radius is needed to top is from poking out of the corners */
-	background-color: var(--background-secondary);
+	/*
+	give each callout their own perfectly colored button!
+	mix-blend-mode is very finicky and requires that the immediate parent has a background set even if it ends up being composited with something between them instead
+	the radius is needed to top its corners from poking out behind various overlays
+
+	i choose the block background which darkens transparent callouts and just in case it ends up visible somewhere i haven't discovered yet, and also it is consistent even in sidedocks, if i confirm its not used anywhere else i can simply this section by removing the radius and just setting it to content-bg which should remove the need for MCL snippet handling too
+
+	the block background may not work for light mode
+	*/
+	background-color: var(--enthemic-block-bg);
 	border-radius: var(--enthemic-radius-default);
+
+	/* support for efemkay's Modular CSS Layout snippet collection */
+	&:has(
+		[data-callout="blank-container"],
+		[data-callout="multi-column"]
+	) {
+		background-color: var(--enthemic-content-bg);
+	}
 
 	&:hover .edit-block-button {
 		mix-blend-mode: color-dodge;
