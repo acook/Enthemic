@@ -142,6 +142,7 @@ body {
 	--enthemic-input-bg-focus: var(--enthemic-active-line-bg);
 	--enthemic-input-fg-focus: var(--enthemic-text-primary);
 	--enthemic-input-fg-extra: var(--enthemic-text-secondary);
+	--enthemic-block-bg: var(--background-primary-alt);
 
 	--enthemic-radius-default: 10px;
 
@@ -268,7 +269,7 @@ body {
 	--table-row-background-hover: var(--enthemic-accent-trans);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
-	--blockquote-background-color: var(--background-primary-alt);
+	--blockquote-background-color: var(--enthemic-block-bg);
 
 	/* misc */
 
