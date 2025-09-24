@@ -722,6 +722,11 @@ body {
 	scrollbar-color: var(--scrollbar-thumb-bg) transparent;
 }
 
+/* center content relative to the scrollbar gutter, particularly visible with active line hilite */
+.view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+	padding-right: calc(var(--file-margins) - var(--scrollbar-width));
+}
+
 /*
 
 	SEARCH and INPUT
