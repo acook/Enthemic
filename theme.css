@@ -145,7 +145,11 @@ body {
 
 	--enthemic-radius-default: 10px;
 
-	--enthemic-active-cell-outline: var(--enthemic-accent);
+	--enthemic-table-cell-padding: 10px;
+
+	--enthemic-active-cell-border: var(--enthemic-accent);
+	--enthemic-active-cell-thickness: 2px;
+	--enthemic-active-cell-padding: calc(var(--enthemic-table-cell-padding) - var(--enthemic-active-cell-thickness));
 	--enthemic-active-line-bg: var(--color-dishwater);
 	--enthemic-active-range-tb-size: 1px;
 	--enthemic-active-range-lr-size: 22px;
@@ -817,16 +821,16 @@ Color selector for Markdown table headers:
 .markdown-source-view.mod-cm6 .cm-table-widget th,
 .markdown-rendered td,
 .markdown-source-view.mod-cm6 .cm-table-widget td {
-	padding: 10px 10px;
 	/* no individual cell borders */
     border: none;
 }
 
-.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
-	/* i've put the padding on the td and th themselves; does that affect anything? */
-	padding: 0;
+.markdown-rendered td,
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 .cm-table-widget td .table-cell-wrapper,
+.markdown-source-view.mod-cm6 .cm-table-widget th .table-cell-wrapper {	
+	padding: 10px 10px;
 }
-
 
 /*
 TABLE COLUMN HILITE
@@ -875,10 +879,12 @@ thanks to @alexerlandsson for the inspiration
 
 /* CURRENTLY ACTIVE TABLE CELL */
 
-.table-cell-wrapper:has(.cm-active) {
+.markdown-source-view.mod-cm6 .cm-table-widget td:has(.cm-active) .table-cell-wrapper {
 	/* add dotted outline to active cell */
-	border: dotted var(--active-cell-outline) 1px;
-	margin: -1px;
+	padding: var(--enthemic-active-cell-padding);
+	border: dotted var(--enthemic-active-cell-thickness) var(--enthemic-active-cell-border);
+	/* change background to be the same as the active line, even though it isn't super visible */
+	background-color: var(--enthemic-active-line-bg);
 }
 
 /* table typography */
