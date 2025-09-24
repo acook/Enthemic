@@ -134,6 +134,7 @@ body {
 	--enthemic-workspace-bg: var(--background-primary);
 	--enthemic-content-bg: transparent;
 	--enthemic-sidedock-bg: var(--enthemic-background-secondary);
+	--enthemic-sidedock-bg-alt: transparent;
 	--enthemic-properties-bg: var(--enthemic-background-secondary);
 	--enthemic-properties-border: transparent;
 	--enthemic-properties-radius-top: var(--enthemic-radius-default);
@@ -449,8 +450,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 .mod-right-split,
 .mod-right-split .workspace-tabs:not(.mod-top) {
-	--background-secondary: transparent;
-	--tab-container-background: transparent;
+	--background-secondary: var(--enthemic-sidedock-bg-alt);
+	--tab-container-background: var(--enthemic-sidedock-bg-alt);
 }
 
 .mod-right-split .workspace-tabs:nth-child(even) {
