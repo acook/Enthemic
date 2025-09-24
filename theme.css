@@ -154,7 +154,12 @@ body {
 	--enthemic-active-cell-padding: calc(var(--enthemic-table-cell-padding) - var(--enthemic-active-cell-thickness));
 	--enthemic-active-line-bg: var(--color-dishwater);
 	--enthemic-active-range-tb-size: 1px;
-	--enthemic-active-range-lr-size: 22px;
+	--enthemic-active-range-lr-size: 5cqi;
+	--enthemic-active-range-tb-neg:
+		calc(-1 * var(--enthemic-active-range-tb-size));
+	/* some element has an odd width, so we have to offset the range by 1 to compensate */
+	--enthemic-active-range-lr-neg:
+		calc((-1 * var(--enthemic-active-range-lr-size)) + 1px);
 
 	/* OVERRIDES */
 
@@ -593,12 +598,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 	the > * stuff is up there to ensure it doesn't break table formatting. i haven't found a better solution so far
 	*/
-	--enthemic-active-range-tb-neg:
-		calc(-1 * var(--enthemic-active-range-tb-size));
-	/* some element has an odd width, so we have to offset the range by 1 to compensate */
-	--enthemic-active-range-lr-neg:
-		calc((-1 * var(--enthemic-active-range-lr-size)) + 1px);
-	
 	background-color: var(--enthemic-active-line-bg);
 	/*
 	hacky way to extend an element's background beyond itself
@@ -618,6 +617,9 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		var(--enthemic-active-range-tb-size)
 		var(--enthemic-active-line-bg)
 	;
+
+	/* overlay adjacent code blocks */
+	z-index: 1;
 
 	.cm-inline-code {
     	background-color: var(--enthemic-background-faded);
