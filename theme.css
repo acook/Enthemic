@@ -5,7 +5,7 @@ body {
 
 	#1B1D1E oklch(0.229 0.0036 228.96) murk : BG
 	#232526 oklch(0.2628 0.0035 228.93) basalt : BG
-	#293739 oklch(0.3251 0.0188 207.05) dishwater : BG
+	#293739 rgb(41, 55, 57) oklch(0.3251 0.0188 207.05) dishwater : BG
 	#465457 oklch(0.4349 0.0183 212.09) gunmetal : FG looks less green in VS Code than in browser
 	#F8F8F2 oklch(0.9775 0.0079 106.55) pearl : FG
 
