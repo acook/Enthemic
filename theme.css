@@ -559,6 +559,11 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	}
 }
 
+.metadata-container .collapse-indicator,
+.markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
+	cursor: pointer;
+}
+
 .metadata-properties-heading {
 	position: absolute;
 	top: 5px;
