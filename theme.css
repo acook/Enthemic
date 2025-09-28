@@ -101,7 +101,7 @@ body {
 
 	--enthemic-accent-muted: oklch(
 		from var(--enthemic-accent)
-		calc(l - (l * 0.1))
+		calc(1 - (l + (l * 0.25))/2)
 		calc(c - (c * 0.25))
 		h
 	);
