@@ -546,6 +546,18 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 		--collapse-icon-color-collapsed: var(--text-secondary-color);
 
+		&::after {
+			content: "expand properties";
+			position: absolute;
+			top: 7px;
+			left: 2em;
+			color: var(--titlebar-text-color);
+			font-variant-caps: small-caps;
+
+			opacity: 0;
+			transition: opacity 0.5s;
+		}
+
 		&:hover {
 			background-color: var(--enthemic-titlebar-bg);
 
@@ -572,6 +584,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 			svg {
 				display: block;
 				margin-top: -0.5em;
+			}
+
+			&:hover::after {
+				opacity: 1;
 			}
 		}
 	}
