@@ -109,11 +109,11 @@ body {
 	--enthemic-accent-dark: oklch(from var(--enthemic-accent) 0.35 c h);
 	--enthemic-accent-trans: oklch(from var(--enthemic-accent) l c h / 0.25);
 
-	--enthemic-background-primary: var(--color-murk);
-	--enthemic-background-secondary: var(--color-basalt);
-	--enthemic-background-dim: oklch(from var(--enthemic-background-secondary) calc(l - (l * 0.25)) c h);
-	--enthemic-background-shadow: oklch(from var(--enthemic-background-primary) 0.15 c h);
-	--enthemic-background-faded: oklch(from var(--enthemic-background-primary) l c h / 0.5);
+	--enthemic-bg-primary: var(--color-murk);
+	--enthemic-bg-secondary: var(--color-basalt);
+	--enthemic-bg-dim: oklch(from var(--enthemic-bg-secondary) calc(l - (l * 0.25)) c h);
+	--enthemic-bg-shadow: oklch(from var(--enthemic-bg-primary) 0.15 c h);
+	--enthemic-bg-faded: oklch(from var(--enthemic-bg-primary) l c h / 0.5);
 
 	--enthemic-hover: var(--color-dishwater);
 
@@ -129,13 +129,13 @@ body {
 	--enthemic-tab-indicator-thickness: 0px;
 	--enthemic-content-radius: calc(var(--enthemic-radius-default)*2);
 
-	--enthemic-titlebar: var(--enthemic-accent-dark);
+	--enthemic-titlebar-bg: var(--enthemic-accent-dark);
 
 	--enthemic-workspace-bg: var(--background-primary);
 	--enthemic-content-bg: transparent;
-	--enthemic-sidedock-bg: var(--enthemic-background-secondary);
+	--enthemic-sidedock-bg: var(--enthemic-bg-secondary);
 	--enthemic-sidedock-bg-alt: transparent;
-	--enthemic-properties-bg: var(--enthemic-background-secondary);
+	--enthemic-properties-bg: var(--enthemic-bg-secondary);
 	--enthemic-properties-border: transparent;
 	--enthemic-properties-radius-top: var(--enthemic-radius-default);
 	--enthemic-properties-radius-bot: var(--enthemic-radius-default);
@@ -172,9 +172,9 @@ body {
 	--toggle-thumb-radius: var(--enthemic-radius-default);
 	--slider-thumb-radius: var(--enthemic-radius-default);
 
-	--background-primary: var(--enthemic-background-primary);
-	--background-primary-alt: var(--enthemic-background-dim);
-	--background-secondary: var(--enthemic-background-secondary);
+	--background-primary: var(--enthemic-bg-primary);
+	--background-primary-alt: var(--enthemic-bg-dim);
+	--background-secondary: var(--enthemic-bg-secondary);
 
 	--ribbon-background: var(--enthemic-sidedock-bg);
 
@@ -271,7 +271,7 @@ body {
     --table-header-background-color: var(--enthemic-accent-dark);
 	--table-background: var(--nav-item-background-active);
     --table-row-alt-background: var(--nav-item-background-active);
-	--table-column-alt-background: var(--enthemic-background-faded);
+	--table-column-alt-background: var(--enthemic-bg-faded);
 	--table-row-background-hover: var(--enthemic-accent-trans);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
@@ -292,8 +292,8 @@ body {
 body.theme-dark {
 	--tab-divider-color: var(--enthemic-accent-trans);
 
-	--titlebar-background: var(--enthemic-titlebar);
-	--titlebar-background-focused: var(--enthemic-titlebar);
+	--titlebar-background: var(--enthemic-titlebar-bg);
+	--titlebar-background-focused: var(--enthemic-titlebar-bg);
 
 	--tab-text-color: var(--enthemic-accent-muted);
 	--tab-text-color-focused: var(--enthemic-accent-muted);
@@ -622,7 +622,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	z-index: 1;
 
 	.cm-inline-code {
-    	background-color: var(--enthemic-background-faded);
+    	background-color: var(--enthemic-bg-faded);
 	}
 
 	&.HyperMD-codeblock {
@@ -1133,7 +1133,7 @@ body.theme-dark .file-tree-plugin-view {
 
 	.oz-nav-file-tag {
 		background-color: var(--enthemic-text-faint);
-		color: var(--enthemic-background-primary);
+		color: var(--enthemic-bg-primary);
 	}
 }
 
