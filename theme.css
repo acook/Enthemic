@@ -613,6 +613,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	hacky way to extend an element's background beyond itself
 	without breaking the layout. order: TL TR BL BR
 	*/
+	--enthemic-active-range-lr-size2: calc(2 * var(--enthemic-active-range-lr-size));
+	--enthemic-active-range-lr-neg2: calc(2 * var(--enthemic-active-range-lr-neg));
   	box-shadow:
 		var(--enthemic-active-range-lr-neg)
 		var(--enthemic-active-range-tb-neg)
@@ -624,6 +626,19 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		var(--enthemic-active-range-tb-size)
 		var(--enthemic-active-line-bg),
 		var(--enthemic-active-range-lr-size)
+		var(--enthemic-active-range-tb-size)
+		var(--enthemic-active-line-bg),
+
+		var(--enthemic-active-range-lr-neg2)
+		var(--enthemic-active-range-tb-neg)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-size2)
+		var(--enthemic-active-range-tb-neg)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-neg2)
+		var(--enthemic-active-range-tb-size)
+		var(--enthemic-active-line-bg),
+		var(--enthemic-active-range-lr-size2)
 		var(--enthemic-active-range-tb-size)
 		var(--enthemic-active-line-bg)
 	;
