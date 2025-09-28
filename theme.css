@@ -87,6 +87,9 @@ body {
     --color-marineblue: #1E3888; 
     --color-heliotrope: #AE81FF;
 
+	/* HTML canvas/graph doesn't support oklch */
+	--color-dishwater-hex: #465457;
+
 	/* BACKGROUNDS */
 
 	--accent-hsl: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
@@ -275,6 +278,10 @@ body {
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
 	--blockquote-background-color: var(--enthemic-block-bg);
+
+	/* graph */
+
+	--graph-line: var(--color-dishwater-hex);
 
 	/* misc */
 
