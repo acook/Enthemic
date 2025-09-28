@@ -522,7 +522,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	background-color: var(--enthemic-properties-bg);
 	padding: 1em;
 	overflow: hidden;
-	transition: background 0.5s, margin 0.5s;
+	transition: background 1s, margin 0.5s;
 
 	&.is-collapsed {
 		background-color: transparent;
@@ -542,7 +542,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		display: block;
 		border: solid transparent 5px;
 		height: 100vh;
-		transition: background 0.5s, opacity 0.5s;
+		transition: background 0.5s, opacity 0.25s;
 
 		--collapse-icon-color-collapsed: var(--text-secondary-color);
 
@@ -564,6 +564,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 			svg {
 				color: var(--text-primary-color) !important;
 			}
+
+			&::after {
+				opacity: 1;
+			}
 		}
 		
 		&:not(.is-collapsed) {
@@ -573,6 +577,13 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 				position: absolute;
 				top: calc(1.5em - 5px);
 				left: 4px;
+			}
+
+			&::after {
+				left: 1.5em;
+				top: -5px;
+				width: 100vw;
+				content: "collapse properties"
 			}
 		}
 
@@ -584,10 +595,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 			svg {
 				display: block;
 				margin-top: -0.5em;
-			}
-
-			&:hover::after {
-				opacity: 1;
 			}
 		}
 	}
