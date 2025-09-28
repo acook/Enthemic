@@ -538,6 +538,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		height: 100vh;
 		transition: background 0.5s, opacity 0.5s;
 
+		--collapse-icon-color-collapsed: var(--text-secondary-color);
+
 		&:hover {
 			background-color: var(--enthemic-titlebar-bg);
 
