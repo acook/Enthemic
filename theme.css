@@ -1229,3 +1229,133 @@ table.dataview span em {
 .pm-grid .setting-item.setting-item-heading ~ .setting-item:not(.setting-item-heading, :has(~ .setting-item-heading)) {
 	background-color: var(--enthemic-sidedock-bg);
 }
+
+/* TASKS PLUGIN */
+
+.modal:has(.tasks-modal) {
+	box-shadow: green 10px 10px;
+
+	.modal-header {
+		margin-bottom: 0;
+	}
+}
+
+.tasks-modal {
+	.tasks-modal-priority-section
+	.task-modal-priority-option-container {
+		padding-left: 10px;
+
+		label::after {
+			width: 1.25em;
+			/* display: inline-block; */
+			float: right;
+			text-align: center;
+			padding-right: 25%;
+			padding-left: 10%;
+		}
+		
+		label span:nth-of-type(4) {
+			display: none;
+		}
+
+		label[for="priority-lowest"]::after {
+			content: "🡇";
+		}
+
+		label[for="priority-low"]::after {
+			content: "⮟";
+		}
+
+		label[for="priority-none"]::after {
+			content: "○";
+		}
+
+		label[for="priority-medium"]::after {
+			content: "◉";
+		}
+
+		label[for="priority-high"]::after {
+			content: "⮝";
+		}
+
+		label[for="priority-highest"]::after {
+			content: "🡅";
+		}
+	}
+
+	.tasks-modal-description-section label {
+		display: none;
+	}
+
+	section {
+		margin: 10px 0;
+
+		* {
+			margin: 2px 0;
+		}
+
+		label {
+			text-align: right;
+			font-weight: 500;
+			color: var(--text-secondary-color);
+			margin-left: 0px;
+		}
+
+		label[for="cancelled"] {
+			margin-left: -5px;
+		}
+
+		select#status-type {
+			grid-column: 2 / span 6;
+		}
+
+		.future-dates-only {
+			grid-column: 8;
+			display: grid;
+			width: 100%;
+			font-size: smaller;
+
+			input[type="checkbox"].task-list-item-checkbox:not(.kanban-plugin input) {
+				background-color: transparent;
+				margin-left: 10px;
+			}
+		}
+
+		input {
+			grid-column: 2 / span 6;
+		}
+
+		input + div,
+		input + code {
+			padding-left: 10px;
+			grid-column: 8;
+		}
+
+		input + code {
+			
+			i {
+				padding-left: 5px;
+			}
+		}
+
+		.tasks-modal-parsed-date:has(i) {
+			overflow: hidden;
+			height: 30px;
+			max-width: 170px;
+			font-size: 10px;
+			padding-left: 24px;
+			text-align: center;
+			align-content: center;
+
+			color: transparent;
+			i {
+				margin-left: -24px;
+				color: var(--text-secondary-color);
+			}
+		}
+
+		input[type="date"] {
+			text-align: center;
+		}
+	}
+}
