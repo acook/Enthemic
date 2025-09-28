@@ -522,6 +522,12 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	background-color: var(--enthemic-properties-bg);
 	padding: 1em;
 	overflow: hidden;
+	transition: background 0.5s, margin 0.5s;
+
+	&.is-collapsed {
+		background-color: transparent;
+		margin-bottom: 0;
+	}
 }
 
 .metadata-properties-heading {
@@ -560,6 +566,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 		&.is-collapsed {
 			height: 2.5em;
+			width: 100vw;
 			margin-top: calc(-0.5em - 5px);
 
 			svg {
