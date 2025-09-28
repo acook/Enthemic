@@ -550,11 +550,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 .metadata-container {
-	&+ .cm-contentContainer > .cm-content > .cm-line:nth-of-type(2) {
-		transition: padding 0.5s;
-	}
-
-	&:not(.is-collapsed) + .cm-contentContainer > .cm-content > .cm-line:nth-of-type(2) {
+	&:not(.is-collapsed) + .cm-contentContainer > .cm-content > .cm-line:nth-of-type(2):not(
+		.HyperMD-header
+	) {
+		/* add padding to the first real line if it doesn't already have spacing */
 		padding-top: 1em;
 	}
 }
