@@ -269,8 +269,11 @@ body {
 	--code-tag: var(--color-treepoppy);
 	--code-value: var(--color-heliotrope);
 
+	/* table */
+
 	--table-header-color: var(--text-normal);
     --table-header-background-color: var(--enthemic-accent-dark);
+	--table-header-background-hover: var(--enthemic-accent-dark);
 	--table-background: var(--nav-item-background-active);
     --table-row-alt-background: var(--nav-item-background-active);
 	--table-column-alt-background: var(--enthemic-bg-faded);
@@ -278,6 +281,19 @@ body {
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
 	--blockquote-background-color: var(--enthemic-block-bg);
+
+	/* bases */
+
+	--bases-embed-border-color: transparent;
+	--bases-embed-border-radius: 0;
+	--bases-table-header-weight: var(--font-weight);
+
+	--bases-table-header-color: var(--table-header-color);
+	--bases-table-header-background: var(--enthemic-accent-dark);
+	--bases-table-border-color: var(--table-border-color);
+	--bases-table-cell-background-active: var(--enthemic-active-line-bg);
+
+	--bases-table-row-height: 35px;
 
 	/* graph */
 
@@ -911,9 +927,14 @@ Color selector for Markdown table headers:
 
 */
 
-.markdown-rendered table>thead>tr>th {
+.markdown-rendered table>thead>tr {
     --table-column-alt-background: var(--enthemic-accent-dark);
     background-color: var(--table-header-background-color);
+}
+
+.markdown-rendered table>thead>tr>th:hover {
+	background-color: 
+var(--nav-item-background-active);
 }
 
 :not(thead) > tr {
@@ -952,7 +973,10 @@ thanks to @alexerlandsson for the inspiration
     background-color: transparent;
 }
 
-.cm-html-embed thead > tr > th, .markdown-rendered thead > tr > th, .cm-html-embed tbody > tr > td, .markdown-rendered tbody > tr > td {
+.cm-html-embed thead > tr > th,
+.markdown-rendered thead > tr > th,
+.cm-html-embed tbody > tr > td,
+.markdown-rendered tbody > tr > td {
 	/* allow the column hilite to escape containment */
     overflow: visible;
 }
@@ -1037,6 +1061,35 @@ thanks to @alexerlandsson for the inspiration
     border-right: var(--btn-border);
 }
 
+
+/*
+
+	BASES
+
+*/
+
+.bases-view {
+	.bases-tr {
+		/* all non-header rows */
+		background-color: var(--nav-item-background-active);
+		transition: background-color 0.25s;
+
+		&:not(:last-of-type) {
+			/* negative space gap between rows */
+			border-bottom: solid 2px var(--enthemic-workspace-bg);
+		}
+	}
+}
+
+.block-language-base .bases-view .bases-table,
+.bases-embed .bases-view .bases-table {
+	border-radius: var(--enthemic-radius-default);
+	overflow-y: hidden; /* required to round corners */
+}
+
+:not(.bases-thead) > .bases-tr .bases-td:nth-of-type(2n) {
+	background-color: var(--enthemic-bg-faded);
+}
 
 /*
 
