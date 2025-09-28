@@ -521,8 +521,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	border-radius: var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-bot) var(--enthemic-properties-radius-bot);
 	background-color: var(--enthemic-properties-bg);
 	padding: 1em;
-	padding-bottom: 0;
-	margin-bottom: 0;
 }
 
 .markdown-source-view .metadata-container, .markdown-preview-view .metadata-container {
@@ -532,14 +530,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		but that prevents the proprties and note body from lining up
 	*/
     transform: none;
-}
-
-.metadata-add-button {
-	/*
-		hide the add property button
-		consider also just hiding .text-button-label and reducing the lower padding
-	*/
-	display: none;
 }
 
 
