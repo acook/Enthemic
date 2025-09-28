@@ -201,7 +201,6 @@ body {
 	--text-warning: var(--color-giantsorange);
 	--text-success: var(--color-pear);
 
-	--text-accent: var(--color-accent);
 	--text-accent-hover: var(--text-normal);
 	--interactive-normal: var(--color-base-00);
 	--interactive-accent-hsl: var(--color-accent-hsl);
@@ -309,6 +308,17 @@ body.theme-dark {
 	--background-modifier-form-field: var(--enthemic-input-bg);
 	--background-modifier-form-field-hover: var(--enthemic-hover);
 	--background-modifier-border: transparent;
+
+	--text-accent: oklch(from var(--color-accent) 0.67 c h);
+
+	.metadata-property-value .internal-link,
+	.markdown-rendered .internal-link {
+		--link-color: var(--text-accent);
+	}
+
+	.workspace-tab-header:hover {
+    	color: var(--text-accent-hover);
+	}
 }
 
 /*
