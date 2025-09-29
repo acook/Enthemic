@@ -1027,6 +1027,16 @@ var(--nav-item-background-active);
 	padding: 10px 10px;
 }
 
+/* table with embedded lists */
+
+.cm-s-obsidian td .cm-formatting-list {
+    color: inherit;
+
+	&:has(.list-bullet)::before {
+		content: "•";
+	}
+}
+
 /*
 TABLE COLUMN HILITE
 thanks to @alexerlandsson for the inspiration
