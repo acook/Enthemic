@@ -1175,7 +1175,7 @@ thanks to @alexerlandsson for the inspiration
 */
 
 .markdown-source-view.mod-cm6
-.cm-embed-block:not(.cm-table-widget) {
+.cm-callout {
 	/*
 	give each callout their own perfectly colored button!
 	mix-blend-mode is very finicky and requires that the immediate parent has a background set even if it ends up being composited with something between them instead
