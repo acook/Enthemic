@@ -167,7 +167,7 @@ body {
 	/* list markers */
 
 	--enthemic-ul-offset: 1.05em;
-	--enthemic-ol-offset: 0.75em;
+	--enthemic-ol-offset: 0.73em;
 	--enthemic-tl-offset: 0.175em;
 	--enthemic-read-mode-list-adjust: 0.3em;
 
@@ -1312,13 +1312,9 @@ li li li li li li::marker {
 
 	.task-list-label {
 		/* checkboxes for task lists */
-		padding-left: calc(1px + var(--enthemic-tl-offset));
+		padding-left: calc(2px + var(--enthemic-tl-offset));
 		margin-right: calc(-1 * var(--enthemic-tl-offset));
 	}
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .HyperMD-list-line {
-	xmargin-left: calc(1em) !important;
 }
 
 .markdown-reading-view {
