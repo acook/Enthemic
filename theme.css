@@ -126,6 +126,10 @@ body {
 	--enthemic-text-secondary: var(--color-tarnishedsilver);
 	--enthemic-text-faint: oklch(0.5103 0 0);
 
+	/* CHARACTERISTICS */
+
+	--enthemic-radius-default: 10px;
+
 	/* SPECIFICS */
 
 	--enthemic-tab-radius: var(--enthemic-radius-default);
@@ -142,15 +146,25 @@ body {
 	--enthemic-properties-border: transparent;
 	--enthemic-properties-radius-top: var(--enthemic-radius-default);
 	--enthemic-properties-radius-bot: var(--enthemic-radius-default);
+
+	/* content */
+
+	--enthemic-block-bg: var(--background-primary-alt);
+
+	/* input */
+
 	--enthemic-input-bg: var(--background-primary-alt);
 	--enthemic-input-bg-focus: var(--enthemic-active-line-bg);
 	--enthemic-input-fg-focus: var(--enthemic-text-primary);
 	--enthemic-input-fg-extra: var(--enthemic-text-secondary);
-	--enthemic-block-bg: var(--background-primary-alt);
 
-	--enthemic-radius-default: 10px;
+
+
+	/* tables */
 
 	--enthemic-table-cell-padding: 10px;
+
+	/* active line */
 
 	--enthemic-active-cell-border: var(--enthemic-accent);
 	--enthemic-active-cell-thickness: 2px;
