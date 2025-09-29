@@ -1642,56 +1642,67 @@ table.dataview span em {
 		}
 
 		select#status-type {
-			grid-column: 2 / span 6;
+			grid-column: 2 / span 3;
 		}
 
-		.future-dates-only {
-			grid-column: 8;
-			display: grid;
-			width: 100%;
-			font-size: smaller;
-
-			input[type="checkbox"].task-list-item-checkbox:not(.kanban-plugin input) {
-				background-color: transparent;
-				margin-left: 10px;
-			}
-		}
 
 		input {
-			grid-column: 2 / span 6;
+			grid-column: 2 / span 2;
 		}
 
-		input + div,
-		input + code {
+		input + div {
 			padding-left: 10px;
-			grid-column: 8;
+			grid-column: 4;
 		}
 
-		input + code {
-			
-			i {
-				padding-left: 5px;
-			}
+		.tasks-modal-parsed-date {
+			grid-column: 4;
+			padding: 0;
+			text-align: right;
 		}
 
-		.tasks-modal-parsed-date:has(i) {
+		code.tasks-modal-parsed-date {
 			overflow: hidden;
 			height: 30px;
-			max-width: 170px;
-			font-size: 10px;
-			padding-left: 24px;
-			text-align: center;
-			align-content: center;
 
+			/* hide icon and make it take up no space */
+			font-size: 0;
+			line-height: 0;
 			color: transparent;
+			
 			i {
-				margin-left: -24px;
+				display: block;
+				float: right;
+
+				height: 30px;
+				max-width: 150px;
+
+				font-size: 10px;
+				line-height: 1em;
+
+				text-align: center;
 				color: var(--text-secondary-color);
 			}
 		}
 
 		input[type="date"] {
 			text-align: center;
+		}
+
+		.future-dates-only {
+			grid-column: 4;
+			
+			display: grid;
+			width: 100%;
+			padding-right: 4px;
+
+			font-size: smaller;
+			justify-content: end;
+
+			input[type="checkbox"].task-list-item-checkbox:not(.kanban-plugin input) {
+				background-color: transparent;
+				margin-left: 0.5em;
+			}
 		}
 	}
 }
