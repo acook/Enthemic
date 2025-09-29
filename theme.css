@@ -550,11 +550,21 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 .metadata-container {
-	&:not(.is-collapsed) + .cm-contentContainer > .cm-content > .cm-line:nth-of-type(2):not(
-		.HyperMD-header
-	) {
-		/* add padding to the first real line if it doesn't already have spacing */
-		padding-top: 1em;
+	&:not(.is-collapsed) + .cm-contentContainer > .cm-content {
+		& > .cm-line:nth-of-type(2):not(
+			.HyperMD-header
+		) {
+			/* add padding to the first real line if it doesn't already have spacing */
+			padding-top: 1em;
+		}
+	}
+}
+
+.metadata-container + .cm-contentContainer > .cm-content {
+	& > :is(
+		.cm-callout
+	):nth-of-type(2) {
+		margin-top: 1em !important;
 	}
 }
 
