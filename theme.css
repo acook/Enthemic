@@ -1324,6 +1324,27 @@ li li li li li li::marker {
 	}
 }
 
+/* 
+
+	CHECKBOXES
+
+*/
+
+body {
+	--checkbox-size: 1.15em;
+}
+
+.markdown-reading-view input[type="checkbox"].task-list-item-checkbox {
+	left: calc( 0.1 * var(--checkbox-size));
+}
+
+.markdown-preview-view .task-list-item-checkbox {
+	top: 0.1em;
+}
+
+.markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
+	top: -0.15em;
+}
 
 /*
 
