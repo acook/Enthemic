@@ -159,7 +159,7 @@ body {
 	--enthemic-input-fg-extra: var(--enthemic-text-secondary);
 
 	--enthemic-input-disabled: var(--enthemic-text-faint);
-	--enthemic-checkmark-color: var(--enthemic-text-primary);
+	--enthemic-checkmark-color: var(--enthemic-bg-secondary);
 
 	/* tables */
 
@@ -1390,6 +1390,7 @@ input[type="checkbox"]::before {
     content: "";
     width: 0.9em;
     height: 0.9em;
+	margin-left: 0.05em;
 
     /* the check mark is defined by the clip-path */
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
@@ -1414,6 +1415,7 @@ input[type=checkbox]:checked:after {
 }
 
 input[type="checkbox"]:hover {
+	--enthemic-checkmark-color: var(--enthemic-text-primary);
 	/* make the border apear to grow on hover to show interactivity */
     background-color: var(--checkbox-color-hover);
 	outline: var(--text-primary-color) solid 2px;
