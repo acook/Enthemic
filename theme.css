@@ -1603,11 +1603,11 @@ table.dataview span em {
 		}
 
 		label[for="priority-none"]::after {
-			content: "○";
+			content: "▭";
 		}
 
 		label[for="priority-medium"]::after {
-			content: "◉";
+			content: "▬";
 		}
 
 		label[for="priority-high"]::after {
