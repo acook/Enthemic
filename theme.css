@@ -1621,6 +1621,12 @@ table.dataview span em {
 /* KANBAN PLUGIN */
 
 .kanban-plugin{
+	--background-secondary: transparent;
+	--background-primary: transparent;
+	--background-modifier-border: transparent;
+	--input-shadow: none;
+	--input-shadow-hover: none;
+
 	.markdown-rendered {
 		font-family: var(--font-text);
 	}
@@ -1631,14 +1637,38 @@ table.dataview span em {
 	}
 
 	.kanban-plugin__item {
-		--background-primary: transparent;
-		--background-modifier-border: transparent;
 		border: none;
-		border-bottom: solid var(--background-modifier-border) 1px;
+		--background-primary: var(--enthemic-bg-secondary);
 	}
 	.kanban-plugin__item:hover,
 	.kanban-plugin__item-title-wrapper:hover {
 		background-color: var(--interactive-hover);
+	}
+
+	button.kanban-plugin__new-item-button {
+		background-color: var(--enthemic-bg-secondary);
+		transition:
+			outline 250ms ease-in-out,
+			color 250ms ease-in-out,
+			text-shadow 250ms ease-in-out;
+		
+		&:hover, &:active {
+			outline: currentColor solid 2px;
+		}
+
+		&:active {
+			background-color: var(--enthemic-input-bg-focus);
+			color: var(--enthemic-input-fg-focus);
+
+			--enthemic-text-thickener: 0.25px;
+			--enthemic-text-thickener-inverse: calc(-1 * var(--enthemic-text-thickener));
+
+			text-shadow:
+				var(--enthemic-text-thickener-inverse) var(--enthemic-text-thickener-inverse) 0 currentColor,
+				var(--enthemic-text-thickener) var(--enthemic-text-thickener-inverse) 0 currentColor,
+				var(--enthemic-text-thickener-inverse) var(--enthemic-text-thickener) 0 currentColor,
+				var(--enthemic-text-thickener) var(--enthemic-text-thickener) 0 currentColor;
+		}
 	}
 }
 
