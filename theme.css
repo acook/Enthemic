@@ -158,7 +158,8 @@ body {
 	--enthemic-input-fg-focus: var(--enthemic-text-primary);
 	--enthemic-input-fg-extra: var(--enthemic-text-secondary);
 
-
+	--enthemic-input-disabled: var(--enthemic-text-faint);
+	--enthemic-checkmark-color: var(--enthemic-text-primary);
 
 	/* tables */
 
@@ -205,6 +206,10 @@ body {
 	--input-radius: var(--enthemic-radius-default);
 	--input-border-width: 0;
 	--input-border-width-focus: 0;
+
+	--checkbox-color: var(--text-secondary-color);
+	--checkbox-color-hover: var(--enthemic-input-bg-focus);
+
 	--prompt-border-color: transparent;
 
 	--modal-radius: var(--enthemic-radius-default);
@@ -1362,6 +1367,69 @@ input[type="range"] {
 
 .markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
 	top: -0.15em;
+}
+
+/* replace check *box* itself */
+input[type="checkbox"] {
+    appearance: none;
+    font: inherit;
+    color: currentColor;
+    width: 1.15em;
+    height: 1.15em;
+    border: 0.15em solid currentColor;
+    border-radius: 0.15em;
+    transform: translateY(-0.075em);
+    place-content: center;
+    outline-color: currentColor;
+
+    /* for hover/focus anim */
+    transition:
+		120ms outline ease-in-out,
+		120ms color ease-in-out,
+		120ms border-color ease-in-out;
+}
+
+/* create the check *mark* */
+input[type="checkbox"]::before {
+    content: "";
+    width: 0.9em;
+    height: 0.9em;
+
+    /* the check mark is defined by the clip-path */
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    /* the color of the checkmark */
+    box-shadow: inset 1em 1em var(--enthemic-checkmark-color);
+    
+    transform: scale(0); /* hides the checkmark by making it infinitely small */
+    transform-origin: center;
+    transition: 120ms transform ease-in-out;
+
+    display: block; /* needed for clip-path to work */
+}
+  
+input[type="checkbox"]:checked::before {
+	/* make the check visible by scaling it to normal */
+    transform: scale(1);
+}
+
+input[type=checkbox]:checked:after {
+	/* hide the original checkmark */
+    content: none;
+}
+
+input[type="checkbox"]:hover {
+	/* make the border apear to grow on hover to show interactivity */
+    background-color: var(--checkbox-color-hover);
+	outline: var(--text-primary-color) solid 2px;
+	border-color: var(--checkbox-color-hover);
+}
+
+input[type="checkbox"]:disabled {
+	/* make disabled checkboxes look and react a little different */
+	opacity: 0.5;
+	--text-primary-color: transparent;
+	--checkbox-color-hover: var(--enthemic-input-disabled);
+    cursor: not-allowed;
 }
 
 /*
