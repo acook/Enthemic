@@ -1213,7 +1213,23 @@ thanks to @alexerlandsson for the inspiration
 
 */
 
-/* i don't change the first level bullet/marker, so we start with the second to make them stand out better */
+.cm-formatting-list-ul .list-bullet::after,
+.list-bullet::after {
+	/* make bullets larger and attempt to center them vertically */
+    width: 0.4em;
+    height: 0.4em;
+	top: 0.5em;
+	/* set the default bullet color */
+    background-color: var(--text-muted);
+}
+
+.cm-formatting-list-ol span.list-number,
+ol li::marker {
+	/* set the default ordered list marker color */
+	color: var(--text-muted);
+}
+
+/* the first level bullet/marker is set above, so we start with the second to make them stand out better */
 
 .cm-formatting-list-ul.cm-list-2 span.list-bullet:after,
 li li span.list-bullet::after {
