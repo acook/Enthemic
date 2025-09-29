@@ -1342,6 +1342,10 @@ body {
 	top: 0.1em;
 }
 
+input[type="range"] {
+	--slider-track-background: var(--enthemic-input-bg-focus);
+}
+
 .markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
 	top: -0.15em;
 }
