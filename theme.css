@@ -164,6 +164,13 @@ body {
 	--enthemic-active-range-lr-neg:
 		calc((-1 * var(--enthemic-active-range-lr-size)) + 1px);
 
+	/* list markers */
+
+	--enthemic-ul-offset: 1.05em;
+	--enthemic-ol-offset: 0.75em;
+	--enthemic-tl-offset: 0.175em;
+	--enthemic-read-mode-list-adjust: 0.3em;
+
 	/* OVERRIDES */
 
 	--radius-s: var(--enthemic-radius-default);
@@ -306,7 +313,7 @@ body {
 
 	--divider-width: 0px;
 	--tab-outline-width: 0px;
-	--list-indent: 2em;
+	--list-indent: 2em; /* only affects nested indents */
 	--inline-title-variant: small-caps;
 
 }
@@ -1281,6 +1288,44 @@ li li li li li li span.list-bullet::after {
 .cm-formatting-list-ol.cm-list-6 span.list-number,
 li li li li li li::marker {
     color: var(--h4-color);
+}
+
+/* align list indent with paragraph indent */
+
+.markdown-source-view.is-live-preview {
+	--list-padding-inline-start: var(--enthemic-ul-offset);
+	--indentation-guide-editing-indent: calc(var(--enthemic-ul-offset) + 0.05em);
+	/* --list-spacing: 0.25em; */
+
+	/* how thick the indent guide line is: */
+	/* --indentation-guide-width: 1em; */
+
+	.cm-formatting-list-ul {
+		/* add some space between bullet and text */
+		padding-right: 0.25em;
+	}
+
+	.cm-formatting-list-ol {
+		/* ols are offset, presumably because they are wider */
+		--list-padding-inline-start: var(--enthemic-ol-offset);
+	}
+
+	.task-list-label {
+		/* checkboxes for task lists */
+		padding-left: calc(1px + var(--enthemic-tl-offset));
+		margin-right: calc(-1 * var(--enthemic-tl-offset));
+	}
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-list-line {
+	xmargin-left: calc(1em) !important;
+}
+
+.markdown-reading-view {
+	/* reading view is much easier to deal with */
+	ol, ul {
+		padding-left: var(--enthemic-read-mode-list-adjust);
+	}
 }
 
 
