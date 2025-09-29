@@ -1206,6 +1206,68 @@ thanks to @alexerlandsson for the inspiration
 	}
 }
 
+
+/*
+
+	LISTS
+
+*/
+
+/* i don't change the first level bullet/marker, so we start with the second to make them stand out better */
+
+.cm-formatting-list-ul.cm-list-2 span.list-bullet:after,
+li li span.list-bullet::after {
+    background-color: var(--text-accent);
+}
+
+.cm-formatting-list-ol.cm-list-2 span.list-number,
+li li::marker {
+    color: var(--text-accent);
+}
+
+.cm-formatting-list-ul.cm-list-3 span.list-bullet::after,
+li li li span.list-bullet::after {
+    background-color: var(--h1-color);
+}
+
+.cm-formatting-list-ol.cm-list-3 span.list-number,
+li li li::marker {
+    color: var(--h1-color);
+}
+
+/* Obsidian's live-preview mode only supports 3 layers of nesting, but these others below will appear in read or publish mode */
+
+.cm-formatting-list-ul.cm-list-4 span.list-bullet:after,
+li li li li span.list-bullet::after {
+    background-color: var(--h2-color);
+}
+
+.cm-formatting-list-ol.cm-list-4 span.list-number,
+li li li li::marker {
+    color: var(--h2-color);
+}
+
+.cm-formatting-list-ul.cm-list-5 span.list-bullet:after,
+li li li li li span.list-bullet::after {
+    background-color: var(--h3-color);
+}
+
+.cm-formatting-list-ol.cm-list-5 span.list-number,
+li li li li li::marker {
+    color: var(--h3-color);
+}
+
+.cm-formatting-list-ul.cm-list-6 span.list-bullet:after,
+li li li li li li span.list-bullet::after {
+    background-color: var(--h4-color);
+}
+
+.cm-formatting-list-ol.cm-list-6 span.list-number,
+li li li li li li::marker {
+    color: var(--h4-color);
+}
+
+
 /*
 
 	PLUGINS
