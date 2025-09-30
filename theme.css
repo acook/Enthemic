@@ -1361,6 +1361,31 @@ svg.canvas-background {
     -webkit-font-smoothing: auto;
 }
 
+/* CSSCLASS: .code-nowrap
+	prevents code blocks from wrapping the code and ruining its internal layout
+	also changes the live-preview editor's workspace background to the same color as code blocks so that escaping text doesn't look out of place
+	this isn't needed in reading mode, as code blocks can just be scrolled
+*/
+
+.markdown-source-view.mod-cm6.code-nowrap {
+	background-color: var(--blockquote-background-color);
+}
+
+.code-nowrap pre code,
+.code-nowrap .cm-hmd-codeblock {
+    word-wrap: break-word;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.markdown-source-view.mod-cm6.is-readable-line-width.code-nowrap div.cm-line.HyperMD-codeblock-bg {
+    min-width: calc(var(--line-width-adaptive) - var(--folding-offset));
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
 
 /*
 
