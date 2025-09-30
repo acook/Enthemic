@@ -1713,6 +1713,28 @@ input[type="checkbox"]:disabled {
 	cursor: not-allowed;
 }
 
+
+/*
+
+	MERMAID
+
+*/
+
+.markdown-rendered .mermaid p {
+	/* remove any paragraph indent */
+	text-indent: 0;
+}
+
+div.mermaid .quadrants .quadrant text,
+div.mermaid .data-point text {
+    fill: var(--color-spacecadet);
+}
+
+div.mermaid .main .labels text {
+    font-weight: bold;
+}
+
+
 /*
 
 	PLUGINS
