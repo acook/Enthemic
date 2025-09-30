@@ -1292,6 +1292,19 @@ thanks to @alexerlandsson for the inspiration
 
 /*
 
+	CANVAS
+
+*/
+
+/* weirdly there's no way to disable the background dots in Obsidian */
+
+svg.canvas-background {
+    display: none;
+}
+
+
+/*
+
 	CODE
 
 */
