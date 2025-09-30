@@ -446,18 +446,18 @@ h1, h2, h3, h4, h5, h6,
 
 strong,
 .cm-strong {
-    color: var(--neonberry);
+	color: var(--color-neonberry);
 }
 
 em,
 .cm-em {
-    color: var(--mindaro);
+	color: var(--color-mindaro);
 }
 
 del,
 .cm-strikethrough {
-    text-decoration-color: var(--bittersweet);
-    text-decoration-thickness: 0.3rem;
+	text-decoration-color: var(--color-angryorange);
+	text-decoration-thickness: 0.3rem;
 }
 
 /* text highlight */
