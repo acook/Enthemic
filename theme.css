@@ -416,6 +416,56 @@ h1, h2, h3, h4, h5, h6,
 	font-weight: 800;
 }
 
+/* colors for text styles */
+
+strong,
+.cm-strong {
+    color: var(--neonberry);
+}
+
+em,
+.cm-em {
+    color: var(--mindaro);
+}
+
+del,
+.cm-strikethrough {
+    text-decoration-color: var(--bittersweet);
+    text-decoration-thickness: 0.3rem;
+}
+
+/* text highlight */
+
+mark,
+.cm-s-obsidian span.cm-highlight {
+    color: var(--text-normal);
+    /* match mark padding */
+    padding: 0.125em 0.15em;
+}
+
+mark,
+.cm-s-obsidian span.cm-highlight,
+.markdown-rendered mark {
+	/* simple underline as hilite */
+    --text-highlight-bg: transparent;
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 0.01em;
+    text-underline-position: under;
+    text-decoration-skip-ink: all;
+}
+
+.enthemic_two_tone_hilite mark,
+.enthemic_two_tone_hilite .cm-s-obsidian span.cm-highlight,
+.enthemic_two_tone_hilite .markdown-rendered mark  {
+	/* optional two-tone hilite with underline and transparent background in accent color */
+    --text-highlight-bg: var(--enthemic-accent-trans);
+	text-decoration: none;
+    border-bottom: solid var(--enthemic-accent) 0.3em;
+    border-bottom-style: groove;
+    padding-bottom: 0em;
+}
+
 /*
 let's rebalance the padding around headings
 the goal is to ensure that there is more space between the top of a heading and the preceding section than there is between the content of the next, regardless if there are empty lines above and below or no empty lines around at all
