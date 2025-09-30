@@ -75,6 +75,7 @@ body {
 	--color-angryorange: #FF4700;
     --color-treepoppy: #FD971F;
     --color-gamboge: #F49F0A;
+	--color-amber: #ffa900;
     --color-sandybrown: #FFAD69;
     --color-maize: #F5E663;
     --color-mindaro: #C5D86D;
@@ -125,6 +126,7 @@ body {
 	--enthemic-text-primary: var(--color-pearl);
 	--enthemic-text-secondary: var(--color-tarnishedsilver);
 	--enthemic-text-faint: oklch(0.5103 0 0);
+	--enthemic-text-monochrome: var(--color-amber);
 
 	/* CHARACTERISTICS */
 
@@ -1332,10 +1334,21 @@ svg.canvas-background {
 
 /* CSSCLASS: .code-noindentguides
 	this hides the indent guides for a note when its included in the list of `cssclasses`
+	this is important for ASCII art to not be disrupted by those vertical lines
 */
 
 .markdown-source-view.mod-cm6.code-noindentguides .cm-line.HyperMD-codeblock .cm-hmd-codeblock .cm-indent::before {
     border-right: none !important;
+}
+
+/* CSSCLASS: .code-monochrome
+	sets the default color for *all* code blocks in a note to the "monochrome" color
+	this is nice for ASCII art and similar text that would otherwise look too subtle
+*/
+
+:where(.code-monochrome .cm-hmd-codeblock),
+.markdown-reading-view .code-amber pre code {
+    color: var(--enthemic-text-monochrome);
 }
 
 
