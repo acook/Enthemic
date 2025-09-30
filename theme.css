@@ -1330,6 +1330,15 @@ svg.canvas-background {
 	}
 }
 
+/* CSSCLASS: .code-noindentguides
+	this hides the indent guides for a note when its included in the list of `cssclasses`
+*/
+
+.markdown-source-view.mod-cm6.code-noindentguides .cm-line.HyperMD-codeblock .cm-hmd-codeblock .cm-indent::before {
+    border-right: none !important;
+}
+
+
 /*
 
 	BLOCKQUOTES
