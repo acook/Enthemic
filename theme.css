@@ -238,8 +238,14 @@ body {
 
 	/* --nav-item-background-active: var(--color-dishwater); */
 
-	--alt-font: Jost, var(--font-text);
-    --read-font: "Droid Serif", var(--font-text);
+	/* fonts */
+
+	--enthemic-font-heading: "Ysabeau", "Roboto", "Jost", var(--font-text);
+    --enthemic-font-read: "AmstelvarA2 Roman", "Quattrocento", "Bitter", "Ovo", "Portland LDO", "Droid Serif", Garamond, Georgia, serif, var(--font-text);
+	--enthemic-font-read-heading: "Ovo", "Bitter", "Cormorant", var(--enthemic-font-read);
+
+	--inline-title-size: 2.25em;
+	--inline-title-variant: small-caps;
 
     --h1-size: 2em;
     --h2-size: 1.75em;
@@ -255,19 +261,19 @@ body {
     --h5-variant: small-caps;
     --h6-variant: normal;
 
-	--h1-weight: 500;
-	--h2-weight: 500;
-	--h3-weight: 400;
-	--h4-weight: 500;
-	--h5-weight: 400;
-	--h6-weight: 400;
+	--h1-weight: 300;
+	--h2-weight: 300;
+	--h3-weight: 300;
+	--h4-weight: 300;
+	--h5-weight: 300;
+	--h6-weight: 300;
 
-	--h1-font: var(--alt-font);
-	--h2-font: var(--alt-font);
-	--h3-font: var(--alt-font);
-	--h4-font: var(--alt-font);
-	--h5-font: var(--alt-font);
-	--h6-font: var(--alt-font);
+	--h1-font: var(--enthemic-font-heading);
+	--h2-font: var(--enthemic-font-heading);
+	--h3-font: var(--enthemic-font-heading);
+	--h4-font: var(--enthemic-font-heading);
+	--h5-font: var(--enthemic-font-heading);
+	--h6-font: var(--enthemic-font-heading);
 
 	--hr-color: var(--text-faint);
 	--hr-thickness: 2px;
@@ -333,8 +339,6 @@ body {
 	--divider-width: 0px;
 	--tab-outline-width: 0px;
 	--list-indent: 2em; /* only affects nested indents */
-	--inline-title-variant: small-caps;
-
 }
 
 body.theme-dark {
@@ -376,12 +380,24 @@ body.theme-dark {
 
 */
 
+body {
+	font-feature-settings: "kern" on, "tnum" on, "ss01" off, "zero" on, "liga" on, "case" on, "calt" on;
+}
+
 .markdown-rendered {
     /*
 	change the reading font, so that it is easier for me to spot errors
 	this will also affect some things in preview mode like callouts
 	*/
-    font-family: var(--read-font);
+	--font-text: var(--enthemic-font-read);
+	--enthemic-font-heading: var(--enthemic-font-read-heading);
+	--inline-title-font: var(--enthemic-font-read-heading);
+	--h1-font: var(--enthemic-font-read-heading);
+	--h2-font: var(--enthemic-font-read-heading);
+	--h3-font: var(--enthemic-font-read-heading);
+	--h4-font: var(--enthemic-font-read-heading);
+	--h5-font: var(--enthemic-font-read-heading);
+	--h6-font: var(--enthemic-font-read-heading);
 }
 
 .metadata-container .metadata-property-value {
@@ -393,7 +409,11 @@ h1, h2, h3, h4, h5, h6,
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
 .publish-renderer :is(h1, h2, h3, h4, h5, h6),
 .HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6 {
-    font-feature-settings: "kern" on,"tnum" on,"ss01" on;
+	font-feature-settings: "kern" on, "tnum" off, "ss01" off, "zero" off, "liga" on, "case" off, "calt" off, "onum" on;
+}
+
+.callout-title-inner {
+	font-weight: 800;
 }
 
 /*
@@ -440,10 +460,10 @@ h1::after,
 	.footnote-ref
 ))::first-letter {
 	/* make the first letter of the note stand out */
-    font-family: var(--alt-font);
-    font-feature-settings: "kern" on,"tnum" on,"ss01" on;
+    font-family: var(--enthemic-font-heading);
     font-size: 1.5rem;
     font-weight: bold;
+	line-height: 1rem; /* don't let the first letter change the line height */
 }
 
 /*
@@ -1103,7 +1123,7 @@ thanks to @alexerlandsson for the inspiration
 	.table-wrapper thead > tr > th {
 		font-size: 1.25em;
 		font-weight: normal;
-		font-family: var(--alt-font);
+		font-family: var(--enthemic-font-heading);
 	}
 }
 
@@ -1572,7 +1592,7 @@ body.theme-dark .file-tree-plugin-view {
 	.table-view-table > thead > tr > th {
 		font-size: 1.25em;
 		font-weight: normal;
-		font-family: var(--alt-font);
+		font-family: var(--enthemic-font-heading);
 		border: none;
 	}
 
@@ -1632,7 +1652,7 @@ table.dataview span em {
 	}
 
 	.kanban-plugin__lane-title-text p {
-		font-family: var(--alt-font);
+		font-family: var(--enthemic-font-heading);
 		font-size: large;
 	}
 
