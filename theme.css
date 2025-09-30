@@ -65,28 +65,28 @@ body {
 
 	--color-boldfuchsia: #F20dC8;
 	--color-darkfuschsia: #7F0068;
-    --color-transshadowfuchsia: #F20dC842;
+	--color-transshadowfuchsia: #F20dC842;
 	--color-ruby: oklch(0.5 0.257704 9.23462);
 	--color-mulberry: oklch(0.4369 0.1776 358.68);
-    --color-cerise: oklch(0.6416 0.24 7.47);
-    --color-cherryblossom: #FFA2EF;
-    --color-bittersweet: #FE5F55;
-    --color-giantsorange: #F46036;
+	--color-cerise: oklch(0.6416 0.24 7.47);
+	--color-cherryblossom: #FFA2EF;
+	--color-bittersweet: #FE5F55;
+	--color-giantsorange: #F46036;
 	--color-angryorange: #FF4700;
-    --color-treepoppy: #FD971F;
-    --color-gamboge: #F49F0A;
+	--color-treepoppy: #FD971F;
+	--color-gamboge: #F49F0A;
 	--color-amber: #ffa900;
-    --color-sandybrown: #FFAD69;
-    --color-maize: #F5E663;
-    --color-mindaro: #C5D86D;
-    --color-pear: #A6E22E;
-    --color-aquamarine: #2CF6B3;
-    --color-teagreen: #C7EFCF;
-    --color-cyberteal: #00BAE9;
-    --color-neonberry: #008DFF;
-    --color-spacecadet: #2E294E;
-    --color-marineblue: #1E3888; 
-    --color-heliotrope: #AE81FF;
+	--color-sandybrown: #FFAD69;
+	--color-maize: #F5E663;
+	--color-mindaro: #C5D86D;
+	--color-pear: #A6E22E;
+	--color-aquamarine: #2CF6B3;
+	--color-teagreen: #C7EFCF;
+	--color-cyberteal: #00BAE9;
+	--color-neonberry: #008DFF;
+	--color-spacecadet: #2E294E;
+	--color-marineblue: #1E3888; 
+	--color-heliotrope: #AE81FF;
 
 	/* HTML canvas/graph doesn't support oklch */
 	--color-dishwater-hex: #465457;
@@ -243,25 +243,25 @@ body {
 	/* fonts */
 
 	--enthemic-font-heading: "Ysabeau", "Roboto", "Jost", var(--font-text);
-    --enthemic-font-read: "AmstelvarA2 Roman", "Quattrocento", "Bitter", "Ovo", "Portland LDO", "Droid Serif", Garamond, Georgia, serif, var(--font-text);
+	--enthemic-font-read: "AmstelvarA2 Roman", "Quattrocento", "Bitter", "Ovo", "Portland LDO", "Droid Serif", Garamond, Georgia, serif, var(--font-text);
 	--enthemic-font-read-heading: "Ovo", "Bitter", "Cormorant", var(--enthemic-font-read);
 
 	--inline-title-size: 2.25em;
 	--inline-title-variant: small-caps;
 
-    --h1-size: 2em;
-    --h2-size: 1.75em;
-    --h3-size: 1.5em;
-    --h4-size: 1.25em;
-    --h5-size: 1.25em;
-    --h6-size: 1em;
+	--h1-size: 2em;
+	--h2-size: 1.75em;
+	--h3-size: 1.5em;
+	--h4-size: 1.25em;
+	--h5-size: 1.25em;
+	--h6-size: 1em;
 
 	--h1-variant: small-caps;
-    --h2-variant: small-caps;
-    --h3-variant: normal;
-    --h4-variant: small-caps;
-    --h5-variant: small-caps;
-    --h6-variant: normal;
+	--h2-variant: small-caps;
+	--h3-variant: normal;
+	--h4-variant: small-caps;
+	--h5-variant: small-caps;
+	--h6-variant: normal;
 
 	--h1-weight: 300;
 	--h2-weight: 300;
@@ -330,10 +330,10 @@ body {
 	/* table */
 
 	--table-header-color: var(--text-normal);
-    --table-header-background-color: var(--enthemic-accent-dark);
+	--table-header-background-color: var(--enthemic-accent-dark);
 	--table-header-background-hover: var(--enthemic-accent-dark);
 	--table-background: var(--nav-item-background-active);
-    --table-row-alt-background: var(--nav-item-background-active);
+	--table-row-alt-background: var(--nav-item-background-active);
 	--table-column-alt-background: var(--enthemic-bg-faded);
 	--table-row-background-hover: var(--enthemic-accent-trans);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
@@ -396,7 +396,7 @@ body.theme-dark {
 	}
 
 	.workspace-tab-header:hover {
-    	color: var(--text-accent-hover);
+		color: var(--text-accent-hover);
 	}
 }
 
@@ -411,7 +411,7 @@ body {
 }
 
 .markdown-rendered {
-    /*
+	/*
 	change the reading font, so that it is easier for me to spot errors
 	this will also affect some things in preview mode like callouts
 	*/
@@ -427,7 +427,7 @@ body {
 }
 
 .metadata-container .metadata-property-value {
-    font-family: var(--font-monospace);
+	font-family: var(--font-monospace);
 }
 
 .inline-title,
@@ -464,32 +464,32 @@ del,
 
 mark,
 .cm-s-obsidian span.cm-highlight {
-    color: var(--text-normal);
-    /* match mark padding */
-    padding: 0.125em 0.15em;
+	color: var(--text-normal);
+	/* match mark padding */
+	padding: 0.125em 0.15em;
 }
 
 mark,
 .cm-s-obsidian span.cm-highlight,
 .markdown-rendered mark {
 	/* simple underline as hilite */
-    --text-highlight-bg: transparent;
-    text-decoration-line: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 0.01em;
-    text-underline-position: under;
-    text-decoration-skip-ink: all;
+	--text-highlight-bg: transparent;
+	text-decoration-line: underline;
+	text-decoration-color: var(--color-accent);
+	text-decoration-thickness: 0.01em;
+	text-underline-position: under;
+	text-decoration-skip-ink: all;
 }
 
 .enthemic_two_tone_hilite mark,
 .enthemic_two_tone_hilite .cm-s-obsidian span.cm-highlight,
 .enthemic_two_tone_hilite .markdown-rendered mark  {
 	/* optional two-tone hilite with underline and transparent background in accent color */
-    --text-highlight-bg: var(--enthemic-accent-trans);
+	--text-highlight-bg: var(--enthemic-accent-trans);
 	text-decoration: none;
-    border-bottom: solid var(--enthemic-accent) 0.3em;
-    border-bottom-style: groove;
-    padding-bottom: 0em;
+	border-bottom: solid var(--enthemic-accent) 0.3em;
+	border-bottom-style: groove;
+	padding-bottom: 0em;
 }
 
 /*
@@ -502,7 +502,7 @@ the goal is to ensure that there is more space between the top of a heading and 
 	formatting for the header itself
 	this also makes active line highlighting look nicer
 	*/
-    padding-bottom: 5px;
+	padding-bottom: 5px;
 	padding-top: 5px;
 	margin-top: 5px !important;
 }
@@ -510,18 +510,18 @@ the goal is to ensure that there is more space between the top of a heading and 
 .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:empty,
 .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:has(br) {
 	/* decrease the effective height of an empty line directly below a heading */
-    font-size: 0.75em;
-    margin-top: -0.25em !important;
+	font-size: 0.75em;
+	margin-top: -0.25em !important;
 }
 
 h1::after,
 .is-live-preview .HyperMD-header-1 :not(.cm-formatting).cm-header:last-of-type::after {
-    border-bottom: solid var(--hr-thickness) var(--h1l);
+	border-bottom: solid var(--hr-thickness) var(--h1l);
 	content: '\00a0';
-    display: block;
+	display: block;
 	height: 1px;
-    margin-top: 5px;
-    margin-bottom: -5px;
+	margin-top: 5px;
+	margin-bottom: -5px;
 }
 
 .hr.cm-line {
@@ -536,9 +536,9 @@ h1::after,
 	.footnote-ref
 ))::first-letter {
 	/* make the first letter of the note stand out */
-    font-family: var(--enthemic-font-heading);
-    font-size: 1.5rem;
-    font-weight: bold;
+	font-family: var(--enthemic-font-heading);
+	font-size: 1.5rem;
+	font-weight: bold;
 	line-height: 1rem; /* don't let the first letter change the line height */
 }
 
@@ -551,10 +551,10 @@ h1::after,
 @media (hover: hover) {
 	.mod-linux .titlebar-button:hover, .mod-windows .titlebar-button:hover {
 		color: var(--enthemic-text-primary);
-    }
-    .mod-linux .titlebar-button.mod-close:hover, .mod-windows .titlebar-button.mod-close:hover {
-        background-color: var(--color-ruby);
-    }
+	}
+	.mod-linux .titlebar-button.mod-close:hover, .mod-windows .titlebar-button.mod-close:hover {
+		background-color: var(--color-ruby);
+	}
 }
 
 /*
@@ -601,11 +601,11 @@ h1::after,
 }
 
 .mod-left-split .workspace-tabs .workspace-leaf {
-    background-color: var(--enthemic-sidedock-bg);
+	background-color: var(--enthemic-sidedock-bg);
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
-    background-color: var(--enthemic-sidedock-bg);
+	background-color: var(--enthemic-sidedock-bg);
 }
 
 .mod-right-split,
@@ -696,17 +696,17 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 /* 
-    Next to many types of lines, Obsidian will pop up this little downward arrow to allow you to collapse paragraphs. This arrow takes up an invisible but wide area that makes clicking on the first few letters of such a line impossible.
+	Next to many types of lines, Obsidian will pop up this little downward arrow to allow you to collapse paragraphs. This arrow takes up an invisible but wide area that makes clicking on the first few letters of such a line impossible.
 
-    This particularly affects code blocks.
+	This particularly affects code blocks.
 */
 
 .markdown-source-view.mod-cm6 .cm-line:not(.cm-active):not(.HyperMD-header):not(.HyperMD-task-line) .cm-fold-indicator .collapse-indicator,
 .markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
-    right: 0;
-    padding-right: 0;
-    margin-right: 0.25em;
-    padding-left: 1em;
+	right: 0;
+	padding-right: 0;
+	margin-right: 0.25em;
+	padding-left: 1em;
 }
 
 
@@ -791,7 +791,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		no idea why
 		but that prevents the proprties and note body from lining up
 	*/
-    transform: none;
+	transform: none;
 }
 
 
@@ -812,7 +812,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 .workspace-split {
 	/* this color will show through other transparent elements creating pesky hard-to-trace "borders" between splits */
-    background-color: transparent;
+	background-color: transparent;
 }
 
 /* HACK: super hacky way to hide the divider for the header, but it seems to work ... mostly! */
@@ -914,7 +914,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	z-index: 1;
 
 	.cm-inline-code {
-    	background-color: var(--enthemic-bg-faded);
+		background-color: var(--enthemic-bg-faded);
 	}
 
 	&.HyperMD-codeblock {
@@ -939,7 +939,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 /*
 
-    EDIT MODE
+	EDIT MODE
 
 .cm-line: (editor/live preview)
 
@@ -967,18 +967,18 @@ might have edge cases?
 
 :not(.table-cell-wrapper) > * > * > * > * >
 .cm-line:not(
-    .templater-inline, .templater-command-bg,
-    .HyperMD-codeblock, .HyperMD-quote,
-    .cm-active:empty, .cm-active:not(.lc-list-callout):has(br)
+	.templater-inline, .templater-command-bg,
+	.HyperMD-codeblock, .HyperMD-quote,
+	.cm-active:empty, .cm-active:not(.lc-list-callout):has(br)
 ):not(:has(
-    .cm-header, .cm-hr, .cm-hmd-frontmatter, hr
+	.cm-header, .cm-hr, .cm-hmd-frontmatter, hr
 )) {
-    text-indent: 2em;
+	text-indent: 2em;
 }
 
 /*
 
-    READING MODE
+	READING MODE
 
 p: (reader mode)
 usually we're all good, but sometimes divs are weirdly nested inside paragraph tags
@@ -991,7 +991,7 @@ and these indicate things like callouts and link previews, and they shouldn't be
 .markdown-rendered 
 :not(blockquote, ol li)
 > p:not(:has(div)) {
-    text-indent: 2em;
+	text-indent: 2em;
 }
 
 /* make reading view the inverse of edit mode, and reduce the text contrast to make it more pleasing to read */
@@ -1133,18 +1133,18 @@ Dataview tables and Markdown tables are formatted differently and use different 
 
 Dataview wraps the different components of its titles in spans while Obsidian's Markdown tables do not:  span.el-p
 
-    --table-header-background-color: ;
-    var(--pill-color)
+	--table-header-background-color: ;
+	var(--pill-color)
 
 Color selector for Markdown table headers:
 
-    .markdown-rendered th
+	.markdown-rendered th
 
 */
 
 .markdown-rendered table>thead>tr {
-    --table-column-alt-background: var(--enthemic-accent-dark);
-    background-color: var(--table-header-background-color);
+	--table-column-alt-background: var(--enthemic-accent-dark);
+	background-color: var(--table-header-background-color);
 }
 
 .markdown-rendered table>thead>tr>th:hover {
@@ -1167,7 +1167,7 @@ var(--nav-item-background-active);
 .markdown-rendered td,
 .markdown-source-view.mod-cm6 .cm-table-widget td {
 	/* no individual cell borders */
-    border: none;
+	border: none;
 }
 
 .markdown-rendered td,
@@ -1180,7 +1180,7 @@ var(--nav-item-background-active);
 /* table with embedded lists */
 
 .cm-s-obsidian td .cm-formatting-list {
-    color: inherit;
+	color: inherit;
 
 	&:has(.list-bullet)::before {
 		content: "•";
@@ -1195,7 +1195,7 @@ thanks to @alexerlandsson for the inspiration
 
 .workspace-split.mod-root .view-content:has(.markdown-reading-view) {
 	/* not sure why this was set, but when it is it blocks the column in reading mode; defensively coded to only affect reading mode (or at least roots that *have* a reading mode element) in case it is needed for something else */
-    background-color: transparent;
+	background-color: transparent;
 }
 
 .cm-html-embed thead > tr > th,
@@ -1203,7 +1203,7 @@ thanks to @alexerlandsson for the inspiration
 .cm-html-embed tbody > tr > td,
 .markdown-rendered tbody > tr > td {
 	/* allow the column hilite to escape containment */
-    overflow: visible;
+	overflow: visible;
 }
 
 .markdown-rendered tbody, .markdown-rendered table {
@@ -1265,9 +1265,9 @@ thanks to @alexerlandsson for the inspiration
 .markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
 .markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
 	/* make table buttons visible */
-    opacity: 25%;
-    border-radius: var(--enthemic-radius-default);
-    --btn-border: solid 5px var(--enthemic-hover);
+	opacity: 25%;
+	border-radius: var(--enthemic-radius-default);
+	--btn-border: solid 5px var(--enthemic-hover);
 }
 
 /* table add row/col buttons */
@@ -1275,15 +1275,15 @@ thanks to @alexerlandsson for the inspiration
 .markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
 .markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
 	/* hide button borders until hover */
-    border: none;
+	border: none;
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn:hover {
-    border-bottom: var(--btn-border);
+	border-bottom: var(--btn-border);
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn:hover {
-    border-right: var(--btn-border);
+	border-right: var(--btn-border);
 }
 
 
@@ -1325,7 +1325,7 @@ thanks to @alexerlandsson for the inspiration
 /* weirdly there's no way to disable the background dots in Obsidian */
 
 svg.canvas-background {
-    display: none;
+	display: none;
 }
 
 
@@ -1362,7 +1362,7 @@ svg.canvas-background {
 */
 
 .markdown-source-view.mod-cm6.code-noindentguides .cm-line.HyperMD-codeblock .cm-hmd-codeblock .cm-indent::before {
-    border-right: none !important;
+	border-right: none !important;
 }
 
 /* CSSCLASS: .code-monochrome
@@ -1372,7 +1372,7 @@ svg.canvas-background {
 
 :where(.code-monochrome .cm-hmd-codeblock),
 .markdown-reading-view .code-monochrome pre code {
-    color: var(--enthemic-text-monochrome);
+	color: var(--enthemic-text-monochrome);
 }
 
 /* CSSCLASS: .code-glow
@@ -1381,8 +1381,8 @@ svg.canvas-background {
 
 .markdown-source-view.mod-cm6.code-glow .cm-line.HyperMD-codeblock .cm-hmd-codeblock,
 .markdown-reading-view .code-glow pre code {
-    text-shadow: 0 0 5px;
-    -webkit-font-smoothing: auto;
+	text-shadow: 0 0 5px;
+	-webkit-font-smoothing: auto;
 }
 
 /* CSSCLASS: .code-nowrap
@@ -1397,17 +1397,17 @@ svg.canvas-background {
 
 .code-nowrap pre code,
 .code-nowrap .cm-hmd-codeblock {
-    word-wrap: break-word;
-    white-space: pre;
-    overflow-x: auto;
+	word-wrap: break-word;
+	white-space: pre;
+	overflow-x: auto;
 }
 
 .markdown-source-view.mod-cm6.is-readable-line-width.code-nowrap div.cm-line.HyperMD-codeblock-bg {
-    min-width: calc(var(--line-width-adaptive) - var(--folding-offset));
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+	min-width: calc(var(--line-width-adaptive) - var(--folding-offset));
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
 }
 
 
@@ -1494,11 +1494,11 @@ svg.canvas-background {
 .cm-formatting-list-ul .list-bullet::after,
 .list-bullet::after {
 	/* make bullets larger and attempt to center them vertically */
-    width: 0.4em;
-    height: 0.4em;
+	width: 0.4em;
+	height: 0.4em;
 	top: 0.5em;
 	/* set the default bullet color */
-    background-color: var(--text-muted);
+	background-color: var(--text-muted);
 }
 
 .cm-formatting-list-ol span.list-number,
@@ -1511,54 +1511,54 @@ ol li::marker {
 
 .cm-formatting-list-ul.cm-list-2 span.list-bullet:after,
 li li span.list-bullet::after {
-    background-color: var(--text-accent);
+	background-color: var(--text-accent);
 }
 
 .cm-formatting-list-ol.cm-list-2 span.list-number,
 li li::marker {
-    color: var(--text-accent);
+	color: var(--text-accent);
 }
 
 .cm-formatting-list-ul.cm-list-3 span.list-bullet::after,
 li li li span.list-bullet::after {
-    background-color: var(--h1-color);
+	background-color: var(--h1-color);
 }
 
 .cm-formatting-list-ol.cm-list-3 span.list-number,
 li li li::marker {
-    color: var(--h1-color);
+	color: var(--h1-color);
 }
 
 /* Obsidian's live-preview mode only supports 3 layers of nesting, but these others below will appear in read or publish mode */
 
 .cm-formatting-list-ul.cm-list-4 span.list-bullet:after,
 li li li li span.list-bullet::after {
-    background-color: var(--h2-color);
+	background-color: var(--h2-color);
 }
 
 .cm-formatting-list-ol.cm-list-4 span.list-number,
 li li li li::marker {
-    color: var(--h2-color);
+	color: var(--h2-color);
 }
 
 .cm-formatting-list-ul.cm-list-5 span.list-bullet:after,
 li li li li li span.list-bullet::after {
-    background-color: var(--h3-color);
+	background-color: var(--h3-color);
 }
 
 .cm-formatting-list-ol.cm-list-5 span.list-number,
 li li li li li::marker {
-    color: var(--h3-color);
+	color: var(--h3-color);
 }
 
 .cm-formatting-list-ul.cm-list-6 span.list-bullet:after,
 li li li li li li span.list-bullet::after {
-    background-color: var(--h4-color);
+	background-color: var(--h4-color);
 }
 
 .cm-formatting-list-ol.cm-list-6 span.list-number,
 li li li li li li::marker {
-    color: var(--h4-color);
+	color: var(--h4-color);
 }
 
 /* align list indent with paragraph indent */
@@ -1623,15 +1623,15 @@ input[type="range"] {
 
 /* replace check *box* itself */
 input[type="checkbox"] {
-    appearance: none;
-    font: inherit;
-    width: 1.15em;
-    height: 1.15em;
-    border-radius: calc(var(--enthemic-radius-default)/2);
-    place-content: center;
+	appearance: none;
+	font: inherit;
+	width: 1.15em;
+	height: 1.15em;
+	border-radius: calc(var(--enthemic-radius-default)/2);
+	place-content: center;
 
-    /* for hover/focus anim */
-    transition:
+	/* for hover/focus anim */
+	transition:
 		120ms outline ease-in-out,
 		120ms color ease-in-out,
 		120ms border-color ease-in-out;
@@ -1639,37 +1639,37 @@ input[type="checkbox"] {
 
 /* create the check *mark* */
 input[type="checkbox"]::before {
-    content: "";
-    width: 0.9em;
-    height: 0.9em;
+	content: "";
+	width: 0.9em;
+	height: 0.9em;
 	margin-left: 0.05em;
 
-    /* the check mark is defined by the clip-path */
-    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    /* the color of the checkmark */
-    box-shadow: inset 1em 1em var(--enthemic-checkmark-color);
-    
-    transform: scale(0); /* hides the checkmark by making it infinitely small */
-    transform-origin: center;
-    transition: 120ms transform ease-in-out;
+	/* the check mark is defined by the clip-path */
+	clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+	/* the color of the checkmark */
+	box-shadow: inset 1em 1em var(--enthemic-checkmark-color);
+	
+	transform: scale(0); /* hides the checkmark by making it infinitely small */
+	transform-origin: center;
+	transition: 120ms transform ease-in-out;
 
-    display: block; /* needed for clip-path to work */
+	display: block; /* needed for clip-path to work */
 }
   
 input[type="checkbox"]:checked::before {
 	/* make the check visible by scaling it to normal */
-    transform: scale(1);
+	transform: scale(1);
 }
 
 input[type=checkbox]:checked:after {
 	/* hide the original checkmark */
-    content: none;
+	content: none;
 }
 
 input[type="checkbox"]:hover {
 	--enthemic-checkmark-color: var(--enthemic-text-primary);
 	/* make the border apear to grow on hover to show interactivity */
-    background-color: var(--checkbox-color-hover);
+	background-color: var(--checkbox-color-hover);
 	outline: var(--text-primary-color) solid 2px;
 	border-color: var(--checkbox-color-hover);
 }
@@ -1679,7 +1679,7 @@ input[type="checkbox"]:disabled {
 	opacity: 0.5;
 	--text-primary-color: transparent;
 	--checkbox-color-hover: var(--enthemic-input-disabled);
-    cursor: not-allowed;
+	cursor: not-allowed;
 }
 
 /*
@@ -1819,7 +1819,7 @@ body.theme-dark .file-tree-plugin-view {
 	}
 
 	table.dataview {
-    	margin-block-start: 0px;
+		margin-block-start: 0px;
 	}
 }
 
@@ -1831,18 +1831,18 @@ body.theme-dark .file-tree-plugin-view {
 /* DATAVIEW PLUGIN TABLES */
 
 table.dataview>thead>tr>th span.el-p {
-    color: var(--table-header-color);
-    font-weight: bold;
+	color: var(--table-header-color);
+	font-weight: bold;
 }
 
 table.dataview>thead>tr>th span.small-text {
-    color: var(--text-normal);
+	color: var(--text-normal);
 }
 
 /* NULL */
 table.dataview span em {
-    color: var(--text-faint);
-    font-family: var(--font-monospace);
+	color: var(--text-faint);
+	font-family: var(--font-monospace);
 }
 
 
@@ -2078,6 +2078,6 @@ This just extends the background farther to the left
 */
 
 .lc-list-bg {
-    --lc-bg-left: 60px;
+	--lc-bg-left: 60px;
 	--lc-bg-bottom: -2px;
 }
