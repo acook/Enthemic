@@ -49,7 +49,7 @@ body {
 	/* shades */
 
 	--color-umbra: oklch(0.15 0 0);
-	--color-nearblack: oklch(0.20 0 0);
+	--color-nearblack: oklch(0.2 0 0);
 	--color-greyblack: oklch(0.23 0 0);
 	--color-murk: oklch(0.229 0.0036 228.96);
 	--color-basalt: oklch(0.2628 0.0035 228.93);
@@ -136,7 +136,7 @@ body {
 
 	--enthemic-tab-radius: var(--enthemic-radius-default);
 	--enthemic-tab-indicator-thickness: 0px;
-	--enthemic-content-radius: calc(var(--enthemic-radius-default)*2);
+	--enthemic-content-radius: calc(var(--enthemic-radius-default) * 2);
 
 	--enthemic-titlebar-bg: var(--enthemic-accent-dark);
 
@@ -243,8 +243,11 @@ body {
 	/* fonts */
 
 	--enthemic-font-heading: "Ysabeau", "Roboto", "Jost", var(--font-text);
-	--enthemic-font-read: "AmstelvarA2 Roman", "Quattrocento", "Bitter", "Ovo", "Portland LDO", "Droid Serif", Garamond, Georgia, serif, var(--font-text);
-	--enthemic-font-read-heading: "Ovo", "Bitter", "Cormorant", var(--enthemic-font-read);
+	--enthemic-font-read: "AmstelvarA2 Roman", "Quattrocento", "Bitter", "Ovo",
+		"Portland LDO", "Droid Serif", Garamond, Georgia, serif,
+		var(--font-text);
+	--enthemic-font-read-heading: "Ovo", "Bitter", "Cormorant",
+		var(--enthemic-font-read);
 
 	--inline-title-size: 2.25em;
 	--inline-title-variant: small-caps;
@@ -483,7 +486,7 @@ mark,
 
 .enthemic_two_tone_hilite mark,
 .enthemic_two_tone_hilite .cm-s-obsidian span.cm-highlight,
-.enthemic_two_tone_hilite .markdown-rendered mark  {
+.enthemic_two_tone_hilite .markdown-rendered mark {
 	/* optional two-tone hilite with underline and transparent background in accent color */
 	--text-highlight-bg: var(--enthemic-accent-trans);
 	text-decoration: none;
@@ -507,8 +510,8 @@ the goal is to ensure that there is more space between the top of a heading and 
 	margin-top: 5px !important;
 }
 
-.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:empty,
-.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header+div:has(br) {
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header + div:empty,
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header + div:has(br) {
 	/* decrease the effective height of an empty line directly below a heading */
 	font-size: 0.75em;
 	margin-top: -0.25em !important;
@@ -549,10 +552,12 @@ h1::after,
 */
 
 @media (hover: hover) {
-	.mod-linux .titlebar-button:hover, .mod-windows .titlebar-button:hover {
+	.mod-linux .titlebar-button:hover,
+	.mod-windows .titlebar-button:hover {
 		color: var(--enthemic-text-primary);
 	}
-	.mod-linux .titlebar-button.mod-close:hover, .mod-windows .titlebar-button.mod-close:hover {
+	.mod-linux .titlebar-button.mod-close:hover,
+	.mod-windows .titlebar-button.mod-close:hover {
 		background-color: var(--color-ruby);
 	}
 }
@@ -581,7 +586,8 @@ h1::after,
 	--icon-color-hover: var(--enthemic-text-primary);
 }
 
-.mod-top .workspace-tab-header-new-tab, .mod-top .workspace-tab-header-tab-list {
+.mod-top .workspace-tab-header-new-tab,
+.mod-top .workspace-tab-header-tab-list {
 	--icon-color: var(--enthemic-accent-muted);
 	--icon-color-focused: var(--enthemic-text-primary);
 	--icon-color-hover: var(--enthemic-text-primary);
@@ -625,7 +631,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 /* SIDE DOCK TABS */
 
-.mod-sidedock .mod-top .workspace-tab-header, .sidebar-toggle-button {
+.mod-sidedock .mod-top .workspace-tab-header,
+.sidebar-toggle-button {
 	--icon-color: var(--enthemic-accent-muted);
 	/* --icon-color-focused: var(--enthemic-accent-muted); */
 	--icon-color-hover: var(--enthemic-text-primary);
@@ -643,7 +650,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 */
 
-.metadata-properties-title, .metadata-input.mod-datetime {
+.metadata-properties-title,
+.metadata-input.mod-datetime {
 	font-variant-caps: small-caps;
 	color: var(--enthemic-text-secondary);
 }
@@ -658,7 +666,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	border: solid var(--enthemic-properties-border) 5px;
 	border-bottom: none;
 
-	border-radius: var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-top) var(--enthemic-properties-radius-bot) var(--enthemic-properties-radius-bot);
+	border-radius: var(--enthemic-properties-radius-top)
+		var(--enthemic-properties-radius-top)
+		var(--enthemic-properties-radius-bot)
+		var(--enthemic-properties-radius-bot);
 
 	background-color: var(--enthemic-properties-bg);
 	padding: 1em;
@@ -701,14 +712,16 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	This particularly affects code blocks.
 */
 
-.markdown-source-view.mod-cm6 .cm-line:not(.cm-active):not(.HyperMD-header):not(.HyperMD-task-line) .cm-fold-indicator .collapse-indicator,
+.markdown-source-view.mod-cm6
+	.cm-line:not(.cm-active):not(.HyperMD-header):not(.HyperMD-task-line)
+	.cm-fold-indicator
+	.collapse-indicator,
 .markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
 	right: 0;
 	padding-right: 0;
 	margin-right: 0.25em;
 	padding-left: 1em;
 }
-
 
 .metadata-properties-heading {
 	position: absolute;
@@ -753,7 +766,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 				opacity: 1;
 			}
 		}
-		
+
 		&:not(.is-collapsed) {
 			position: absolute;
 			top: -0.3em;
@@ -782,10 +795,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 			}
 		}
 	}
-
 }
 
-.markdown-source-view .metadata-container, .markdown-preview-view .metadata-container {
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container {
 	/*
 		by default Obsidian offsets the properties box slightly
 		no idea why
@@ -925,7 +938,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 /* FOOTNOTES and POPUPS */
 
-.popover, .hover-popover {
+.popover,
+.hover-popover {
 	border: none;
 	background-color: var(--enthemic-input-bg-focus);
 }
@@ -988,9 +1002,7 @@ and these indicate things like callouts and link previews, and they shouldn't be
 
 */
 
-.markdown-rendered 
-:not(blockquote, ol li)
-> p:not(:has(div)) {
+.markdown-rendered :not(blockquote, ol li) > p:not(:has(div)) {
 	text-indent: 2em;
 }
 
@@ -1008,8 +1020,9 @@ and these indicate things like callouts and link previews, and they shouldn't be
 			padding-right: 2em;
 			color: oklch(from var(--text-faint) 0.8 c h);
 		}
-		
-		.mod-header, .metadata-container {
+
+		.mod-header,
+		.metadata-container {
 			background-color: var(--enthemic-workspace-bg);
 		}
 
@@ -1039,7 +1052,8 @@ body {
 	--scrollbar-width: 15px;
 }
 
-.cm-scroller, * {
+.cm-scroller,
+* {
 	/* the above * catchall is pretty wild */
 	scrollbar-color: transparent transparent;
 }
@@ -1074,7 +1088,7 @@ textarea:active, .multi-select-container:active, input.metadata-input-text:activ
 	background-color: transparent;
 	border-color: var(--enthemic-input-bg);
 	box-shadow: none;
- }
+}
 
 .suggestion-container.mod-search-suggestion .suggestion {
 	/* NOTE: this won't look right if the background color isn't predictable! */
@@ -1110,7 +1124,6 @@ textarea:active, .multi-select-container:active, input.metadata-input-text:activ
 			color: var(--enthemic-input-fg-focus);
 		}
 	}
-
 }
 
 
@@ -1142,14 +1155,13 @@ Color selector for Markdown table headers:
 
 */
 
-.markdown-rendered table>thead>tr {
+.markdown-rendered table > thead > tr {
 	--table-column-alt-background: var(--enthemic-accent-dark);
 	background-color: var(--table-header-background-color);
 }
 
-.markdown-rendered table>thead>tr>th:hover {
-	background-color: 
-var(--nav-item-background-active);
+.markdown-rendered table > thead > tr > th:hover {
+	background-color: var(--nav-item-background-active);
 }
 
 :not(thead) > tr {
@@ -1173,7 +1185,7 @@ var(--nav-item-background-active);
 .markdown-rendered td,
 .markdown-rendered th,
 .markdown-source-view.mod-cm6 .cm-table-widget td .table-cell-wrapper,
-.markdown-source-view.mod-cm6 .cm-table-widget th .table-cell-wrapper {	
+.markdown-source-view.mod-cm6 .cm-table-widget th .table-cell-wrapper {
 	padding: 10px 10px;
 }
 
@@ -1206,28 +1218,30 @@ thanks to @alexerlandsson for the inspiration
 	overflow: visible;
 }
 
-.markdown-rendered tbody, .markdown-rendered table {
+.markdown-rendered tbody,
+.markdown-rendered table {
 	/* the prison was built inside a bigger prison */
 	overflow: hidden;
 	/* nights of the rounded table */
 	border-radius: var(--enthemic-radius-default);
 }
 
-.markdown-rendered th, .markdown-rendered td {
+.markdown-rendered th,
+.markdown-rendered td {
 	position: relative;
-		&:before {
-			/* set up the column hilite but make it invisible so we can fade it in */
-			content: "";
-			position: absolute;
-			left: 0;
-			right: 0;
-			top: -9999px;
-			bottom: -9999px;
-			background-color: transparent;
-			z-index: -1;
-			pointer-events: none;
-			transition: background 0.5s;
-		}
+	&:before {
+		/* set up the column hilite but make it invisible so we can fade it in */
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -9999px;
+		bottom: -9999px;
+		background-color: transparent;
+		z-index: -1;
+		pointer-events: none;
+		transition: background 0.5s;
+	}
 	&:hover {
 		&:before {
 			background-color: var(--interactive-hover);
@@ -1249,7 +1263,7 @@ thanks to @alexerlandsson for the inspiration
 
 .cm-table-widget {
 	--table-text-size: 0.9em;
-	
+
 	.table-wrapper thead > tr > th {
 		font-size: 1.25em;
 		font-weight: normal;
@@ -1462,7 +1476,9 @@ svg.canvas-background {
 
 .callout {
 	background-color: oklch(from var(--callout-color) l c h / 0.1);
-	border-color: oklch(from var(--callout-color) l c h / var(--callout-border-opacity));
+	border-color: oklch(
+		from var(--callout-color) l c h / var(--callout-border-opacity)
+	);
 
 	.callout-content p {
 		padding: 0.5em;
@@ -1590,7 +1606,8 @@ li li li li li li::marker {
 
 .markdown-reading-view {
 	/* reading view is much easier to deal with */
-	ol, ul {
+	ol,
+	ul {
 		padding-left: var(--enthemic-read-mode-list-adjust);
 	}
 }
@@ -1606,7 +1623,7 @@ body {
 }
 
 .markdown-reading-view input[type="checkbox"].task-list-item-checkbox {
-	left: calc( 0.1 * var(--checkbox-size));
+	left: calc(0.1 * var(--checkbox-size));
 }
 
 .markdown-preview-view .task-list-item-checkbox {
@@ -1627,7 +1644,7 @@ input[type="checkbox"] {
 	font: inherit;
 	width: 1.15em;
 	height: 1.15em;
-	border-radius: calc(var(--enthemic-radius-default)/2);
+	border-radius: calc(var(--enthemic-radius-default) / 2);
 	place-content: center;
 
 	/* for hover/focus anim */
@@ -1648,14 +1665,14 @@ input[type="checkbox"]::before {
 	clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 	/* the color of the checkmark */
 	box-shadow: inset 1em 1em var(--enthemic-checkmark-color);
-	
+
 	transform: scale(0); /* hides the checkmark by making it infinitely small */
 	transform-origin: center;
 	transition: 120ms transform ease-in-out;
 
 	display: block; /* needed for clip-path to work */
 }
-  
+
 input[type="checkbox"]:checked::before {
 	/* make the check visible by scaling it to normal */
 	transform: scale(1);
@@ -1703,7 +1720,7 @@ input[type="checkbox"]:disabled {
 		cursor: inherit;
 		pointer-events: none;
 	}
-} 
+}
 
 .workspace-leaf-content[data-type="calendar"] .view-content {
 	/* reduces the massive chin on it so the pane can be smaller */
@@ -1726,7 +1743,8 @@ body.theme-dark .file-tree-plugin-view {
 }
 
 .file-tree-plugin-view {
-	.oz-folders-action-items, .oz-flex-container {
+	.oz-folders-action-items,
+	.oz-flex-container {
 		backdrop-filter: none;
 		border-radius: 0;
 	}
@@ -1735,7 +1753,8 @@ body.theme-dark .file-tree-plugin-view {
 		background-color: var(--enthemic-sidedock-bg);
 	}
 
-	.oz-file-tree-header,  .oz-flex-container {
+	.oz-file-tree-header,
+	.oz-flex-container {
 		margin: 0;
 		border-radius: 0;
 	}
@@ -1750,7 +1769,7 @@ body.theme-dark .file-tree-plugin-view {
 		border-bottom: none;
 	}
 
-	.LazyLoad.is-visible:has(>.oz-nav-file) {
+	.LazyLoad.is-visible:has(> .oz-nav-file) {
 		margin: 1px 0;
 	}
 
@@ -1810,7 +1829,7 @@ body.theme-dark .file-tree-plugin-view {
 
 .block-language-dataview {
 	--table-text-size: 0.9em;
-	
+
 	.table-view-table > thead > tr > th {
 		font-size: 1.25em;
 		font-weight: normal;
@@ -1830,12 +1849,12 @@ body.theme-dark .file-tree-plugin-view {
 
 /* DATAVIEW PLUGIN TABLES */
 
-table.dataview>thead>tr>th span.el-p {
+table.dataview > thead > tr > th span.el-p {
 	color: var(--table-header-color);
 	font-weight: bold;
 }
 
-table.dataview>thead>tr>th span.small-text {
+table.dataview > thead > tr > th span.small-text {
 	color: var(--text-normal);
 }
 
@@ -1851,7 +1870,8 @@ table.dataview span em {
 .home-tab {
 	/* Home Tab uses annoying as hell super specific classes which makes it annoying to style, so i just use !important like an animal */
 
-	.home-tab-searchbar:focus-within, .home-tab-suggestion-container:focus-within {
+	.home-tab-searchbar:focus-within,
+	.home-tab-suggestion-container:focus-within {
 		--background-modifier-form-field: var(--enthemic-input-bg-focus) !important;
 	}
 
@@ -1862,7 +1882,7 @@ table.dataview span em {
 
 /* KANBAN PLUGIN */
 
-.kanban-plugin{
+.kanban-plugin {
 	--background-secondary: transparent;
 	--background-primary: transparent;
 	--background-modifier-border: transparent;
@@ -1917,7 +1937,8 @@ table.dataview span em {
 /* SETTINGS MANAGEMENT PLUGIN */
 
 /* make the plugins in the grid layout have contrasting backgrounds */
-.pm-grid .plugin-list-plugins, .pm-grid .installed-plugins-container {
+.pm-grid .plugin-list-plugins,
+.pm-grid .installed-plugins-container {
 	.setting-item.mod-toggle {
 		background-color: var(--enthemic-sidedock-bg);
 	}
@@ -1939,8 +1960,7 @@ table.dataview span em {
 }
 
 .tasks-modal {
-	.tasks-modal-priority-section
-	.task-modal-priority-option-container {
+	.tasks-modal-priority-section .task-modal-priority-option-container {
 		padding-left: 10px;
 
 		label::after {
@@ -1951,7 +1971,7 @@ table.dataview span em {
 			padding-right: 25%;
 			padding-left: 10%;
 		}
-		
+
 		label span:nth-of-type(4) {
 			display: none;
 		}
@@ -2007,7 +2027,6 @@ table.dataview span em {
 			grid-column: 2 / span 3;
 		}
 
-
 		input {
 			grid-column: 2 / span 2;
 		}
@@ -2031,7 +2050,7 @@ table.dataview span em {
 			font-size: 0;
 			line-height: 0;
 			color: transparent;
-			
+
 			i {
 				display: block;
 				float: right;
@@ -2053,7 +2072,7 @@ table.dataview span em {
 
 		.future-dates-only {
 			grid-column: 4;
-			
+
 			display: grid;
 			width: 100%;
 			padding-right: 4px;
