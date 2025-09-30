@@ -903,6 +903,45 @@ and these indicate things like callouts and link previews, and they shouldn't be
     text-indent: 2em;
 }
 
+/* make reading view the inverse of edit mode, and reduce the text contrast to make it more pleasing to read */
+.markdown-reading-view .markdown-rendered {
+	--enthemic-content-bg: var(--enthemic-bg-secondary);
+
+	.markdown-preview-section {
+		background-color: var(--enthemic-bg-secondary);
+		border-radius: var(--enthemic-radius-default);
+
+		& > div:not(.mod-header) {
+			font-size: 1.05rem;
+			padding-left: 2em;
+			padding-right: 2em;
+			color: oklch(from var(--text-faint) 0.8 c h);
+		}
+		
+		.mod-header, .metadata-container {
+			background-color: var(--enthemic-workspace-bg);
+		}
+
+		/* rounded corners and top padding */
+		.mod-header::after {
+			content: " ";
+			height: 1em;
+			width: 100%;
+			background-color: var(--enthemic-bg-secondary);
+			border-radius: var(--enthemic-radius-default) var(--enthemic-radius-default) 0 0;
+			display: block;
+		}
+
+		.el-div:has(.callout) {
+			background-color: var(--background-primary-alt);
+			padding: 0;
+			margin: 0 2em;
+			border-radius: var(--enthemic-radius-default);
+			color: var(--text-primary-color);
+		}
+	}
+}
+
 /* scrollbars */
 
 body {
