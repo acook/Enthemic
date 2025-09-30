@@ -669,6 +669,21 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	cursor: pointer;
 }
 
+/* 
+    Next to many types of lines, Obsidian will pop up this little downward arrow to allow you to collapse paragraphs. This arrow takes up an invisible but wide area that makes clicking on the first few letters of such a line impossible.
+
+    This particularly affects code blocks.
+*/
+
+.markdown-source-view.mod-cm6 .cm-line:not(.cm-active):not(.HyperMD-header):not(.HyperMD-task-line) .cm-fold-indicator .collapse-indicator,
+.markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
+    right: 0;
+    padding-right: 0;
+    margin-right: 0.25em;
+    padding-left: 1em;
+}
+
+
 .metadata-properties-heading {
 	position: absolute;
 	top: 5px;
