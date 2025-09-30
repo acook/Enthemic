@@ -1301,6 +1301,77 @@ thanks to @alexerlandsson for the inspiration
 	}
 }
 
+.callout {
+  --callout-color: var(--cyberteal-rgb);
+  --callout-border-width: 5px;
+  --callout-content-padding: 0;
+
+  .callout-content p {
+    padding: 0.5em;
+    margin: 0;
+    text-indent: 0;
+  }
+}
+/* .callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"] {
+  --callout-color: var(--aquamarine-rgb);
+} */
+.callout[data-callout="info"] {
+  --callout-color: var(--cyberteal-rgb);
+}
+.callout[data-callout="todo"] {
+  --callout-color: var(--cherryblossom-rgb);
+}
+.callout[data-callout="important"] {
+  --callout-color: var(--boldfuchsia-rgb);
+}
+/* .callout[data-callout="tip"],
+.callout[data-callout="hint"] {
+  --callout-color: var(--callout-tip);
+} */
+/* .callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: var(--pear-rgb);
+} */
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --callout-color: var(--maize-rgb);
+}
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: var(--treepoppy-rgb);
+}
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"] {
+  --callout-color: var(--angryorange-rgb);
+}
+.callout[data-callout="danger"],
+.callout[data-callout="error"] {
+  --callout-color: var(--angryorange-rgb);
+}
+.callout[data-callout="bug"] {
+  --callout-color: var(--angryorange-rgb);
+}
+.callout[data-callout="example"] {
+  --callout-color: var(--heliotrope-rgb);
+}
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: var(--thistle-rgb);
+}
+.callout[data-callout="idea"] {
+  --callout-color: var(--neonberry-rgb);
+  --callout-icon: lucide-lightbulb;
+}
+.callout[data-callout="fixme"] {
+  --callout-color: var(--bittersweet-rgb);
+  --callout-icon: lucide-wrench;
+}
 
 /*
 
