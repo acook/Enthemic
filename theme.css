@@ -307,6 +307,9 @@ body {
 	/* important doesn't seem to be used? would also affect some regexes if it were? */
 	--code-important: var(--color-boldfuchsia);
 
+	/* only used by cssclass .code-nowrap */
+	--code-border-color: var(--background-secondary);
+
 	/* callouts */
 
 	--callout-border-width: 5px;
@@ -1407,7 +1410,25 @@ svg.canvas-background {
 */
 
 .markdown-source-view.mod-cm6.code-nowrap {
-	background-color: var(--blockquote-background-color);
+	background-color: var(--enthemic-block-bg);
+
+	div.cm-line {
+		&.HyperMD-codeblock-begin {
+			border-top: solid 2px var(--code-border-color);
+		}
+
+		&.HyperMD-codeblock-bg {
+			min-width: calc(var(--line-width-adaptive) - var(--folding-offset));
+			width: 100% !important;
+			max-width: 100% !important;
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+		}
+
+		&.HyperMD-codeblock-end {
+			border-bottom: solid 2px var(--code-border-color);
+		}
+	}
 }
 
 .code-nowrap pre code,
@@ -1415,14 +1436,6 @@ svg.canvas-background {
 	word-wrap: break-word;
 	white-space: pre;
 	overflow-x: auto;
-}
-
-.markdown-source-view.mod-cm6.is-readable-line-width.code-nowrap div.cm-line.HyperMD-codeblock-bg {
-	min-width: calc(var(--line-width-adaptive) - var(--folding-offset));
-	width: 100% !important;
-	max-width: 100% !important;
-	margin-left: 0 !important;
-	margin-right: 0 !important;
 }
 
 
