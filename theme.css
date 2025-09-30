@@ -517,7 +517,7 @@ the goal is to ensure that there is more space between the top of a heading and 
 h1::after,
 .is-live-preview .HyperMD-header-1 :not(.cm-formatting).cm-header:last-of-type::after {
 	border-bottom: solid var(--hr-thickness) var(--h1l);
-	content: '\00a0';
+	content: "\00a0";
 	display: block;
 	height: 1px;
 	margin-top: 5px;
@@ -767,7 +767,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 				left: 1.5em;
 				top: -5px;
 				width: fit-content;
-				content: "collapse properties"
+				content: "collapse properties";
 			}
 		}
 
@@ -1661,7 +1661,7 @@ input[type="checkbox"]:checked::before {
 	transform: scale(1);
 }
 
-input[type=checkbox]:checked:after {
+input[type="checkbox"]:checked:after {
 	/* hide the original checkmark */
 	content: none;
 }
