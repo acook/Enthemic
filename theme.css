@@ -2021,3 +2021,16 @@ table.dataview span em {
 		}
 	}
 }
+
+/* LIST CALLOUTS PLUGIN */
+
+/*
+I think because I added more spacing around bullets,
+they're no longer fully inside of the callout background
+This just extends the background farther to the left
+*/
+
+.lc-list-bg {
+    --lc-bg-left: 60px;
+	--lc-bg-bottom: -2px;
+}
