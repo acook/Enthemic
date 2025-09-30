@@ -1351,6 +1351,16 @@ svg.canvas-background {
     color: var(--enthemic-text-monochrome);
 }
 
+/* CSSCLASS: .code-glow
+	adds a "glow" effect to text inside of code blocks
+*/
+
+.markdown-source-view.mod-cm6.code-glow .cm-line.HyperMD-codeblock .cm-hmd-codeblock,
+.markdown-reading-view .code-glow pre code {
+    text-shadow: 0 0 5px;
+    -webkit-font-smoothing: auto;
+}
+
 
 /*
 
