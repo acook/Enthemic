@@ -303,6 +303,30 @@ body {
 	--code-tag: var(--color-treepoppy);
 	--code-value: var(--color-heliotrope);
 
+	/* callouts */
+
+	--callout-border-width: 5px;
+	--callout-content-padding: 0;
+
+	--callout-bug: var(--color-angryorange);
+	--callout-default: var(--color-cyberteal);
+	--callout-error: var(--color-angryorange);
+	--callout-example: var(--color-heliotrope);
+	--callout-fail: var(--color-angryorange);
+	--callout-important: var(--enthemic-accent);
+	--callout-info: var(--color-cyberteal);
+	--callout-question: var(--color-maize);
+	--callout-success: var(--color-pear);
+	--callout-summary: var(--color-aquamarine);
+	--callout-tip: var(--color-neonberry);
+	--callout-todo: var(--color-cherryblossom);
+	--callout-warning: var(--color-treepoppy);
+	--callout-quote: var(--color-thistle);
+
+	/* custom callouts */
+
+	--callout-fixme: var(--color-bittersweet);
+
 	/* table */
 
 	--table-header-color: var(--text-normal);
@@ -1437,76 +1461,29 @@ svg.canvas-background {
 }
 
 .callout {
-  --callout-color: var(--cyberteal-rgb);
-  --callout-border-width: 5px;
-  --callout-content-padding: 0;
+	background-color: oklch(from var(--callout-color) l c h / 0.1);
+	border-color: oklch(from var(--callout-color) l c h / var(--callout-border-opacity));
 
-  .callout-content p {
-    padding: 0.5em;
-    margin: 0;
-    text-indent: 0;
-  }
+	.callout-content p {
+		padding: 0.5em;
+		margin: 0;
+		text-indent: 0;
+	}
+
+	.callout-title {
+		color: var(--callout-color);
+	}
 }
-/* .callout[data-callout="abstract"],
-.callout[data-callout="summary"],
-.callout[data-callout="tldr"] {
-  --callout-color: var(--aquamarine-rgb);
-} */
-.callout[data-callout="info"] {
-  --callout-color: var(--cyberteal-rgb);
-}
-.callout[data-callout="todo"] {
-  --callout-color: var(--cherryblossom-rgb);
-}
-.callout[data-callout="important"] {
-  --callout-color: var(--boldfuchsia-rgb);
-}
-/* .callout[data-callout="tip"],
-.callout[data-callout="hint"] {
-  --callout-color: var(--callout-tip);
-} */
-/* .callout[data-callout="success"],
-.callout[data-callout="check"],
-.callout[data-callout="done"] {
-  --callout-color: var(--pear-rgb);
-} */
-.callout[data-callout="question"],
-.callout[data-callout="help"],
-.callout[data-callout="faq"] {
-  --callout-color: var(--maize-rgb);
-}
-.callout[data-callout="warning"],
-.callout[data-callout="caution"],
-.callout[data-callout="attention"] {
-  --callout-color: var(--treepoppy-rgb);
-}
-.callout[data-callout="failure"],
-.callout[data-callout="fail"],
-.callout[data-callout="missing"] {
-  --callout-color: var(--angryorange-rgb);
-}
-.callout[data-callout="danger"],
-.callout[data-callout="error"] {
-  --callout-color: var(--angryorange-rgb);
-}
-.callout[data-callout="bug"] {
-  --callout-color: var(--angryorange-rgb);
-}
-.callout[data-callout="example"] {
-  --callout-color: var(--heliotrope-rgb);
-}
-.callout[data-callout="quote"],
-.callout[data-callout="cite"] {
-  --callout-color: var(--thistle-rgb);
-}
+
 .callout[data-callout="idea"] {
-  --callout-color: var(--neonberry-rgb);
-  --callout-icon: lucide-lightbulb;
+	--callout-color: var(--callout-tip);
+	--callout-icon: lucide-lightbulb;
 }
 .callout[data-callout="fixme"] {
-  --callout-color: var(--bittersweet-rgb);
-  --callout-icon: lucide-wrench;
+	--callout-color: var(--callout-fixme);
+	--callout-icon: lucide-wrench;
 }
+
 
 /*
 
