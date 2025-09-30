@@ -1347,7 +1347,7 @@ svg.canvas-background {
 */
 
 :where(.code-monochrome .cm-hmd-codeblock),
-.markdown-reading-view .code-amber pre code {
+.markdown-reading-view .code-monochrome pre code {
     color: var(--enthemic-text-monochrome);
 }
 
