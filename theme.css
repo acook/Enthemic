@@ -148,6 +148,7 @@ body {
 	--enthemic-properties-border: transparent;
 	--enthemic-properties-radius-top: var(--enthemic-radius-default);
 	--enthemic-properties-radius-bot: var(--enthemic-radius-default);
+	--enthemic-content-border: 0px;
 
 	/* content */
 
@@ -667,7 +668,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 .metadata-container {
-	border: solid var(--enthemic-properties-border) 5px;
+	border: solid var(--enthemic-properties-border) var(--enthemic-content-border);
 	border-bottom: none;
 
 	border-radius: var(--enthemic-properties-radius-top)
@@ -687,12 +688,12 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 .metadata-container {
-	&:not(.is-collapsed) + .cm-contentContainer > .cm-content {
+	& + .cm-contentContainer > .cm-content {
 		& > .cm-line:nth-of-type(2):not(
 			.HyperMD-header
 		) {
 			/* add padding to the first real line if it doesn't already have spacing */
-			padding-top: 1em;
+			margin-top: 1em !important;
 		}
 	}
 }
@@ -1035,6 +1036,7 @@ and these indicate things like callouts and link previews, and they shouldn't be
 			content: " ";
 			height: 1em;
 			width: 100%;
+			margin-top: 1em;
 			background-color: var(--enthemic-bg-secondary);
 			border-radius: var(--enthemic-radius-default) var(--enthemic-radius-default) 0 0;
 			display: block;
