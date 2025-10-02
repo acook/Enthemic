@@ -239,6 +239,8 @@ body {
 	--interactive-accent: var(--color-accent-1);
 	--interactive-accent-hover: var(--color-accent-2);
 
+	--text-highlight-bg: var(--enthemic-accent-trans);
+
 	/* --nav-item-background-active: var(--color-dishwater); */
 
 	/* fonts */
@@ -492,7 +494,7 @@ mark,
 .enthemic_two_tone_hilite mark,
 .enthemic_two_tone_hilite .cm-s-obsidian span.cm-highlight,
 .enthemic_two_tone_hilite .markdown-rendered mark {
-	/* optional two-tone hilite with underline and transparent background in accent color */
+	/* 	optional: instead of a background hilite (like Obsidian default) or a thin underline (another theme option) combine a thick underline with a background hilite */
 	--text-highlight-bg: var(--enthemic-accent-trans);
 	text-decoration: none;
 	border-bottom: solid var(--enthemic-accent) 0.3em;
