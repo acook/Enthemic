@@ -540,7 +540,7 @@ h1::after,
 .cm-content :not(.cm-line)+.cm-line:not(:has(
 	.cm-footref, .cm-quote
 ))::first-letter,
-.markdown-rendered :not(.el-p)+.el-p:not(:has(
+:not(.footnote-content) > * > * > .markdown-rendered :not(.el-p)+.el-p:not(:has(
 	.footnote-ref
 ))::first-letter {
 	/* make the first letter of the note stand out */
@@ -984,6 +984,7 @@ might have edge cases?
 - interferes with list callout plugin, so we exclude it specifically (.lc-list-callout)
 */
 
+:not(.footnote-content) > * > * > * >
 :not(.table-cell-wrapper) > * > * > * > * >
 .cm-line:not(
 	.templater-inline, .templater-command-bg,
@@ -1007,6 +1008,7 @@ and these indicate things like callouts and link previews, and they shouldn't be
 
 */
 
+:not(.footnote-content) > * > * >
 .markdown-rendered :not(blockquote, ol li) > p:not(:has(div)) {
 	text-indent: 2em;
 }
@@ -1734,6 +1736,21 @@ div.mermaid .data-point text {
 
 div.mermaid .main .labels text {
     font-weight: bold;
+}
+
+/*
+
+	FOOTNOTE SIDEBAR
+
+*/
+
+.footnote-content .markdown-rendered {
+	--font-text: inherit;
+	overflow: visible;
+
+	a {
+		color: var(--text-primary-color);
+	}
 }
 
 
