@@ -2029,8 +2029,6 @@ table.dataview span em {
 /* TASKS PLUGIN */
 
 .modal:has(.tasks-modal) {
-	box-shadow: green 10px 10px;
-
 	.modal-header {
 		margin-bottom: 0;
 	}
