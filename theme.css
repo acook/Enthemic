@@ -1753,6 +1753,26 @@ div.mermaid .main .labels text {
 	}
 }
 
+/*
+
+	FORMAT CONVERTER
+
+*/
+
+.changelog-item {
+	--background-modifier-success: var(--background-secondary);
+	--interactive-accent: var(--background-secondary);
+	--background-modifier-error: var(--background-secondary);
+
+	&.mod-success {
+		--text-on-accent: var(--text-success);
+	}
+	&.mod-failed {
+		color: var(--text-error);
+		--text-on-accent: var(--text-error);
+	}
+}
+
 
 /*
 
