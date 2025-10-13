@@ -348,7 +348,9 @@ body {
 	--table-row-background-hover: var(--enthemic-accent-trans);
 	--table-row-alt-background-hover: var(--enthemic-accent-trans);
 
-	--blockquote-background-color: var(--enthemic-block-bg);
+	--blockquote-background-color: transparent;
+	--blockquote-color: var(--text-primary-color);
+	--blockquote-border-color: var(--enthemic-text-faint);
 
 	/* bases */
 
