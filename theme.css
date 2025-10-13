@@ -835,7 +835,9 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	background-color: transparent;
 }
 
-/* HACK: super hacky way to hide the divider for the header, but it seems to work ... mostly! */
+/* HACK: super hacky way to hide the resize divider handle for the titlebar/tab bar, but it seems to work ... mostly! */
+
+/* TODO: replace with something that hides it entirely until mouseover */
 
 .mod-top:has(.workspace-leaf-resize-handle) {
 	overflow: visible;
