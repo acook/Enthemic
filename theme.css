@@ -1764,6 +1764,54 @@ div.mermaid .main .labels text {
 
 /*
 
+	PUBLISH
+
+*/
+
+body:not(.is-grabbing) .tree-item-self.is-selected:hover {
+	--nav-item-background-selected: var(--enthemic-hover);
+}
+
+.mod-publish {
+
+	.tree-item-inner {
+		padding-left: 0.5em;
+	}
+
+	/* New list */
+	.publish-change-list:has(.mod-new) {
+		--nav-item-background-selected: oklch(from var(--background-modifier-success) l c h / 0.1);
+		--nav-item-bg-hilited: oklch(from var(--background-modifier-success) l c h / 0.5);
+	}
+
+	/* Changed list */
+	.publish-change-list:has(.mod-changed) {
+		/* this should be a tertiary bg-color for modals and other places with a secondary-bg background */
+		--nav-item-background-selected: oklch(from var(--background-secondary) l c h / 0.25);
+		--nav-item-bg-hilited: var(--background-secondary);
+	}
+
+	/* Unchanged (delete) list and Deleted items on the Changed list */
+	.publish-change-list:has(.mod-to-delete),
+	.mod-deleted {
+		--nav-item-background-selected: oklch(from var(--background-modifier-error) l c h / 0.1);
+		--nav-item-bg-hilited: oklch(from var(--background-modifier-error) l c h / 0.5);
+	}
+	
+	/* subtly hilite folders which have children selected but are not themselves selected */
+	.publish-change-list .tree-item-self:not(.is-selected):has(+ .tree-item-children > .tree-item > .is-selected) {
+		background-color: var(--nav-item-background-selected);
+	}
+
+	/* more strongly hilite selected items */
+	.tree-item-self.is-selected {
+		background-color: var(--nav-item-bg-hilited);
+	}
+}
+
+
+/*
+
 	FOOTNOTE SIDEBAR
 
 */
