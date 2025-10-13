@@ -1456,6 +1456,14 @@ svg.canvas-background {
 	continue using the snippet for now until i find a better solution
 */
 
+.HyperMD-quote {
+	--blockquote-background-color: var(--enthemic-bg-secondary);
+}
+
+blockquote {
+	--blockquote-background-color: var(--enthemic-workspace-bg);
+}
+
 /*
 
 	CALLOUTS
