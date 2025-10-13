@@ -987,7 +987,7 @@ might have edge cases?
 */
 
 :not(.footnote-content) > * > * > * >
-:not(.table-cell-wrapper) > * > * > * > * >
+:not(.table-cell-wrapper) > :not(.formula-editor) > * > * > * >
 .cm-line:not(
 	.templater-inline, .templater-command-bg,
 	.HyperMD-codeblock, .HyperMD-quote,
