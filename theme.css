@@ -1300,50 +1300,6 @@ Color selector for Markdown table headers:
 	}
 }
 
-/*
-TABLE COLUMN MOUSE HOVER
-
-thanks to @alexerlandsson for the inspiration
-- https://codepen.io/alexerlandsson/pen/mPWgpO
-
-see also: https://publish.obsidian.md/xybre/Obsidian%20Theme%20Development#Hovered+Table+Column+Highlight
-*/
-
-.workspace-split.mod-root .view-content:has(.markdown-reading-view) {
-	/* not sure why this was set, but when it is it blocks the column in reading mode; defensively coded to only affect reading mode (or at least roots that *have* a reading mode element) in case it is needed for something else */
-	background-color: transparent;
-}
-
-.markdown-rendered .table-wrapper {
-	/*
-	the prison was built inside a bigger prison
-	*/
-	overflow-y: clip;
-}
-
-th,
-td {
-	&:before {
-		/* set up the column hilite but make it invisible so we can fade it in */
-		content: "";
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: -100vh;
-		bottom: -100vh;
-		background-color: var(--interactive-hover);
-		z-index: -1;
-		pointer-events: none;
-		opacity: 0;
-		transition: opacity 0.5s;
-	}
-	&:hover {
-		&:before {
-			opacity: 1;
-		}
-	}
-}
-
 /* CURRENTLY ACTIVE TABLE CELL */
 
 .markdown-source-view.mod-cm6 .cm-table-widget td:has(.cm-active) .table-cell-wrapper {
