@@ -860,7 +860,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	background-color: transparent;
 }
 
-.markdown-source-view.mod-cm6 :not(.table-cell-wrapper) > * > * > * > * > .cm-line:last-child {
+:not(.markdown-embed-content) >
+.markdown-source-view.mod-cm6 >
+:not(.table-cell-wrapper) > * > * > * > * >
+.cm-line:last-child {
 	/*
 	i noticed that the last line doesn't respond correctly to mouse clicks, i haven't seen any cause for this, but it means that clicking on the middle or lower part of the line sends the cursor to the end of the line instead of where you click
 	HACK: add some padding to the last line to ensure it is fully clickable
