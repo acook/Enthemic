@@ -120,6 +120,7 @@ body {
 	--enthemic-bg-faded: oklch(from var(--enthemic-bg-primary) l c h / 0.5);
 
 	--enthemic-hover: var(--color-dishwater);
+	--enthemic-hover-trans: oklch(from var(--color-dishwater) l c h / 0.5);
 
 	/* TEXT */
 
@@ -1205,10 +1206,6 @@ Color selector for Markdown table headers:
 	--table-column-alt-background: var(--table-header-alt-background-color);
 }
 
-.markdown-rendered table > thead > tr > th:hover {
-	background-color: var(--nav-item-background-active);
-}
-
 :not(thead) > tr {
 	/* all non-header rows */
 	transition: background-color 0.25s;
@@ -1318,6 +1315,42 @@ Color selector for Markdown table headers:
 .markdown-rendered tbody tr {
 	&:hover {
 		background-color: var(--table-row-background-hover);
+	}
+}
+
+/* TABLE COLUMN MOUSE HOVER */
+
+@media (pointer: fine) {
+	table tr > *,
+	table tr > * > * {
+		transition: background-color 0.5s;
+	}
+
+	table:has(tr > *:nth-child(1):hover) tr > *:nth-child(1),
+	table:has(tr > *:nth-child(2):hover) tr > *:nth-child(2),
+	table:has(tr > *:nth-child(3):hover) tr > *:nth-child(3),
+	table:has(tr > *:nth-child(4):hover) tr > *:nth-child(4),
+	table:has(tr > *:nth-child(5):hover) tr > *:nth-child(5),
+	table:has(tr > *:nth-child(6):hover) tr > *:nth-child(6),
+	table:has(tr > *:nth-child(7):hover) tr > *:nth-child(7),
+	table:has(tr > *:nth-child(8):hover) tr > *:nth-child(8),
+	table:has(tr > *:nth-child(9):hover) tr > *:nth-child(9),
+	table:has(tr > *:nth-child(10):hover) tr > *:nth-child(10),
+	table:has(tr > *:nth-child(11):hover) tr > *:nth-child(11),
+	table:has(tr > *:nth-child(12):hover) tr > *:nth-child(12) {
+		.table-cell-wrapper {
+			background-color: var(--enthemic-hover-trans);
+		}
+		&:is(th) .table-cell-wrapper {
+			background-color: var(--enthemic-accent-trans);
+		}
+		&:not(th):hover,
+		&:not(th):hover .table-cell-wrapper {
+			background-color: transparent;
+		}
+		&:is(th):hover .table-cell-wrapper {
+			background-color: var(--enthemic-accent);
+		}
 	}
 }
 
