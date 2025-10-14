@@ -341,12 +341,13 @@ body {
 
 	--table-header-color: var(--text-normal);
 	--table-header-background-color: var(--enthemic-accent-dark);
+	--table-header-alt-background-color: var(--table-header-background-color);
 	--table-header-background-hover: var(--enthemic-accent-dark);
 	--table-background: var(--nav-item-background-active);
-	--table-row-alt-background: var(--nav-item-background-active);
+	--table-row-alt-background: var(--table-background);
 	--table-column-alt-background: var(--enthemic-bg-faded);
 	--table-row-background-hover: var(--enthemic-accent-trans);
-	--table-row-alt-background-hover: var(--enthemic-accent-trans);
+	--table-row-alt-background-hover: var(--table-row-background-hover);
 
 	--blockquote-background-color: transparent;
 	--blockquote-color: var(--text-primary-color);
@@ -1180,8 +1181,7 @@ Color selector for Markdown table headers:
 */
 
 .markdown-rendered table > thead > tr {
-	--table-column-alt-background: var(--enthemic-accent-dark);
-	background-color: var(--table-header-background-color);
+	--table-column-alt-background: var(--table-header-alt-background-color);
 }
 
 .markdown-rendered table > thead > tr > th:hover {
@@ -1223,10 +1223,90 @@ Color selector for Markdown table headers:
 	}
 }
 
+/* allow alternating colors without setting them on rows since rows can't take border radius */
+
+.markdown-rendered tbody tr:nth-child(odd) {
+	background-color: transparent;
+
+	td {
+		background-color: var(--table-row-alt-background);
+	}
+
+	td:nth-child(2n+2){
+		background-color: var(--table-column-alt-background);
+	}
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+	background-color: transparent;
+
+	td {
+		background-color: var(--table-background);
+	}
+	
+	td:nth-child(2n+2){
+		background-color: var(--table-column-alt-background);
+	}
+}
+
+/* nights of the rounded table */
+
+.markdown-rendered thead tr {
+	background-color: transparent;
+
+	&:first-of-type {
+		th {
+			background-color: var(--table-header-background-color);
+			--enthemic-active-cell-border: var(--table-header-color);
+			
+			&:first-of-type {
+				&, .table-cell-wrapper {
+					border-top-left-radius: var(--enthemic-radius-default);
+				}
+			}
+			&:last-of-type {
+				&, .table-cell-wrapper {
+					border-top-right-radius: var(--enthemic-radius-default);
+				}
+			}	
+		}
+	}
+}
+
+.markdown-rendered tbody tr {
+	background-color: transparent;
+
+	&:last-of-type {
+		td {
+			&:first-of-type {
+				&, .table-cell-wrapper {
+					border-bottom-left-radius: var(--enthemic-radius-default);
+				}
+			}
+			&:last-of-type {
+				&, .table-cell-wrapper {
+					border-bottom-right-radius: var(--enthemic-radius-default);
+				}
+			}	
+		}
+	}
+}
+
+/* TABLE ROW MOUSE HOVER */
+
+.markdown-rendered tbody tr {
+	&:hover {
+		background-color: var(--table-row-background-hover);
+	}
+}
+
 /*
-TABLE COLUMN HILITE
+TABLE COLUMN MOUSE HOVER
+
 thanks to @alexerlandsson for the inspiration
 - https://codepen.io/alexerlandsson/pen/mPWgpO
+
+see also: https://publish.obsidian.md/xybre/Obsidian%20Theme%20Development#Hovered+Table+Column+Highlight
 */
 
 .workspace-split.mod-root .view-content:has(.markdown-reading-view) {
@@ -1234,41 +1314,32 @@ thanks to @alexerlandsson for the inspiration
 	background-color: transparent;
 }
 
-.cm-html-embed thead > tr > th,
-.markdown-rendered thead > tr > th,
-.cm-html-embed tbody > tr > td,
-.markdown-rendered tbody > tr > td {
-	/* allow the column hilite to escape containment */
-	overflow: visible;
+.markdown-rendered .table-wrapper {
+	/*
+	the prison was built inside a bigger prison
+	*/
+	overflow-y: clip;
 }
 
-.markdown-rendered tbody,
-.markdown-rendered table {
-	/* the prison was built inside a bigger prison */
-	overflow: hidden;
-	/* nights of the rounded table */
-	border-radius: var(--enthemic-radius-default);
-}
-
-.markdown-rendered th,
-.markdown-rendered td {
-	position: relative;
+th,
+td {
 	&:before {
 		/* set up the column hilite but make it invisible so we can fade it in */
 		content: "";
 		position: absolute;
 		left: 0;
 		right: 0;
-		top: -9999px;
-		bottom: -9999px;
-		background-color: transparent;
+		top: -100vh;
+		bottom: -100vh;
+		background-color: var(--interactive-hover);
 		z-index: -1;
 		pointer-events: none;
-		transition: background 0.5s;
+		opacity: 0;
+		transition: opacity 0.5s;
 	}
 	&:hover {
 		&:before {
-			background-color: var(--interactive-hover);
+			opacity: 1;
 		}
 	}
 }
@@ -1283,12 +1354,21 @@ thanks to @alexerlandsson for the inspiration
 	background-color: var(--enthemic-active-line-bg);
 }
 
+.markdown-source-view.mod-cm6 .cm-table-widget th:has(.cm-active) .table-cell-wrapper {
+	/* add dotted outline to active cell */
+	padding: var(--enthemic-active-cell-padding);
+	border: dotted var(--enthemic-active-cell-thickness) var(--enthemic-active-cell-border);
+	/* change background to be the same as the hover color, even though it isn't super visible */
+	background-color: var(--table-row-background-hover);
+}
+
 /* table typography */
 
-.cm-table-widget {
+.markdown-source-view.mod-cm6 .cm-scroller .cm-table-widget {
 	--table-text-size: 0.9em;
 
 	.table-wrapper thead > tr > th {
+		--font-text: var(--enthemic-font-heading);
 		font-size: 1.25em;
 		font-weight: normal;
 		font-family: var(--enthemic-font-heading);
