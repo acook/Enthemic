@@ -556,6 +556,26 @@ h1::after,
 	line-height: 1rem; /* don't let the first letter change the line height */
 }
 
+/* LINKS */
+
+.external-link {
+	background-image: none;
+	
+	&::after {
+		/* i created a custom "external link" SVG which is more rounded */
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' style='stroke:%239e9ea1;fill:none;stroke-width:13.2292;stroke-linecap:round;'%3E%3Cpath d='M52.917 13.23h-13.23 0A26.46 26.46 135 0 0 13.23 39.686v52.917a26.46 26.46 45 0 0 26.459 26.458h52.916a26.46 26.46 135 0 0 26.459-26.458V79.375M79.375 26.458h13.23a13.23 13.23 45 0 1 13.228 13.23v13.229M99.219 33.073 52.917 79.375'/%3E%3C/svg%3E");
+		content: "";
+		position: absolute;
+		width: 1em;
+		height: 1.25em;
+		margin-left: 0.1em;
+		background-size: 0.75em;
+		background-position: center left;
+		background-repeat: no-repeat;
+		pointer-events: none; /* passthrough to whatever is below */
+	}
+}
+
 /*
 
 	WINDOW CONTROLS
