@@ -714,15 +714,12 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	}
 }
 
-.metadata-container {
-	& + .cm-contentContainer > .cm-content {
-		& > .cm-line:nth-of-type(2):not(
-			.HyperMD-header
-		) {
-			/* add padding to the first real line if it doesn't already have spacing */
-			margin-top: 1em !important;
-		}
-	}
+.metadata-container + .cm-contentContainer > .cm-content {
+	/*
+	add padding to the top of the content container
+	if this is added to the actual .cm-line instead, then it causes the last line of content to not be fully clickable
+	*/
+	padding-top: 1em;
 }
 
 .metadata-container + .cm-contentContainer > .cm-content {
@@ -859,19 +856,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	/* this color will show through other transparent elements creating pesky hard-to-trace "borders" between splits */
 	background-color: transparent;
 }
-
-:not(.markdown-embed-content) >
-.markdown-source-view.mod-cm6 >
-:not(.table-cell-wrapper) > * > * > * > * >
-.cm-line:last-child {
-	/*
-	i noticed that the last line doesn't respond correctly to mouse clicks, i haven't seen any cause for this, but it means that clicking on the middle or lower part of the line sends the cursor to the end of the line instead of where you click
-	HACK: add some padding to the last line to ensure it is fully clickable
-	*/
-
-	padding-bottom: 1em;
-}
-
 
 /* HACK: super hacky way to hide the resize divider handle for the titlebar/tab bar, but it seems to work ... mostly! */
 
