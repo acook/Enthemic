@@ -153,6 +153,7 @@ body {
 	/* content */
 
 	--enthemic-block-bg: var(--background-primary-alt);
+	--enthemic-inline-code-padding: 0.62em;
 
 	/* input */
 
@@ -1409,15 +1410,29 @@ svg.canvas-background {
 
 */
 
+/* INLINE */
+
 .markdown-rendered code:not(:has(*)),
 .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
 	/* for inline code only */
 	/* change the default color */
 	color: var(--text-primary-color);
 	/* add a litle bit of space to the beginning and end */
-	padding-inline-start: 0.62em;
-	padding-inline-end: 0.62em;
+	padding-inline-start: var(--enthemic-inline-code-padding);
+	padding-inline-end: var(--enthemic-inline-code-padding);
 }
+
+.cm-s-obsidian .cm-inline-code.cm-formatting~.cm-inline-code:not(.cm-formatting) {
+    border-radius: var(--code-radius);
+    padding: 0.1em var(--enthemic-inline-code-padding);
+}
+
+.cm-s-obsidian .cm-inline-code.cm-formatting+.cm-inline-code:not(.cm-formatting) {
+    border-radius: 0;
+    padding: 0.1em 0;
+}
+
+/* BLOCK */
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock .code-block-flair {
 	/* make a sutbtle color to display the language of the block */
