@@ -857,33 +857,25 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	background-color: transparent;
 }
 
-/* HACK: super hacky way to hide the resize divider handle for the titlebar/tab bar, but it seems to work ... mostly! */
-
-/* TODO: replace with something that hides it entirely until mouseover */
-
 .mod-top:has(.workspace-leaf-resize-handle) {
+	/* used so the resize handle can be made visible on both sides of the pane */
 	overflow: visible;
 }
 
-.workspace-tabs.mod-top:not(:first-of-type),
-.workspace-split .mod-top,
-.mod-top-right-space {
-	.workspace-tab-header-container:before {
-		content: "";
-		display: block;
-		position: absolute;
-		translate: calc(-1 * var(--size-4-2) - 1px) 0;
-		height: 100%;
-		width: 1px;
-		background-color: var(--titlebar-background-focused);
-		z-index: 20;
-		pointer-events: none;
-	}
-}
-
 .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
-	/* subtle divider between vertical splits */
-	border-right: solid var(--enthemic-sidedock-bg) 1px;
+	overflow: visible;
+	opacity: 0;
+	&:hover {
+		opacity: 1;
+	}
+
+	&::after {
+		/* a way to expand the clickable area without making the handle appear wider */
+		content: "";
+		position: absolute;
+		height: 100%;
+		width: 1em;
+	}
 }
 
 .mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
