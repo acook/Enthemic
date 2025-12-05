@@ -85,7 +85,7 @@ body {
 	--color-cyberteal: #00BAE9;
 	--color-neonberry: #008DFF;
 	--color-spacecadet: #2E294E;
-	--color-marineblue: #1E3888; 
+	--color-marineblue: #1E3888;
 	--color-heliotrope: #AE81FF;
 
 	/* HTML canvas/graph doesn't support oklch */
@@ -561,7 +561,7 @@ h1::after,
 
 .external-link {
 	background-image: none;
-	
+
 	&::after {
 		/* i created a custom "external link" SVG which is more rounded */
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' style='stroke:%239e9ea1;fill:none;stroke-width:13.2292;stroke-linecap:round;'%3E%3Cpath d='M52.917 13.23h-13.23 0A26.46 26.46 135 0 0 13.23 39.686v52.917a26.46 26.46 45 0 0 26.459 26.458h52.916a26.46 26.46 135 0 0 26.459-26.458V79.375M79.375 26.458h13.23a13.23 13.23 45 0 1 13.228 13.23v13.229M99.219 33.073 52.917 79.375'/%3E%3C/svg%3E");
@@ -628,7 +628,7 @@ h1::after,
 /*
 
 	SIDEDOCK / SIDEBAR
-	
+
 */
 
 .mod-sidedock .view-content {
@@ -735,7 +735,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 	cursor: pointer;
 }
 
-/* 
+/*
 	Next to many types of lines, Obsidian will pop up this little downward arrow to allow you to collapse paragraphs. This arrow takes up an invisible but wide area that makes clicking on the first few letters of such a line impossible.
 
 	This particularly affects code blocks.
@@ -840,7 +840,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 /*
 
 	EDITOR PANE
-	
+
 */
 
 .inline-title {
@@ -946,8 +946,9 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 		var(--enthemic-active-line-bg)
 	;
 
-	/* overlay adjacent code blocks */
-	z-index: 1;
+	/* FIXME: won't overlay adjacent code blocks, but does allow the vim cursor to be visible */
+	z-index: -1;
+}
 
 	.cm-inline-code {
 		background-color: var(--enthemic-bg-faded);
@@ -1240,7 +1241,7 @@ Color selector for Markdown table headers:
 	td {
 		background-color: var(--table-background);
 	}
-	
+
 	td:nth-child(2n+2){
 		background-color: var(--table-column-alt-background);
 	}
@@ -1255,7 +1256,7 @@ Color selector for Markdown table headers:
 		th {
 			background-color: var(--table-header-background-color);
 			--enthemic-active-cell-border: var(--table-header-color);
-			
+
 			&:first-of-type {
 				&, .table-cell-wrapper {
 					border-top-left-radius: var(--enthemic-radius-default);
@@ -1265,7 +1266,7 @@ Color selector for Markdown table headers:
 				&, .table-cell-wrapper {
 					border-top-right-radius: var(--enthemic-radius-default);
 				}
-			}	
+			}
 		}
 	}
 }
@@ -1284,7 +1285,7 @@ Color selector for Markdown table headers:
 				&, .table-cell-wrapper {
 					border-bottom-right-radius: var(--enthemic-radius-default);
 				}
-			}	
+			}
 		}
 	}
 }
@@ -1737,7 +1738,7 @@ li li li li li li::marker {
 	}
 }
 
-/* 
+/*
 
 	CHECKBOXES
 
@@ -1880,7 +1881,7 @@ body:not(.is-grabbing) .tree-item-self.is-selected:hover {
 		--nav-item-background-selected: oklch(from var(--background-modifier-error) l c h / 0.1);
 		--nav-item-bg-hilited: oklch(from var(--background-modifier-error) l c h / 0.5);
 	}
-	
+
 	/* subtly hilite folders which have children selected but are not themselves selected */
 	.publish-change-list .tree-item-self:not(.is-selected):has(+ .tree-item-children > .tree-item > .is-selected) {
 		background-color: var(--nav-item-background-selected);
@@ -2143,7 +2144,7 @@ table.dataview span em {
 			outline 250ms ease-in-out,
 			color 250ms ease-in-out,
 			text-shadow 250ms ease-in-out;
-		
+
 		&:hover, &:active {
 			outline: currentColor solid 2px;
 		}
