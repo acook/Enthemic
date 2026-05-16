@@ -243,6 +243,8 @@ body {
 
 	--text-highlight-bg: var(--enthemic-accent-trans);
 
+	--icon-color: var(--text-secondary-color);
+
 	/* --nav-item-background-active: var(--color-dishwater); */
 
 	/* fonts */
