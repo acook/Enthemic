@@ -236,7 +236,7 @@ body {
 	--text-success: var(--color-pear);
 
 	--text-accent-hover: var(--text-normal);
-	--interactive-normal: var(--color-base-00);
+	--interactive-normal: transparent !important; /* somehow Obsidian is overriding this without important set */
 	--interactive-accent-hsl: var(--color-accent-hsl);
 	--interactive-accent: var(--color-accent-1);
 	--interactive-accent-hover: var(--color-accent-2);
