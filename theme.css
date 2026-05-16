@@ -1011,9 +1011,9 @@ might have edge cases?
 	.templater-inline, .templater-command-bg,
 	.HyperMD-codeblock, .HyperMD-quote,
 	.cm-active:empty, .cm-active:not(.lc-list-callout):has(br)
-):not(:has(
-	.cm-header, .cm-hr, .cm-hmd-frontmatter, hr
-)) {
+):not(
+	:has(.cm-header, .cm-hr, .cm-hmd-frontmatter, hr)
+):not(:is(.footnote-content, .formula-editor, .table-cell-wrapper, .fountain) *) {
 	text-indent: 2em;
 }
 
@@ -1029,8 +1029,7 @@ and these indicate things like callouts and link previews, and they shouldn't be
 
 */
 
-:not(.footnote-content) > * > * >
-.markdown-rendered :not(blockquote, ol li) > p:not(:has(div)) {
+.markdown-rendered :not(blockquote, ol li) > p:not(:has(div)):not(.footnote-content *) {
 	text-indent: 2em;
 }
 
