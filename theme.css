@@ -2132,6 +2132,32 @@ table.dataview span em {
 	font-family: var(--font-monospace);
 }
 
+/* DATABASE FOLDER PLUGIN */
+
+/* not fully supported but some tweaks provided to make it tolerable */
+
+.database-plugin__relation-container .database-plugin__relationship a:link {
+	color: var(--text-muted);
+}
+
+.database-plugin__navbar .MuiPaper-root {
+	padding-left: 0.25em;
+
+	button:not(.clickable-icon) {
+		box-shadow: none;
+	}
+}
+
+button.database-plugin__nabvar-button {
+	border-radius: var(--button-radius);
+	margin-left: 0.5em;
+	color: var(--icon-color);
+    opacity: var(--icon-opacity);
+	svg {
+		stroke: var(--icon-color);
+	}
+}
+
 
 /* HOME TAB PLUGIN */
 
