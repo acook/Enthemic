@@ -2392,3 +2392,11 @@ This just extends the background farther to the left
 	--lc-bg-left: 60px;
 	--lc-bg-bottom: -2px;
 }
+
+/* OMNISEARCH PLUGIN */
+
+/* i don't really know what's going on with this, but the layout is very odd */
+
+.omnisearch-input-container {
+	display: block;
+}
