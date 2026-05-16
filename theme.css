@@ -1479,9 +1479,31 @@ svg.canvas-background {
 	}
 }
 
+/* CSSCLASS: .code-compact
+ *   reduce line height so that ASCII art lines up properly
+*/
+
+.code-compact .HyperMD-codeblock,
+.code-compact pre {
+	line-height: 1;
+}
+
+
+/* CSSCLASS: .code-font-legacy
+ *   use an alternate font which supports things like Symbols for Legacy Computing
+*/
+
+.code-font-legacy .HyperMD-codeblock,
+.code-font-legacy pre {
+	--font-monospace: "Cascadia Code", "Cascadia Mono", "Iosevka Extended", Iosevka, "Kreative Square", Unifont, "Unifont Upper",
+		var(--font-monospace-override), var(--font-monospace-theme), var(--font-monospace-default);
+}
+
 /* CSSCLASS: .code-noindentguides
 	this hides the indent guides for a note when its included in the list of `cssclasses`
 	this is important for ASCII art to not be disrupted by those vertical lines
+
+	(edit view only)
 */
 
 .markdown-source-view.mod-cm6.code-noindentguides .cm-line.HyperMD-codeblock .cm-hmd-codeblock .cm-indent::before {
@@ -1491,6 +1513,7 @@ svg.canvas-background {
 /* CSSCLASS: .code-monochrome
 	sets the default color for *all* code blocks in a note to the "monochrome" color
 	this is nice for ASCII art and similar text that would otherwise look too subtle
+	the default color is amber
 */
 
 :where(.code-monochrome .cm-hmd-codeblock),
@@ -1512,6 +1535,8 @@ svg.canvas-background {
 	prevents code blocks from wrapping the code and ruining its internal layout
 	also changes the live-preview editor's workspace background to the same color as code blocks so that escaping text doesn't look out of place
 	this isn't needed in reading mode, as code blocks can just be scrolled
+
+	(edit view only)
 */
 
 .markdown-source-view.mod-cm6.code-nowrap {
