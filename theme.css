@@ -1922,6 +1922,17 @@ body:not(.is-grabbing) .tree-item-self.is-selected:hover {
 
 /*
 
+	SYNC
+
+*/
+
+.sync-log-container .list-item {
+	color: var(--text-normal);
+}
+
+
+/*
+
 	FOOTNOTE SIDEBAR
 
 */
