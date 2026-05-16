@@ -913,6 +913,16 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 
 	the > * stuff is up there to ensure it doesn't break table formatting. i haven't found a better solution so far
 	*/
+	&::before {
+		content: '';
+		display: block;
+		position: absolute;
+		pointer-events: none;
+		height: 100%;
+		width: 100%;
+		left: 0;
+		top: 0;
+
 	background-color: var(--enthemic-active-line-bg);
 	/*
 	hacky way to extend an element's background beyond itself
